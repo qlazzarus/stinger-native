@@ -1,0 +1,94 @@
+# 연구 로드맵
+
+이 문서의 현재 상태 표와 마일스톤은 2026-11-28 사용자 승인에 따른 단일 관리 기준이다. [인계 문서](docs/STINGER_NATIVE_RESEARCH_HANDOFF.md)는 설명과 근거를 제공한다. 과거 보고서의 당시 상태는 역사적 기록이다.
+
+| 단계 | 목적 | 상태 |
+|---|---|---|
+| STG00 | 실차 AVN 모델 및 기준 버전 특정 | 완료 (사용자 제공 실차 확인) |
+| STG01 | 기존 Gen5 루팅 사례 및 오픈소스 분석 | 부분 완료; 보완 A~C 완료 승인, 외부 증거 대기 |
+| STG02 | 동일 버전 순정 펌웨어 확보 및 무결성 확인 | 기존 수행 범위 승인; 추가 자료 필요 |
+| STG03 | 펌웨어 복호화, 추출 및 정적 분석 | 기존 수행 범위 승인 |
+| STG04 | 기존 루팅 방법과 현재 펌웨어 비교 | 기존 수행 범위 승인 |
+| STG05 | 백업, 복구 방법 및 실차 적용 위험 분석 | A~E 조사 완료 승인; 실제 복구 수단 미확보 |
+| STG06 | ADB 및 Root Shell 접근 검증 | PREP 문서 준비 승인; 실차 ADB·Root 본 작업 NO_GO·미착수 |
+| STG07 | 네이티브 테스트 애플리케이션 실행 | 미착수 |
+| STG08 | 순정 기능과 커스텀 앱 공존 검증 | 미착수 |
+| STG09 | CarPlay 및 Android Auto HUD 연동 연구 | 미착수 |
+| STG10 | 커스텀 런처 및 차량용 UI 개발 | 미착수 |
+| STG11 | 홈 서버 및 외부 서비스 연동 | 미착수 |
+| STG12 | 안정화, 자동 실행 및 유지보수 | 미착수 |
+
+STP00~STP07은 보류, CROSS-01·02는 완료 승인이다. NUDL은 CLOSED_WITH_LIMITATIONS, 외부 자료 WAITING_FOR_EVIDENCE, 신규 시스템 자료 INCOMPLETE, 기존 국내 자료 분석 PAUSED, 국내 Root 적용성 UNVERIFIED/BLOCKED다. 실차 ADB·Root는 NO_GO다.
+
+| 마일스톤 | 상태 |
+|---|---|
+| M1: 국내 동일 빌드 시스템 자료 확보 및 PC 정적 분석 | 미달성 |
+| M2: 실차 ADB 및 Root Shell 검증 | NO_GO |
+| M3: Hello, Stinger! 네이티브 앱 실행 | 미착수 |
+
+각 단계 완료는 사용자와 ChatGPT 리뷰 및 승인 후 확정한다. 기존 수행 범위의 승인은 목표 달성이나 실차 승인이 아니다. L0 오프라인 자율 승인은 유지하며 신규 증거 또는 구체적 신규 연구 질문 없이 반복하지 않는다. 재개는 인계 문서의 조건과 기존 승인·안전 제한을 따른다. 상세 P0·P1은 [자료 확보 보고서](docs/STG01_CROSS_EVIDENCE_ACQUISITION.md)를 따른다.
+
+## 과거 진행 기록
+
+아래는 작성 당시의 상태를 보존한 이력이며 위 현재 상태보다 우선하지 않는다.
+
+### STG03-08 진행 상태 (2026-11-28)
+
+STG03-07 결과 승인, 08A~D 착수. APK의 `.enc`→`.so` JNI 데이터 흐름 및 Native 파일 AES-CBC 호출을 정적으로 확인했으며 국내 ENC 연관성은 SUPPORTED_HYPOTHESIS다. 독립 디컴파일 및 심층 함수 분석은 도구 설치 승인 대기이므로 08은 미완료다. [보고서](docs/STG03_08_REPORT.md). 09와 04 미착수, Milestone 1 미달성.
+
+### STG03-08 수행 결과 — 리뷰 대기
+
+승인된 JADX와 Ghidra를 설치해 미국 APK의 실제 ENC 대상 이름과 mode 1, 후속 SIGN 검증 호출 경로를 정적으로 확인했다. Ghidra Mac ARM 디컴파일러 부재로 Native 의사코드는 미확보이며 LLVM과 Ghidra 명령 참조를 대조했다. 국내 ENC는 SUPPORTED_HYPOTHESIS, 실제 복호화·LGK 관계는 미검증이다. [보고서](docs/STG03_08_REPORT.md). STG03-09·STG04 미착수, Milestone 1 미달성.
+
+### STG03-09 연구 자료 조사 — 리뷰 대기 (2026-11-28)
+
+STG03-08 완료 승인. 목표는 국내형 Root 및 네이티브 앱이며 직접 근거 전 ENC/snapshot 반복 분석을 보류한다. Tucson V126 문서·TEST 예제는 확보했으나 Stinger 성공 중동 버전, system/Recovery 및 업데이트·Engineering APK 본체는 미확인이다. ANALYSIS_HOST Ghidra 설치는 별도 승인 대상이다. [09 보고서](docs/STG03_09_REPORT.md). STG04 미착수, Milestone 1 미달성.
+
+### STG03-09 ANALYSIS_HOST 도구 후속
+
+승인된 Ghidra 12.2는 연구 경로에 설치했으나 기존 Java가 JRE라 headless 시작이 실패했다. 독립 JDK 설치·재시험은 승인 대기다. [상세](docs/STG03_09_REPORT.md). STG04 미착수.
+
+### STG03-09 ANALYSIS_HOST headless 재시험 성공
+
+승인받은 독립 Temurin JDK 설치 후 Ghidra headless에서 기존 라이브러리 사본의 7개 대상 함수에 의사코드를 생성했다. 입력 해시는 유지됐고 실제 펌웨어 실행·복호화는 하지 않았다. 상세는 [09 보고서](docs/STG03_09_REPORT.md). STG04 미착수.
+
+### STG03-10 연구 정리 — 리뷰 대기 (2026-11-28)
+
+STG03-09 완료 승인. 기존 Ghidra 의사코드·DEX·LLVM을 대조했고 ANALYSIS_HOST 제한 자원을 측정했다. 국내 ENC는 SUPPORTED_HYPOTHESIS, LGK 및 실제 복호화·서명은 미검증이다. 문의는 [초안](docs/STG03_10_RESEARCHER_DRAFT.md)만 작성했고 다음 다운로드 후보는 공식 EU Tucson TLe FL V140을 추천한다. [보고서](docs/STG03_10_REPORT.md). 새로운 직접 근거 전 동일 라이브러리·ENC·snapshot 반복 분석 보류; 추가 다운로드·STG04 미착수, Milestone 1 미달성.
+
+### STG03-11 Tucson 확보 — 저장 공간 조건 미충족 (2026-11-28)
+
+STG03-10 완료 승인, 11 착수. ANALYSIS_HOST을 기본 저장소·정적 분석 서버로 사용한다. 유럽 Tucson TLe FL Gen5의 Updater 필요 공간 49 GB·데이터 25 GB에 비해 Mac 가용 약 40.7 GB로 운영 여유 10 GiB까지 부족하며 기존 ANALYSIS_HOST 네트워크 마운트가 없다. 미국형 ANALYSIS_HOST·Mac 사본 전수 검증은 통과했다. 사용자 승인 없는 파일 삭제 없이 다운로드를 시작하지 않았고 11C/D는 미수행이다. [보고서](docs/STG03_11_REPORT.md). STG04 미착수, Milestone 1 미달성.
+
+### STG03-11 유럽형 Tucson 확보·분석 — 결과 리뷰 대기
+
+사용자 직접 공간 확보 후 EU Tucson TLe FL `TLFL.EUR.SOP.V140.251023.STD_M`을 공식 Updater로 확보했다. Mac 1,452개 파일 인벤토리 및 ANALYSIS_HOST 전수 SHA-256 검증 성공. ZIP 내부는 암호화돼 system/Recovery 및 시스템 앱 본체 미확보; userdata 등록 흔적 확인. EU·미국의 `libExSL*.enc`는 파일별 해시 동일하며 국내형 관계는 SUPPORTED_HYPOTHESIS다. [보고서](docs/STG03_11_REPORT.md). 결과 리뷰 대기, STG04 미착수, Milestone 1 미달성.
+
+### STG03-12 통합 및 STG04 예비 평가 — 리뷰 대기
+
+STG03-01~11 완료 승인, 12 조사 수행. [통합 결과](docs/STG03_FINAL_REPORT.md), [백로그](docs/STG03_RESEARCH_BACKLOG.md), [STG04 예비 평가](docs/STG04_PRELIMINARY_ASSESSMENT.md) 및 [작업 초안](docs/tasks/STG04.md)을 작성했다. STG03 전체 완료는 리뷰·승인 대기, STG04 본 작업과 STG05 이후 미착수. Milestone 1 미달성. 새로운 직접 근거 전 동일 ENC·ZIP·LGK 단순 스캔·snapshot 및 최신 해외 추가 다운로드는 보류한다.
+
+### STG04 국내형 적용 가능성 평가 (2026-11-28)
+
+STG03 전체 승인 후 STG04A~D를 수행했다. 국내형 Root·ADB·복구는 미확인이고 SD RAW는 내장 저장소 백업이 아니다. [보고서](docs/STG04_REPORT.md), [근거](docs/STG04_EVIDENCE_MATRIX.md), [접근 경로](docs/STG04_ACCESS_PATH_ASSESSMENT.md), [STG05 요구사항](docs/STG05_RECOVERY_REQUIREMENTS.md). STG04 결과는 리뷰 대기, STG05 이후 미착수, Milestone 1 미달성이다. 위의 이전 진행 기록은 당시 상태를 보존한다.
+
+### STG05 백업·복구 평가 (2026-11-28)
+
+STG04 완료 승인. [STG05 보고서](docs/STG05_REPORT.md): SD RAW는 내장 저장소 백업이 아니며 해당 Baseline의 부팅 불능 복구 수단은 확보·검증되지 않았다. L0 GO, L1 CONDITIONAL_GO, L2~L5 NO_GO; 전체 STG06 실차 시험 NO_GO다. 판정은 실제 접근 승인과 다르다. STG05 리뷰 대기, STG06 이후 미착수, Milestone 1 미달성.
+
+### STG06 제한적 사전 준비 (2026-11-28)
+
+STG05 조사 완료 승인, 실제 복구 수단 미확보. L0 GO, L1 CONDITIONAL_GO, L2~L5 NO_GO. [L1 관찰 계획](docs/STG06_L1_OBSERVATION_PLAN.md)은 별도 검토·명시 승인 전 실차 접근을 허용하지 않는다. 새 직접 근거가 없으면 반복 분석을 보류하며 이번 작업 후 추가 조사를 자동 시작하지 않는다. STG06 ADB·Root 본 작업과 STG07 이후 미착수, Milestone 1 미달성.
+
+### STG06 기술 근거 확보 방향 (2026-11-28)
+
+PREP01~03 완료 승인. L1 관찰은 필수 선행에서 제외하고 공식 매뉴얼과 새 기술 근거를 우선한다. [신규 근거 보고](docs/STG06_TECHNICAL_EVIDENCE_REPORT.md): 모비스 공식 소스 검색 목록에 STINGER (CK)가 있으나 동적 상세 검색을 확인하지 못해 실제 소스는 미확보. ADB·Root 실차 접근 NO_GO, Milestone 1 미달성.
+
+### STG01 보완 조사 — 외부 증거 대기 (2026-11-28)
+
+STG01-SUPP A~C 완료 승인, 보완 조사 전체 부분 완료. 기존 국내 자료 반복 분석 **PAUSED**, 외부 자료 확보 **WAITING_FOR_EVIDENCE**. 성과·미검증·자료 우선순위·재개 승인 순서는 [STG01 연구 현황](docs/STG01_RESEARCH.md)에 정리했다. 기존 STG03·04 및 STG05 조사 승인 유지, 실차 ADB·Root NO_GO, Milestone 1 미달성. 신규 외부 증거 전 추가 분석을 시작하지 않는다.
+
+### STG03-13~15 L0 오프라인 연구 — 종결 (2026-11-28)
+
+STG03-13/FU, STG03-14, STG03-15 모두 **APPROVED / COMPLETED_WITH_LIMITATIONS**. [STG03-15 보고서](docs/STG03_15_REPORT.md): US Navi APK의 상위 호출 체인, SD `.enc`→내부 앱 데이터 저장소 `.so` 복원, `.so`를 SD `.sign`으로 검증하는 구조, `System.load()` 로딩을 확인. SIGN 8건 해시 불일치 원인 미확정, updater/Engineering 직접 연결 근거 미발견. 국내 시스템 자료 **INCOMPLETE**, 외부 자료 **WAITING_FOR_EVIDENCE**, 국내 Root **UNVERIFIED/BLOCKED**, 국내 ENC/LGK **UNRESOLVED**, 국내외 네이티브 로딩 동일성 **UNVERIFIED**, **M1 미달성, M2 및 실차 ADB/Root NO_GO, M3 미착수**. L0 자율 승인 유지, 신규 질문·증거 없는 반복 금지. P0/P1 자료 우선순위와 재개 조건은 [인계 문서](docs/STINGER_NATIVE_RESEARCH_HANDOFF.md) 기준.
+

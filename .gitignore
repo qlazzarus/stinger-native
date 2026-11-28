@@ -1,0 +1,56 @@
+# 원본, 참조, 작업 펌웨어 및 외부 저장소
+/firmware/
+/upstream/
+/analysis/
+/evidence/*
+/manifest/*
+*.img
+*.dmg
+*.iso
+*.bin
+*.enc
+*.ext4
+*.rom
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.dat
+# 로컬 장치 정보, 로그, 덤프 및 대용량 산출물
+*disk_info*
+*inventory.json
+SHA256SUMS
+*.dump
+*.log
+*.raw
+# Python 및 편집기
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+
+# 제조사 배포 파일 및 자격 증명 (이미 추적된 파일에는 적용되지 않음)
+*.apk
+*.odex
+*.vdex
+*.so
+*.sign
+*.SIGN
+*.lgk
+*.LGK
+*.ENC
+*.pem
+*.key
+.env
+.env.*
+
+# 첫 공개에서 제외하는 로컬 코드, 테스트, 검토 기록
+/src/stinger_lgk_inspector.py
+/src/stinger_zipcrypto_probe.py
+/tests/test_lgk_inspector.py
+/tests/test_zipcrypto_probe.py
+/docs/PUBLICATION_REVIEW.md
+/docs/PUBLICATION_FILE_LIST.tsv
