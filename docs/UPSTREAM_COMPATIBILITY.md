@@ -13,8 +13,8 @@
 ## hyundai-igas-firmware-tools
 
 - [원본](https://github.com/atawi44/hyundai-igas-firmware-tools), `main`, commit `6396e8b8ea512533cf2b6c43587c89fb2a3c4982`; LICENSE 파일 및 GitHub 라이선스 식별 없음. 재사용 허가는 UNKNOWN. 태그·Releases·공개 Issues 없음(조회 시점). 최근 이력: 2026-06-04 bootloader 기술 추가, 2026-06-01 파일과 README 추가.
-- [hyundai_crack.py 49–70, 91–145, 163–233, 256–344](https://github.com/atawi44/hyundai-igas-firmware-tools/blob/6396e8b8ea512533cf2b6c43587c89fb2a3c4982/hyundai_crack.py#L49-L70): `update_package.zip`의 ZIP 항목 날짜와 `otacerts.zip`/`update.zip`을 가정한다. `get_zip_internal_dates`는 목록 조회지만 메인 흐름은 `write_plain_files`, `generate_bat`, `run_bkcrack`, `extract_with_keys`를 통해 소스 디렉터리·입력 옆에 파일을 생성하고 외부 프로그램을 호출한다. 이미 존재하는 출력의 성공 판정 및 덮어쓰기 위험도 별도 검토해야 한다. LGK 전용 입력 지원은 보이지 않는다.
-- `bkcrack.exe` 및 고정된 Windows 7-Zip 경로를 사용한다. Python 표준 라이브러리 외에 외부 Windows 도구가 필요하며 macOS ARM64/Linux에서 전체 스크립트 그대로 동작한다고 볼 수 없다. 관리자 권한을 명시적으로 요구하지 않지만 입력 옆과 스크립트 디렉터리 쓰기 권한을 요구한다. `--bat-only`도 파일을 쓰므로 읽기 전용 실행이 아니다. 의존성 설치·실행은 하지 않았다. 주요 함수 `get_zip_internal_dates`, `write_plain_files`, `compute_password`, `generate_bat`, `run_bkcrack`, `extract_with_keys`.
+- 외부 iGAS 도구는 다른 차량의 업데이트 자료를 대상으로 하며 파일 생성과 외부 도구 실행이 수반된다. 국내 LGK 지원 및 재사용 권한은 확인되지 않았다. 실행하지 않았다.
+- 외부 Windows 도구 및 쓰기 권한이 필요한 처리 흐름이 있어 읽기 전용 실행으로 취급하지 않는다. 의존성 설치·실행은 하지 않았다.
 - [FIRMWARE_ANALYSIS.md](https://github.com/atawi44/hyundai-igas-firmware-tools/blob/6396e8b8ea512533cf2b6c43587c89fb2a3c4982/FIRMWARE_ANALYSIS.md)는 다른 샘플의 iGAS ZIP·G40 자료를 설명한다. 해당 샘플의 압축·암호화 결론을 국내 LGK에 전이하지 않는다.
 
 ## 기술 문서 및 비교 자료

@@ -43,7 +43,7 @@ python3 -I -B analysis/stg01-supp-a/parse_ver.py /private/tmp/stinger-ver-check.
 | 도구 및 관련 함수 | 입력·형식·필수 필드 및 출력 | 암호·무결성 / 의존성 / 쓰기·삭제 / 비교·적용성 |
 |---|---|---|
 | `tarlist_decrypt.py` `decrypt_tarlist` | `TarList.txt_encrypted` 바이트 전체; magic·헤더 검증 없음. 동일 길이 별도 바이트 출력. | 고정 XOR `0x11`, 인증 없음; Python 표준 라이브러리. 출력 부모 생성 및 `wb` 덮어쓰기 가능, 입력과 같은 경로면 손상 가능; 삭제 없음. 자체 LGK 검사기와 목적 다름; 국내 TarList 대응 미확인. |
-| `decrypt_navi.py` `decrypt_navi` → `utils/decrypt_aes128.py` | Gen5W `sw_backup` 내 암호화 내비 라이브러리 전체; magic·헤더 검사나 스킵 없음, 복호화 바이트 파일 출력. | 고정 16-byte 키·IV, AES-128-CBC, 키/IV 길이 보정, 비정렬 ciphertext는 암호문을 패딩한 뒤 복호화하며 결과 PKCS#7 unpad. 인증·서명 확인 없음. PyCryptodome. 출력 `wb` 덮어쓰기, 삭제 없음. `src/stinger_lgk_inspector.py`는 구조 탐지기이지 같은 복호화기가 아님. 국내 적용 미확인. |
+| 외부 Gen5W 내비게이션 처리 도구 | 다른 세대의 암호화 라이브러리를 대상으로 한다는 공개 소스 설명을 확인. | 출력 생성 및 외부 의존성이 있으며 국내 적용과 실행은 미검증. 구현 상세는 로컬 기록에 보존한다. |
 | `parse_update_info.py` `parse_update_info` | 텍스트 `SWVERSION - TYPE.REGION.MAJOR.VMINOR`, 이어서 `./경로` 및 `: 파일:sha224`. 첫 행은 고정 위치·마침표 필드, 정수 변환 필수. 결과 stdout. | SHA 문자열만 추출하며 값·길이·서명 미검증. Python 표준 라이브러리, CLI 파일 쓰기·삭제 없음. 자체 제한형 인벤토리와 용도 일부 유사; 국내 대상 미확인. |
 | `parse_ver.py` `parse_ver` | 텍스트 첫 행 7개 `|` 필드, 후속 행 6개; 숫자 필드는 정수 변환. `+` 등의 내용과 마지막 플래그를 검증하지 않음. stdout. | CRC32·크기 필드 파싱만 수행. Python 표준 라이브러리, CLI 파일 쓰기·삭제 없음. 기존 전용 `.ver` 파서는 발견하지 못했고 기존 STG03-02의 텍스트 검색·manifest와 비교. 국내 사본 파싱 성공은 이 포맷에 한정. |
 | `unpack_apk.py` `unpack_apk` | `.apk` 확장자와 존재 검사, 인접 `.odex`가 있으면 system 경로 필요; 내부 ZIP magic·APK 무결성 검사 없음. 출력은 APKTool 디렉터리와 선택적 `classes.dex`. | APKTool 및 필요 시 smali/baksmali·system/framework; `odex_to_dex`는 임시 디렉터리를 생성하고 종료 시 제거. 외부 도구가 출력 생성. `shell=True`와 인용되지 않은 경로가 있어 명령 주입·공백 오류 위험. 기존 DEX 색인과 목적 일부 중복, 국내 APK 본체·framework 미확보. |

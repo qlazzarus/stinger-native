@@ -28,7 +28,7 @@ STG03-13, 2026-11-28. 사용자가 PC 측 L0 오프라인 정적 분석에 한�
 
 **7.3 `.sign`은 RSA-2048/SHA-256 DigestInfo 구조를 담고 있다.** 내장 공개키 3개(RSA-2048, e=65537) 중 `9b20d65d…` 키로 KR 4건·EU 4건에서 PKCS#1 v1.5 EM(0xFF 202바이트)과 SHA-256 DigestInfo가 복원된다. 그러나 **복원된 digest는 KR/EU `.enc` 및 미국 평문 `.so`의 해시와 일치하지 않는다**. 따라서 "서명 검증 성공"이 아니라 "서명 대상 미확정"으로 정정한다. AVN 검증 정책은 미확인이다. 자세한 수치는 [후속 보고서](STG03_13_FOLLOWUP_REPORT.md) 참조.
 
-**7.4 해외 라이브러리에 OTP 관련 문자열·심볼이 있다.** 해외 US APK 유래 `libUSBEncdecjni.so`(SHA-256 `2e2af9ba…`)에 `/dev/tcc-otp`(파일 오프셋 0xCDA8), `/dev/cipher`(0xC7DC), `read_aes_key`(0x2C37), `tcc_otp_read/write`, `read_public_key_otp` 등이 있다. 리터럴 포인터는 0건이고 기존 overall disasm은 디코딩 오류가 많다. 신뢰할 수 있는 Thumb 구간에서 `checktccAES128` JNI → `_fsDecryptAes` → `fs_decrypt_aes` 연결과 `open`/`read` 호출은 확인됐으나 **OTP 함수 호출과 키 저장 관계는 미검증**이다. 따라서 "OTP에 AES 키가 있다"도 "SD에 키가 절대 없다"도 확정하지 않는다.
+**7.4 해외 라이브러리에 OTP 관련 구현 단서가 있다.** 해외 자료에서 OTP 관련 문자열과 심볼을 확인했으나 OTP 함수의 실제 호출과 키 저장 관계는 검증되지 않았다. 이전 ‘OTP에 AES 키가 있다’는 가설은 철회됐다. [후속](STG03_13_FOLLOWUP_REPORT.md) 및 [14](STG03_14_REPORT.md).
 
 **7.5 PRNM `.npkg` 구조를 확정했다.** 매직 `PRNM`, u32 1000, u32 3, 평문 타임스탬프, 16바이트 불변 헤더, `RINM0001` 태그 순이다. 본문은 24바이트 stride 레코드 테이블로 시작하며 레코드는 `[8바이트 해시값][u32 0x6163][u32 0][u32 1][u32 0]` 형태이고 테이블은 최대 약 212 KB에서 끝난다(예: hyundai 5,331개, ironman 5,814개). 0x6163 이후 12바이트가 모든 레코드에서 상수이므로 레코드는 해시 인덱스이며 경로·파일명을 담지 않는다. zlib·raw deflate·gzip·bzip2·LZMA·xz·zstd·LZ4 프레임은 검출되지 않았다.
 

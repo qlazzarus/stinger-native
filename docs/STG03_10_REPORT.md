@@ -19,20 +19,8 @@ Ghidra 12.2/Temurin 25.0.3 headless, 기존 JADX 1.5.7·Apple LLVM 21 Thumb 결�
 입력 원본 및 시험에 사용한 사본의 SHA-256은 각각 `2e2af9baa9c6f373b40adec0e4923dde0ed8f1d316bdd73dc6ad23499c6de659`로 기준과 일치했다. 기존 파일의 내용 변경은 발견되지 않았다. 라이브러리 내부 실행 파일은 실행하지 않았다.
 
 ## 7. 확인된 사실
-### A. Native 함수 7개와 호출 흐름
-| 함수 | Ghidra 및 LLVM/DEX에서 확인한 범위 |
-|---|---|
-| `Java_com_mnsoft_navi_NativeCall_checktccAES128` | DEX 선언 `int checktccAES128(String,String,String,int)`. JNI가 세 문자열을 UTF로 변환·반환하고 mode 4는 첫 문자열로 `_checkTccAES128`, 그 외는 둘째·셋째 문자열로 `_fsDecryptAes`를 호출한다. 반환은 내부 결과 0→0, 비영→-1. Thumb `0x70dc–0x70e6`, `0x7136–0x713e`. |
-| `_fsDecryptAes` | 고정 데이터에서 64개 문자를 읽어 32-byte 버퍼로 바꾸고 두 경로와 `fs_decrypt_aes`로 전달한다. 이름·자료형은 추정; 실제 키 값은 보고하지 않는다. Thumb `0x542c–0x5482`. |
-| `fs_decrypt_aes` | 첫 경로를 입력, 둘째를 출력으로 열고 4096-byte 단위로 읽어 AES-CBC 처리 후 기록한다. `AES_set_decrypt_key`의 인자는 **256비트**이며 마지막 블록에서 끝 바이트에 따른 길이 조정이 보인다. 이 함수에서 전체 패딩 유효성 검증은 확인되지 않는다. Thumb `0x51a6`, `0x51b6`, `0x51dc–0x51ec`, `0x522e–0x5244`, `0x524c–0x525c`. 파일 크기를 구한 뒤 시작으로 되돌리고 별도 명시적 파일 헤더 건너뛰기 동작은 확인되지 않는다. 이것만으로 모든 호출의 입력 형식을 확정할 수 없다. |
-| `_checkTccAES128` | 디렉터리를 읽고 정렬·이름 필터를 거쳐 경로 쌍마다 `check_tcc_AES128`을 부른다. 첫 인자가 null이면 별도의 기본 경로를 사용하는 분기도 의사코드와 Thumb `0x6b00–0x6b04`, `0x6f50`에서 확인된다. 이전 08의 'mode 4 실제 유효 조건 미확인'은 그대로 두되 **null 인자가 곧 처리 불가라는 뜻이 아님**을 명확히 한다. 기본 경로의 의미와 현 차량 존재는 미확인. |
-| `check_tcc_AES128` | 입력/출력 파일 및 다른 파일/장치 후보를 열고 버퍼·`ioctl` 호출 및 파일 읽기·쓰기를 한다. Thumb `0x854e`, `0x8650`, `0x867c`, `0x869c–0x876c`, `0x87aa`가 Ghidra 구조를 뒷받침한다. 대상 경로와 ioctl의 장치별 의미, 호환성은 확인되지 않는다. 함수명만으로 알고리즘을 단정하지 않는다. |
-| `JNI_OnLoad` | VM 환경 획득, 클래스 조회와 JNI 참조 처리 경로가 보인다. 전역 동적 등록 부재 및 실제 Android 서비스 필수 조건은 이 조사로 확정하지 않는다. |
-| `Java_com_mnsoft_navi_NativeCall_verifySign` | 두 문자열을 변환해 `_verirySign`에 전달하고 반환한다. 별도 Thumb `0x54ec–0x55ac`의 `_verirySign`에는 파일 읽기, SHA-256, PEM 공개키 읽기 및 RSA 검증 호출이 있다. Java에서는 `.so`와 `.sign`을 전달하고 반환 1을 요구한다. 이는 해당 파일 쌍의 **정적 검증 경로**이지 제조사 OTA 서명, 전체 펌웨어 또는 실제 파일의 검증 성공이 아니다. |
-
-기존 Java 호출 흐름은 `NaviLoading → libCheckUpdateNew → runAESDecodingNew → checktccAES128(null, .enc 경로, .so 경로, 1)`이며 이후 `runRSAVerifyNew → verifySign(.so, .sign, 1)`이다. Kia 분기의 경로는 `/storage/sdcard1/BIN/G40`, 출력은 `/data/data/com.mnsoft.navi/BIN`으로 DEX/JADX에서 관찰된다. 미국 자료의 두 파일명과 일치하는 **정적 호출 경로**이지 실기기에서 실행된 기록은 아니다.
-
-**자료형 주의:** Ghidra는 `_fsDecryptAes`와 `fs_decrypt_aes`를 `void`로 추론했지만 호출자의 `r0` 결과 처리 및 LLVM `0x526a`의 반환 레지스터 흐름이 보인다. 이를 원래 함수 시그니처로 확정하지 않고 명령어와 호출자 근거를 우선한다. 다른 포인터·구조체 해석도 가설이다.
+### A. Native 코드와 호출 흐름
+해외 앱에서 파일 복원과 서명 검증의 정적 호출 경로를 확인했다. 입력 암호화 파일을 앱 데이터 저장소의 라이브러리로 복원하고 검증 조건 뒤 로드하는 흐름의 후속 검증은 [STG03-15](STG03_15_REPORT.md)에 정리한다. 실제 복호화·서명 검증은 미수행이다. 정적 분석의 함수 주소, 내부 경로 및 구현 세부 사항은 로컬 전용 기록으로 보존한다.
 
 ### 국내 ENC·LGK
 국내 ENC 연관성은 **SUPPORTED_HYPOTHESIS 유지**. 미국 APK의 명명된 `.enc`→`.so` 처리 경로와 국내 파일명의 유사성은 정적 근거지만 국내 APK의 동일 코드·파일 형식·실제 처리 결과는 미검증이다. 공통 prefix가 APK의 모든 기존 검색 엔트리에서 발견되지 않은 기존 결과도 유지한다. LGK 처리와 이 JNI 경로를 연결하는 직접 근거는 없다. 새 근거가 나오기 전 동일 Native Library·ENC·snapshot 반복 분석을 종료한다. 실제 복호화, 결과 유효성, RSA 서명 검증은 수행하지 않았다.
@@ -49,7 +37,7 @@ Ghidra 12.2/Temurin 25.0.3 headless, 기존 JADX 1.5.7·Apple LLVM 21 Thumb 결�
 | 가용 RAM | 전 3,756,632 KiB, 후 3,735,692 KiB, 샘플 최소 3,299,500 KiB |
 | 시스템 1분 load | 전 0.039, 샘플 최고 0.622; 1분 평균의 표본이지 순간 CPU 사용률이 아님 |
 | Swap 사용 | 전·후 및 샘플 최대 4 KiB |
-| AI 관련 상태 | `llama-server` 1, `uvicorn` 3, `caddy` 1개 프로세스가 시험 전후 각각 관찰. 시험 후 `llama-server`, `ANALYSIS_HOST-llm-gate`, `ANALYSIS_HOST-llm-client`, `ANALYSIS_HOST-ai-studio`, `caddy` systemd 상태 `active`. 기능 요청·모델 테스트는 하지 않았으며 active만으로 서비스 정상 응답을 보증하지 않는다. |
+[운영 서비스 세부 정보는 로컬 기록에 보존한다.]
 
 Ghidra는 프로젝트 사본의 프로그램을 분석하고 펌웨어 라이브러리 자체는 실행하지 않았다. 측정 결과는 이 작은 입력과 관측 시점에 한정되며 큰 이미지의 자원 예측치는 아니다. 원본·사본 해시는 일치했다.
 

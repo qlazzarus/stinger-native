@@ -54,3 +54,6 @@ __pycache__/
 /tests/test_zipcrypto_probe.py
 /docs/PUBLICATION_REVIEW.md
 /docs/PUBLICATION_FILE_LIST.tsv
+
+# 비공개 연구 기록 및 법률 검토
+/private-research/

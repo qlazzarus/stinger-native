@@ -23,9 +23,9 @@ SIGN 8건( KR 4 + EU 4 ) 직접 검증 완료. 인벤토리 `.ver` 357개 경로
 | 기존 주장 | 판정 | 근거 |
 |---|---|---|
 | `.sign` 4건 검증 성공 | **INCORRECT** | EM/DigestInfo 복원은 8건 성공하나 **실제 파일 해시와 불일치**(KR 4, EU 4 모두 `matches_enc_payload=False`, `matches_us_plaintext_so=False`). `verify_sign.py`는 .enc 해시만 사용하고 2건만 처리했으며 복원된 digest와의 비교가 없었다. |
-| OTP에 AES 키가 저장된다 | **UNSUPPORTED** | 해외 US APK 유래 `libUSBEncdecjni.so`(SHA-256 `2e2af9ba…`)에 `/dev/tcc-otp`(file offset 0xCDA8)와 관련 심볼이 있으나, **리터럴 포인터 0건**, overall disasm은 <unknown>·svc 오류로 디코딩 실패. 실제 호출·키 저장 관계 미확인. |
+| OTP에 AES 키가 저장된다 | **UNSUPPORTED** | 해외 라이브러리에서 OTP 관련 구현 단서가 확인됐으나 실제 호출과 키 저장 관계는 미확인. |
 | SD에 키가 없다 | **PARTIAL** | 기존 스캔은 APK·SO의 리터럴 16/24/32바이트 후보 0건. 그러나 OTP 호출이 확인되지 않았으므로 "키가 OTP에 있다"도 "SD에 절대 없다"도 확정 불가. |
-| ENC 공통 32B는 IV가 아니다 | **UNSUPPORTED → 가설** | 4개 KR + 2개 EU `.enc`의 0~31바이트가 동일하고 본문 재등장이 없는 것은 확인. 그러나 형식 문서·처리 코드가 없어 "IV 아님"은 가설로 강등. CBC 추론은 미국 JNI의 `AES_cbc_encrypt`·`AES_set_decrypt_key` PLT 및 `cipher_set_key`/`cipher_set_vector` 심볼에 근거한 **연결 가능성**일 뿐 국내 ENC에 대한 직접 증거는 아니다. |
+| ENC 공통 32B는 IV가 아니다 | **UNSUPPORTED → 가설** | 4개 KR + 2개 EU `.enc`의 0~31바이트가 동일하고 본문 재등장이 없는 것은 확인. 그러나 형식 문서·처리 코드가 없어 "IV 아님"은 가설로 강등. 해외 코드의 AES 관련 구현은 **연결 가능성**일 뿐 국내 ENC에 대한 직접 증거는 아니다. |
 | FAT32 인벤토리 458개 | **VERIFIED** | 신규 reader의 전체 walk는 458개로 기존 기록과 일치. 442개는 16개 `.Spotlight-V100` 숨김 파일 제외 결과(대소문자 무시 경로 비교에서 walk-only 16개가 전부 Spotlight). `.ver` 357개 선언 경로는 size 불일치 0. |
 | compileall = 실행 검증 | **INCORRECT** | compileall은 문법 검증일 뿐. 인자 필요 스크립트는 단독 실행 불가. |
 
@@ -34,7 +34,7 @@ SIGN 8건( KR 4 + EU 4 ) 직접 검증 완료. 인벤토리 `.ver` 357개 경로
 
 ## 8. 새롭게 확인한 기술적 사실
 - SIGN: 공개키 3개(RSA-2048, e=65537), 키 fingerprint `1d787309…`, `9b20d65d…`, `c47540e9…`. 서명 256 B, PKCS#1 v1.5 패딩 0xFF 202 B, DigestInfo SHA-256 복원까지는 성공. **그러나 복원 digest는 KR/EU `.enc`, 미국 평문 `.so` 어느 해시와도 불일치.** 즉 서명 대상이 아직 미확정이다.
-- OTP 문자열은 해외 US APK의 SO에만 있다. 국내 SD의 KR ENC와 직접 연결된 증거는 없다. 문자열 오프셋: `/dev/tcc-otp` 0xCDA8, `/dev/cipher` 0xC7DC, `read_aes_key` 0x2C37.
+- 해외 라이브러리의 OTP 관련 구현과 국내 ENC의 직접 연결은 미확인. 실제 사용도 UNKNOWN.
 
 ## 9. 기존 결론 수정
 - "SD는 콘텐츠 전용 매체" → **현재 분석에서 시스템 업데이트 구성 요소 미식별**. `.ver` 선언은 지도·스킨·음성·ENC이며 system/boot/recovery는 없지만 LGK 내부 형식 미확정이므로 단정하지 않는다.
@@ -53,7 +53,7 @@ SIGN 8건( KR 4 + EU 4 ) 직접 검증 완료. 인벤토리 `.ver` 357개 경로
 4. 기존 458개 manifest 원본은 ANALYSIS_HOST에만 있어 경로 단위 완전 비교는 로컬에서 수행하지 못했다(대리 검증으로 `.ver` 357개 + walk 458개 비교 수행).
 
 ## 11. 추가 연구 가능 경로 (우선순위 순)
-1. **OTP 증거 검증**: Thumb 모드 정확한 disassembly 확보 후 `/dev/tcc-otp` 문자열의 PC-relative 참조와 `tcc_otp_*` 함수 호출 그래프를 복원한다.
+1. **OTP 증거 검증**: 신규 증거가 있을 때 별도 승인과 정책에 따라 직접 호출 여부를 검토한다.
 2. **SIGN 대상 식별**: 복원 digest와 비교할 후보를 확장한다(미국 ZIP, system 이미지 후보, 로컬에서 구할 수 있는 평문). 성공 시 서명 대상 경로를 확정한다.
 3. **ENC 처리 코드 연결**: 신뢰할 수 있는 disasm/decompile로 `_fsDecryptAes`의 키 인자 출처를 확인한다.
 4. **인벤토리/재현성**: ANALYSIS_HOST manifest 사본 확보 시 458개 경로·해시 직접 비교를 수행한다.
@@ -68,5 +68,5 @@ PRNM 서브아카이브 경계, KR/EU 지도 레코드 상세, macOS 타임스�
 - `python3 analysis/stg03-13/reproducibility_audit.py` → `reproducibility_audit.json`: 스크립트 실행 감사
 - 원본 RAW SHA-256 `d60f6847ac0af52d7c473ab004d153d5ded69d974acaea888df03cc50a9a232b` 전후 동일.
 
-- 호출 관련: `_checkTccAES128`에서 `open@plt`/`read@plt` 호출과 JNI `Java_..._checktccAES128` → `_fsDecryptAes` → `fs_decrypt_aes` 경로는 **신뢰할 수 있는 Thumb disasm으로 확인**. 그러나 OTP 함수 직접 호출은 확인되지 않았다.
+- 호출 관련: 해외 코드의 AES 파일 처리 정적 경로가 확인됐으나 OTP 직접 호출과 실제 사용은 미확인이다.
 - 인벤토리: 기존 458개 = 신규 walk와 일치. 442개 인덱스는 Spotlight 16개만 제외. `.ver` 357행 + 헤더 1행 = 358행.

@@ -113,3 +113,5 @@ MacBook은 개발·Git·문서 관리 및 Navigation Updater 환경이고 ANALYS
 
 
 공개 준비와 기술 주장별 추적은 [증거 인덱스](RESEARCH_EVIDENCE_INDEX.md) 및 [재현성 안내](REPRODUCIBILITY.md)를 따른다. 이 문서 정리는 연구 재개 승인이 아니다.
+
+상세 연구 증거와 공개 범위 축소 전 문서 사본은 로컬 전용으로 보존하며 Git만으로 복원되지 않는다. 공개 범위 축소는 기술 결론의 철회가 아니다.

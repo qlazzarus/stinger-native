@@ -68,3 +68,13 @@ Review the [handoff](docs/STINGER_NATIVE_RESEARCH_HANDOFF.md), [roadmap](ROADMAP
 ## License status
 
 Project-owned code and documentation are available under the [MIT License](LICENSE), Copyright (c) 2026 qlazzarus. Manufacturer firmware, proprietary binaries, third-party projects and other third-party works are outside that grant and retain their own rights and licenses.
+
+## Legal Notice
+
+Stinger Native is an independent offline static analysis and interoperability research project. It is not affiliated with, endorsed by, or sponsored by Kia Corporation, Hyundai Motor Company, Hyundai Mobis, Hyundai AutoEver, or any other manufacturer. Third-party trademarks and intellectual property remain with their respective owners.
+
+The repository is intended to publish original research documentation and independently developed analysis tools. It does not intentionally distribute proprietary manufacturer firmware, map data, executable binaries, secret keys, credentials, or other restricted materials. The MIT License applies only to project-owned code and documentation for which the owner has the necessary rights; third-party material remains subject to its own rights and licenses.
+
+Inputs must be obtained lawfully and used consistently with applicable laws, licenses and contractual obligations. Findings are limited to offline static research: Korean Gen5 root, vehicle modification, signature verification bypass and successful security bypass have not been demonstrated. Nothing here authorizes circumvention of technical protection measures, unauthorized access or modification of safety-critical vehicle functions.
+
+The materials are provided as-is without warranty. Users are responsible for evaluating the suitability, legality and safety of their activities. This notice is not legal advice and does not determine the legality of any activity. Intellectual property, privacy or security concerns can be raised with the repository maintainer for review; see [SECURITY.md](SECURITY.md) before sharing sensitive information.
