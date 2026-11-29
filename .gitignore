@@ -58,3 +58,6 @@ __pycache__/
 # 비공개 연구 기록 및 법률 검토
 /private-research/
 /private/
+
+# 외부 연구 자료 원본 및 제3자 자료 (로컬 보존 전용)
+/references/
