@@ -1,6 +1,6 @@
 # Stinger Native 연구 성과와 현재 상태 — LLM 전달용
 
-작성 기준: 2026-11-28 프로젝트 기록 및 이후 사용자의 승인·상태 지시, 2026-11-29 공개 증거 보완 수행 범위 승인과 STG01 Engineering Mode 역추적 최종 승인 반영. 이 문서는 기존 자료를 정리한 인계 자료이며 새 분석이나 실차 시험 결과가 아니다. 상대 링크는 이 문서의 위치를 기준으로 한다. 현재 승인 상태의 단일 기준은 [로드맵](../ROADMAP.md)이다. 사용자가 명시적으로 승인한 최신 상태를 따르며, 개별 과거 보고서의 ‘리뷰 대기’ 등 작성 당시 상태보다 우선한다.
+작성 기준: 2026-11-28 프로젝트 기록 및 이후 사용자의 승인·상태 지시, 2026-11-29 공개 증거 보완 수행 범위 승인과 STG01 Engineering Mode 역추적 최종 승인, 같은 날 사용자가 보고한 국내 Engineering Mode 실차 진입 증거 반영. 이 문서는 기존 자료와 사용자 확인 상태를 정리한 인계 자료이며 새 바이너리 분석이나 실차 시험 결과가 아니다. 상대 링크는 이 문서의 위치를 기준으로 한다. 현재 승인 상태의 단일 기준은 [로드맵](../ROADMAP.md)이다. 사용자가 명시적으로 승인한 최신 상태를 따르며, 개별 과거 보고서의 ‘리뷰 대기’ 등 작성 당시 상태보다 우선한다. 진입 절차·비밀번호·커뮤니티 원문·실차 사진은 이 문서와 공개 문서에 기록하지 않는다.
 
 ## 1. 프로젝트 목표와 현재 결론
 
@@ -25,7 +25,7 @@
 | 화면상 업데이트 날짜 | 2025.05.16 |
 | 실차 확인일 | 2026-11-24 |
 
-출처: [BASELINE.md](BASELINE.md)의 사용자 실차 확인값. SD 카드와 내장 시스템 전체의 버전 일치는 확인되지 않았다. 실제 차량의 SoC, CPU ABI, RAM, 내장 저장장치, OS, Android·kernel 버전, Bootloader, 내장 파티션 및 Recovery 구조는 직접 증거가 없어 **UNKNOWN**이다. 다른 차량의 사양을 국내 baseline으로 대입하지 않는다.
+출처: [BASELINE.md](BASELINE.md)의 사용자 실차 확인값. SD 카드와 내장 시스템 전체의 버전 일치는 확인되지 않았다. 2026-11-29 사용자 실차 증거로 Engineering Mode 진입은 `CONFIRMED_ON_VEHICLE`, 최초 진입 방법은 `USER_VERIFIED_PRIVATE`다. 진입 방법·비밀번호·커뮤니티 원문·사진은 비공개 민감 자료이며 임의 복원하지 않고 사용자 제공 대기 상태로 기록한다. 비교 후보 K5 JF PE 국내형은 `JFES.S5ALC.KR`, `JF_PE.KOR.SOP.061.250114.STD_H`, `JF_PE.KOR.0.4.531.230209.MICOM`이며 SW 계열·빌드 식별자·MICOM 버전이 일치하지만 바이너리 동일성은 **UNVERIFIED**다. 실제 차량의 Bootloader, 정확한 SoC 서브모델, 물리 RAM 확정값, Recovery 접근 및 복구 성공은 직접 증거가 없어 **UNKNOWN**이다. 2026-11-29 Kernel Log/DropBox로 일부 플랫폼 값이 확인됐으나 제조사 진본 인증이나 전체 구성 확정은 아니다. 다른 차량의 사양을 국내 baseline으로 대입하지 않는다.
 
 ## 3. 국내 SD 이미지와 메타데이터 연구 성과
 
@@ -49,8 +49,8 @@
 - [원 연구자 후속 글](https://xakcop.com/post/hyundai-hack-2/)은 해외 2020 Stinger에서 ADB 연결 및 전체 Root 과정 성공을 보고한다. [gen5fw 고정 README](https://github.com/rgerganov/gen5fw/blob/8bf94ff5c0595c609b0aa65e2e1430a2fb5f3b27/README.md)는 원래 캐나다 펌웨어 차량에 중동 펌웨어를 사용한 사례를 기술한다. 이는 연구자·협력자의 **보고**이며 현재 국내 차량에서의 직접 검증은 아니다.
 - 공개 기록에 사례가 나타나는 시점은 2023-01-17까지 확인했다. 정확한 실차 성공 날짜, 성공한 중동 SW 버전·파일 해시·AVN 부품번호는 미확인이다. 중동 펌웨어를 사용한 이유와 Root의 필수 조건 여부, 캐나다 순정에서도 같은 방식이 통하는지는 알 수 없다.
 - 연구자가 기술한 Gen5 접근은 특정 Recovery·이미지 처리 경로, Engineering 기능과 ADB, stock setuid `amossu` 및 기기별 권한 정책 등에 의존한다. ADB 연결과 Root 획득은 별개다. 국내 기기에 `amossu`가 존재하는지와 소유자·권한·SELinux·mount 정책은 UNKNOWN이다. 실제 차량 적용 절차는 승인되지 않았다. [비교 연구](STG01_CROSS_PLATFORM_ROOT_RESEARCH.md).
-- 2026-11-29 공개 증거 보완에 따라 Veloster N Dashboard는 P0 비교 연구 대상, i30 PD Dashboard는 P1 이식 구조 비교 대상으로 추가했다. 두 프로젝트의 공통 `com.veloster.*` 계승과 차이(`com.hkmc.software.ium`, `MiscManager.setSystem`, Engineering Factory Test/`MicomFactoryService`, 서명·신호 가정)는 비교 근거이지 국내 Stinger 이식성의 증명이 아니다. [공개 근거 보고서](STG01_PUBLIC_EVIDENCE_REPORT.md). 같은 날 최종 승인으로 STG01 국내 Gen5 공개 증거·Engineering Mode 진입 구현 역추적 보완을 종료했다. 국내 DEX에서 EngineeringMode 객체 생성·호출과 SW 정보 component/intent 참조를 확인했으나 구현 본체와 순정 최초 진입 UI·인증 구현은 미확보다. 실패 원인은 UNKNOWN, 구현 분석은 BLOCKED, 기존 국내 자료 분석은 PAUSED다.
-- 같은 보완에서 소스 코드의 `/system/bin/amossu` 호출은 `VERIFIED_SOURCE`, setuid/root 동작은 `RESEARCHER_REPORTED`, 국내 Stinger 존재는 `UNKNOWN`으로 분리했다. 일반 APK 표시는 root를 요구하지 않지만 ABI·API·설치 경로·신뢰 서명·OEM 공유 라이브러리·런치 진입점·복원 정책은 국내 Stinger에서 대부분 UNKNOWN이다. 백업 스크립트나 제거 가이드는 내부 저장소·부팅 실패 복구 성공을 입증하지 않는다.
+- 2026-11-29 공개 증거 보완에 따라 Veloster N Dashboard는 P0 비교 연구 대상, i30 PD Dashboard는 P1 이식 구조 비교 대상으로 추가했다. 두 프로젝트의 공통 `com.veloster.*` 계승과 차이(`com.hkmc.software.ium`, `MiscManager.setSystem`, Engineering Factory Test/`MicomFactoryService`, 서명·신호 가정)는 비교 근거이지 국내 Stinger 이식성의 증명이 아니다. [공개 근거 보고서](STG01_PUBLIC_EVIDENCE_REPORT.md). 같은 날 최종 승인으로 STG01 국내 Gen5 공개 증거·Engineering Mode 진입 구현 역추적 보완을 종료했다. 국내 DEX에서 EngineeringMode 객체 생성·호출과 SW 정보 component/intent 참조를 확인했으나 구현 본체와 순정 최초 진입 UI·인증 구현은 미확보다. 2026-11-29 사용자 실차 확인으로 진입 자체는 `CONFIRMED_ON_VEHICLE`이고 최초 진입 방법은 `USER_VERIFIED_PRIVATE`로 분류한다. 확인된 메뉴는 Navigation, Screen Capture, Log, Factory Reset, Telematics Server Setting, DMB EWS Test, Navigation 하위 GPS/DR/MM·Route·Debug·Config·Version, VCRM Standard Log, Hafmma : CopyToNavi, Shortcut Mode, DTC Check, AR View Test, Show Debug Text, Show Debug Menu List, Use ScreenCapture, Show RG Prompt, Show ISLA Data다. 메뉴 존재와 실제 기능·권한은 구분한다. ADB 메뉴는 `NOT_FOUND_IN_INSPECTED_MENUS`, 국내 ADB 숨김 정책은 `UNVERIFIED_KR`이다. 구현 분석은 BLOCKED, 기존 국내 자료 분석은 PAUSED다.
+- 같은 보완에서 소스 코드의 `/system/bin/amossu` 호출은 `VERIFIED_SOURCE`, setuid/root 동작은 `RESEARCHER_REPORTED`, 국내 Stinger 존재는 `UNKNOWN`으로 분리했다. 2026-11-29 기존 gen5fw README와 연구자 후속 글을 대조한 `Module Info`, `mDispAdb`, `ADB_HIDE_FEATURE`, `com.hkmc.software.engineermode.adb_hide.xml`, Engineering APK, `amossu`는 해외 연구 결과이거나 국내 미확인 항목이다. 국내 확인 메뉴에 `Module Info`와 ADB 메뉴는 없었다. 일반 APK 표시는 root를 요구하지 않지만 ABI·API·설치 경로·신뢰 서명·OEM 공유 라이브러리·런치 진입점·복원 정책은 국내 Stinger에서 대부분 UNKNOWN이다. 백업 스크립트나 제거 가이드는 내부 저장소·부팅 실패 복구 성공을 입증하지 않는다.
 - Gen5W의 [NEMESIS](https://github.com/xwtk/hmg_nemesis)는 Android 기반 특정 Gen5W를 대상으로 하며, 최초 권한 획득 경로와 설치 후 실행 환경을 구분해 검토했다. 공개 사례별로 SoC·업데이트 구조 및 Android/Linux 계열 차이가 있어 Gen5W를 단순한 화면·Wi-Fi 차이로만 가정할 수 없다. 국내 Gen5의 동일 구성이나 취약점은 확인되지 않았다. CROSS-01에서 읽은 NEMESIS `main`의 정확한 HEAD commit은 고정하지 못해 재현성에 제한이 있다.
 
 ## 6. NUDL 오프라인 연구 성과와 한계
@@ -76,7 +76,7 @@
 
 ## 8. 다음에 필요한 최소 증거
 
-**P0:** 국내 동일 빌드의 `HKMC_SwUpdate.apk/.odex` 대응 파일, `HKMC_EngineerMode.apk/.odex` 대응 파일, 관련 framework/resource, 그리고 위 파일의 출처·빌드·무결성 정보. 파일명은 비교 플랫폼 기반 후보이며 국내 Stinger의 실제 파일명으로 확정하지 않는다. 국내 Veloster N 비교 시스템 자료 확보 가능성 평가와 국내 Engineering Mode 및 ADB 공통 구현 증거도 유지한다. 개별 파일이나 이미 존재하는 비민감 속성 기록이 있으면 전체 펌웨어 없이도 일부 질문을 정적 검토할 수 있다.
+**P0:** 국내 동일 빌드의 `HKMC_SwUpdate.apk/.odex` 대응 파일, `HKMC_EngineerMode.apk/.odex` 대응 파일, 관련 framework/resource, 그리고 위 파일의 출처·빌드·무결성 정보. 파일명은 비교 플랫폼 기반 후보이며 국내 Stinger의 실제 파일명으로 확정하지 않는다. K5 JF PE 국내형을 우선 비교 대상으로 추가하고, Veloster N Dashboard는 P0, i30 PD Dashboard는 P1 비교 대상으로 유지한다. 국내 Engineering Mode는 실차 진입이 확인됐지만 구현 본체와 ADB 숨김 정책은 미확인이므로 `com.hkmc.software.engineermode.adb_hide.xml`, `Module Info`, `mDispAdb`, `ADB_HIDE_FEATURE` 대응 여부를 기존 자료 대조 범위에서 구분한다. 개별 파일이나 이미 존재하는 비민감 속성 기록이 있으면 전체 펌웨어 없이도 일부 질문을 정적 검토할 수 있다. 진입 절차와 비밀번호는 공개 질의나 외부 AI에 전달하지 않는다.
 
 **P1:** `build.prop`, `packages.xml`, 관련 시스템 서비스, 국내 Stinger `amossu` 존재·소유자·mode·권한 정책 증거, 검증 가능한 백업·복구 자료. i30 PD 차량별 이식 구조, 제조사 API·Framework 비교, 최소 일반 APK 실행 선행 조건, 성공 당시 중동형 원본 및 캐나다형 비교 자료, OS/시스템 구성, 내장 파티션·Recovery도 비교 대상으로 유지한다. 다른 차량·지역·버전은 비교 대상으로만 사용한다. 중동형은 PC 정적 비교용이며 국내 차량에 설치하지 않는다.
 
@@ -92,12 +92,14 @@
 
 - STG00 완료; STG01 부분 완료 및 보완 A~C 승인; STG02 기존 범위 승인·추가 자료 필요; STG03·04 기존 수행 범위 승인. STG05는 **조사 완료 승인**, 실제 백업·복구 수단과 성공은 미검증.
 - STG06-PREP01~03 완료 승인; 실차 ADB·Root 본 작업은 NO_GO·미착수. STG07 이후 미착수, STP00~07 보류.
-- STG01 보완 A~C, CROSS-01·02 완료 승인. 2026-11-29 공개 증거 및 Engineering Mode 진입 구현 역추적 보완은 최종 ACCEPTED로 종료; 신규 작업 ID 없음. Engineering Mode 구현 분석 BLOCKED, 기존 국내 자료 분석 PAUSED, 신규 시스템 자료 INCOMPLETE, 외부 신규 증거 WAITING_FOR_NEW_EVIDENCE. 국내 Stinger Root 적용성 입증이나 Milestone 1 달성이 아니다.
+- STG01 보완 A~C, CROSS-01·02 완료 승인. 2026-11-29 공개 증거 및 Engineering Mode 진입 구현 역추적 보완은 최종 ACCEPTED로 종료; 신규 작업 ID 없음. 같은 날 사용자 실차 증거로 Engineering Mode 진입 `CONFIRMED_ON_VEHICLE`, 최초 진입 방법 `USER_VERIFIED_PRIVATE`, ADB 메뉴 `NOT_FOUND_IN_INSPECTED_MENUS`, 국내 ADB 숨김 정책 `UNVERIFIED_KR`을 기록했다. 구현 분석 BLOCKED, 기존 국내 자료 분석 PAUSED, 신규 시스템 자료 INCOMPLETE, 외부 신규 증거 WAITING_FOR_NEW_EVIDENCE. 국내 Stinger Root 적용성 입증이나 Milestone 1 달성이 아니며 M1은 부분 진전·미달성, M2는 NO_GO다.
+- 2026-11-29 사용자 제공 Kernel Log·DropBox 추가 분석은 `APPROVED_WITH_MINOR_CORRECTIONS` 정정 후 `COMPLETED_WITH_LIMITATIONS`로 종료하며 기존 STG01 승인 상태와 별도 관리한다. `bits_per_pixel:32`는 Kernel Log 직접 기록으로 정정했고 Android 4.2.2·API 17·JDQ39·`LGE/koecn/koecn`·`TCC893X_EVM`·`user/release-keys`·2025-01-14 빌드 반영을 확인했다. DropBox 커버리지는 전체 1,115 / 성공 1,000 / 초과 접근 84 / 실패 2 / 미지원 21이다. `setSystem` 103건과 태그 71건은 오탐 유지, Engineering Mode 관찰 구성요소·Recovery 10개·OEM 업데이터 문맥·파티션 매핑 출처를 정리했다. 실차 ADB·Root NO_GO, M1 미달성, M2 NO_GO, M3 미착수 유지.
+
 - ENC/SIGN 및 해외 네이티브 라이브러리 처리 구조 연구 **COMPLETED_WITH_LIMITATIONS 종결**: STG03-13/FU·14·15 모두 APPROVED. 국내 시스템 자료 **INCOMPLETE**, 외부 자료 **WAITING_FOR_EVIDENCE**, 국내 Root **UNVERIFIED/BLOCKED**, 국내 ENC/LGK **UNRESOLVED**, 국내외 네이티브 로딩 동일성 **UNVERIFIED**, **M1 미달성, M2 및 실차 ADB/Root NO_GO, M3 미착수**. SIGN은 해외 코드상 내부 앱 데이터 저장소의 `.so`를 대상으로 하나 실제 검증 성공과 불일치 원인은 미확정. updater/Engineering 직접 연결 근거 미발견. L0 자율 승인 유지, 신규 질문·증거 없는 반복 금지.
 - 병목 구분: 국내 Stinger는 **동일 빌드 시스템 패키지 및 구현 파일 확보 문제**다. 해외 비교 펌웨어는 **확보한 외부 패키지에서 내부 시스템 구성 요소를 확보하지 못한 문제**다. Tucson V126과 V140의 동일 경로 및 외부 컨테이너 형식은 내부 구조, 암호화 정책 또는 호환성의 동일성을 의미하지 않는다. 2026-11-29 Tucson V126 교차 검토는 기존 범위 내 문서 정정으로 종료하며 신규 작업 ID를 만들지 않는다.
-- 신규 자료 우선순위 **P0**: 해외 Root 성공 당시 중동형 SW·AVN 모델, 중동 펌웨어 사용 이유와 필수 조건, 국내 동일 빌드 Navi APK·네이티브 라이브러리, 국내 Engineering APK·ODEX·Framework, 국내 순정 updater, 국내 amossu 존재·권한 정책. **P1**: 국내 build.prop·OS/하드웨어 정보, 내장 파티션·Recovery, 검증 가능한 백업·복구 사례, 해외 성공 당시 펌웨어 원본, 국내 시스템 펌웨어 전체.
-- 보류: AES/RSA 내부 구현 상세, OTP 드라이버·ioctl, PRNM·지도 콘텐츠 상세, MPD 인증, UPGRADE.LGK 처리, 기존 ENC/SIGN 반복, 기존 국내 자료 반복 분석, NUDL 추가 개발. 재개 조건: 국내 동일 빌드 시스템 파일, 국내 연구자의 기술적 답변, Issue #37 유의미한 답변, 국내 Stinger Engineering Mode 성공 사례, 검증 가능한 백업·복구 사례, 기존 결론을 변경할 신규 공개 연구. 신규 증거만으로 실차 NO_GO를 해제하지 않는다.
-- **M1 미달성, M2 NO_GO, M3 미착수.** 신규 자료나 외부 답변만으로 실차 NO_GO가 자동 해제되지는 않는다.
+- 신규 자료 우선순위 **P0**: K5 JF PE 국내형 우선 비교 자료, 해외 Root 성공 당시 중동형 SW·AVN 모델, 중동 펌웨어 사용 이유와 필수 조건, 국내 동일 빌드 Navi APK·네이티브 라이브러리, 국내 Engineering APK·ODEX·Framework, 국내 순정 updater, 국내 amossu 존재·권한 정책. **P1**: 국내 build.prop·OS/하드웨어 정보, 내장 파티션·Recovery, 검증 가능한 백업·복구 사례, 해외 성공 당시 펌웨어 원본, 국내 시스템 펌웨어 전체. Engineering Mode 진입 절차와 비밀번호는 우선순위 질의에 포함하지 않는다.
+- 보류: AES/RSA 내부 구현 상세, OTP 드라이버·ioctl, PRNM·지도 콘텐츠 상세, MPD 인증, UPGRADE.LGK 처리, 기존 ENC/SIGN 반복, 기존 국내 자료 반복 분석, NUDL 추가 개발, 신규 바이너리 분석·도구 개발. 재개 조건 중 국내 Stinger Engineering Mode 성공 사례는 2026-11-29 사용자 실차 증거로 확인됐다. 이 증거로 기존 자료 대조와 문서 갱신 범위만 처리하며, 검증 가능한 백업·복구 사례나 별도 안전 승인 없이 실차 NO_GO를 해제하지 않는다.
+- **M1 부분 진전·미달성, M2 NO_GO, M3 미착수.** 신규 자료나 외부 답변만으로 실차 NO_GO가 자동 해제되지는 않는다.
 
 ## 10. 다른 LLM이 지켜야 할 조건
 
@@ -106,7 +108,7 @@
 - 국내 SoC·OS·Root·복구 성공을 추정으로 채우지 않는다. 해외 연구자의 주장, 프로젝트의 직접 정적 확인, 가설, 미확인을 구분한다.
 - 제조사 서버 접근·실제 파일 다운로드·외부 게시나 연락은 현재 금지한다. NUDL 추가 개발은 보류한다. 물리 SD 접근도 별도 승인 전 금지한다.
 - 외부 답변 수신 시 원문·작성자·날짜·URL을 기록하고 직접 확인과 제3자 의견을 구분한 다음 기존 결과·국내 baseline과 비교한다. 필요한 최소 후속 작업을 제안하고 사용자 리뷰·승인 후 시작한다.
-- 연구용 `analysis/`와 `upstream/`은 Git 제외 대상이다. 저장소 이력만으로 분석 자료를 복원할 수 있다고 가정하지 않는다.
+- 연구용 `analysis/`, `upstream/`과 민감 자료 `private/`, `private-research/`는 Git 제외 대상이다. 진입 절차·비밀번호·커뮤니티 원문·실차 사진은 외부 AI API·자동 컨텍스트·외부 검색에 전달하지 않는다. `.gitignore`는 접근 통제 자체를 보장하지 않고 기존 추적·커밋 이력 노출 여부는 별도 확인한다. 실제 원본이 없으면 임의 복원하지 않고 사용자 제공 대기로 기록한다. 저장소 이력만으로 분석 자료를 복원할 수 있다고 가정하지 않는다.
 
 ## 11. 환경, 자료 보존 및 역할
 
@@ -116,7 +118,7 @@ MacBook은 개발·Git·문서 관리 및 Navigation Updater 환경이고 ANALYS
 
 ## 12. 재개 조건과 최소 후속 작업
 
-신규 증거가 없으면 대기한다. 증거가 도착하면 ① 원문·출처·작성자·날짜 기록 ② 차량·지역·모델·SW와 신뢰 범위 확인 ③ 파일 크기·SHA-256·제공된 서명과 중복 확인 ④ 기존 연구 및 국내 Baseline 비교 ⑤ 해결 가능한 질문 식별 ⑥ 최소 후속 작업 제안 ⑦ 사용자 승인 후 연구 재개 순서로 처리한다. 실차 NO_GO는 별도 안전·복구 검토와 승인 없이 해제되지 않는다. [안전 규칙](../AGENTS.md), [복구 평가](STG05_REPORT.md), [기술 백로그](STG03_RESEARCH_BACKLOG.md), [결정 기록](DECISIONS.md)을 함께 참조한다.
+신규 증거가 없으면 대기한다. 2026-11-29 Engineering Mode 성공 증거는 이 순서에 따라 민감 원문·사진을 비공개로 분류하고, 차량·지역·SW·MICOM 일치를 기존 Baseline과 대조했으며, 메뉴 관찰과 기능·권한을 구분하고 최소 후속 범위만 남겼다. 원문·사진 파일은 로컬에서 확인하지 않았으므로 사용자 제공 대기로 기록한다. 앞으로 증거가 도착하면 ① 원문·출처·작성자·날짜를 비공개로 기록 ② 차량·지역·모델·SW와 신뢰 범위 확인 ③ 파일 크기·SHA-256·제공된 서명과 중복 확인 ④ 기존 연구 및 국내 Baseline 비교 ⑤ 해결 가능한 질문 식별 ⑥ 최소 후속 작업 제안 ⑦ 사용자 승인 후 연구 재개 순서로 처리한다. 실차 NO_GO는 별도 안전·복구 검토와 승인 없이 해제되지 않는다. [안전 규칙](../AGENTS.md), [Engineering Mode 안전 계획](ENGINEERING_MODE_SAFETY.md), [복구 평가](STG05_REPORT.md), [기술 백로그](STG03_RESEARCH_BACKLOG.md), [결정 기록](DECISIONS.md)을 함께 참조한다.
 
 
 공개 준비와 기술 주장별 추적은 [증거 인덱스](RESEARCH_EVIDENCE_INDEX.md) 및 [재현성 안내](REPRODUCIBILITY.md)를 따른다. 이 문서 정리는 연구 재개 승인이 아니다.

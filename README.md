@@ -24,7 +24,7 @@ The Korean unit's SoC, CPU ABI, RAM, OS, Android and kernel versions, bootloader
 
 ## Current research status
 
-STG03-13, its follow-up, STG03-14 and STG03-15 are APPROVED / COMPLETED_WITH_LIMITATIONS. STG01 public-evidence and Engineering Mode entry-path supplementation is final ACCEPTED; Engineering Mode implementation analysis is BLOCKED and repeated analysis of existing domestic material is PAUSED. Veloster N Dashboard is a P0 comparison subject and i30 PD Dashboard is a P1 port-structure comparison subject. These do not prove Korean Stinger root applicability. Domestic system evidence is INCOMPLETE; external new evidence is WAITING_FOR_NEW_EVIDENCE. Korean root applicability is UNVERIFIED/BLOCKED, ENC/LGK processing is UNRESOLVED, and equivalence to overseas native loading is UNVERIFIED. Actual backup and recovery remain UNVERIFIED. M1 is unmet, vehicle ADB/root and M2 are NO_GO, M3 and STG07–12 are not started; STP00–07 are deferred. Approval of the completed scope of STG02–04 does not mean their overall research objectives were achieved. L0 offline autonomy remains approved, without repeating analysis absent new evidence or a new question. [Roadmap](ROADMAP.md).
+STG03-13, its follow-up, STG03-14 and STG03-15 are APPROVED / COMPLETED_WITH_LIMITATIONS. STG01 public-evidence and Engineering Mode entry-path supplementation is final ACCEPTED. On 2026-11-29 the user reported successful Engineering Mode entry on the Korean vehicle (`CONFIRMED_ON_VEHICLE`); the entry method is private and not published here. Engineering Mode implementation analysis remains BLOCKED and repeated analysis of existing domestic material is PAUSED. The ADB menu was `NOT_FOUND_IN_INSPECTED_MENUS`, and the Korean ADB hide policy is `UNVERIFIED_KR`. Veloster N Dashboard is a P0 comparison subject and i30 PD Dashboard is a P1 port-structure comparison subject; K5 JF PE is an additional priority Korean comparison candidate. These do not prove Korean Stinger root applicability. Domestic system evidence is INCOMPLETE; Korean root applicability is UNVERIFIED/BLOCKED, ENC/LGK processing is UNRESOLVED, and equivalence to overseas native loading is UNVERIFIED. Actual backup and recovery remain UNVERIFIED. M1 has partial progress but is unmet, vehicle ADB/root and M2 are NO_GO, M3 and STG07–12 are not started; STP00–07 are deferred. Approval of the completed scope of STG02–04 does not mean their overall research objectives were achieved. L0 offline autonomy remains approved, without repeating analysis absent new evidence or a new question. [Roadmap](ROADMAP.md).
 
 ## Key findings
 
@@ -43,7 +43,7 @@ The immediate priority is new evidence, especially the successful overseas vehic
 
 ## Repository structure and reproducibility
 
-`docs/` contains research records and safety policy; `src/` contains local analysis tools; `tests/` contains independent tests. `analysis/`, `upstream/`, `firmware/`, `manifest/` and `evidence/` are excluded local materials, not restored by cloning Git. See [reproducibility](docs/REPRODUCIBILITY.md) for the published tools, dependencies and known test limits. Inputs such as firmware, APK, SO and SD images must be lawfully obtained separately. Prior hashes identify recorded samples, not manufacturer authenticity.
+`docs/` contains research records and safety policy; `src/` contains local analysis tools; `tests/` contains independent tests. `analysis/`, `upstream/`, `firmware/`, `manifest/`, `evidence/`, `private/` and `private-research/` are excluded local materials, not restored by cloning Git. Sensitive Engineering Mode evidence is kept outside Git where possible; `.gitignore` is not an access-control mechanism. See [reproducibility](docs/REPRODUCIBILITY.md) for the published tools, dependencies and known test limits. Inputs such as firmware, APK, SO and SD images must be lawfully obtained separately. Prior hashes identify recorded samples, not manufacturer authenticity.
 
 ## Known limitations
 
@@ -51,7 +51,7 @@ No matching Korean system image or validated recovery path is available. APK pac
 
 ## Safety and recovery policy
 
-No physical SD access, vehicle connection, ADB, root, Engineering Mode, firmware modification, creation, installation or cross-region flashing is authorized by this project page. Do not alter MICOM or ECUs or transmit arbitrary CAN messages. Actual recovery remains unverified. The source SD must never be written; preserved copies are untrusted inputs. See [safety policy](docs/SAFETY.md) and [AGENTS.md](AGENTS.md).
+No physical SD access, vehicle connection, ADB, root, Engineering Mode setting changes, firmware modification, creation, installation or cross-region flashing is authorized by this project page. The user's observed Engineering Mode entry is a private research fact, not an authorization for others to repeat it. Do not alter MICOM or ECUs or transmit arbitrary CAN messages. Actual recovery remains unverified. The source SD must never be written; preserved copies are untrusted inputs. See [safety policy](docs/SAFETY.md), [Engineering Mode safety](docs/ENGINEERING_MODE_SAFETY.md) and [AGENTS.md](AGENTS.md).
 
 ## Related projects
 

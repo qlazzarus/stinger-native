@@ -61,3 +61,5 @@ STG05A~E 조사 완료 승인. 실제 복구 수단 확보는 미달성이다. L
 
 사용자가 STG03-15 최종 완료를 APPROVED/COMPLETED_WITH_LIMITATIONS로 승인하고 ENC/SIGN·해외 네이티브 연구 종결을 지시했다. 기술 정정: 내부 앱 데이터 저장소 표현, SIGN 기능 종류와 실제 검증 성공 구분, SIGN 8건 불일치 원인 미확정, `System.load()`는 코드상 성공 조건 뒤에 위치, updater/Engineering 직접 연결 근거 미발견, 해외 구조를 국내 사실로 확대 금지. 권한 확인: package `com.mnsoft.navi`, sharedUserId·권한 목록·시스템 앱 선언·UID/GID·SELinux 도메인 근거 없음(UNKNOWN), Manifest 선언과 런타임 권한 구분. 국내 시스템 자료 INCOMPLETE, 외부 WAITING_FOR_EVIDENCE, Root UNVERIFIED/BLOCKED, ENC/LGK UNRESOLVED, M1 미달성, M2 NO_GO, M3 미착수.
 
+- 2026-11-29: 사용자가 국내 2020 Stinger 실차 Engineering Mode 진입 성공과 메뉴 목록을 보고했다. 진입 성공 `CONFIRMED_ON_VEHICLE`, 최초 진입 방법 `USER_VERIFIED_PRIVATE`; 진입 절차·비밀번호·커뮤니티 원문·실차 사진은 비공개로 분류하고 공개 문서·Issues·커밋 메시지·외부 AI에 전달하지 않는다. 구현 분석 `BLOCKED`, ADB 메뉴 `NOT_FOUND_IN_INSPECTED_MENUS`, 국내 ADB 숨김 정책 `UNVERIFIED_KR`, Root 적용성 `UNVERIFIED/BLOCKED`, 실차 ADB·Root `NO_GO`, M1 부분 진전·미달성, M2 NO_GO 유지. K5 JF PE 국내형을 우선 비교 대상으로 추가하고 기존 자료 대조·문서 갱신 외 신규 분석은 시작하지 않는다.
+

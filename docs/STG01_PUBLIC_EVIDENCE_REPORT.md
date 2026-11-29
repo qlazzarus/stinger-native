@@ -470,3 +470,137 @@ SW 정보 화면 구현 확인의 최소 파일은 `HKMC_SwUpdate.apk`와 짝 OD
 | Veloster N 260114와 V126의 확보 방식 | 공통점은 특정 빌드를 식별하고 업데이트 다운로드 산출물을 보존한 뒤 암호화된 외부 ZIP과 `/app`·`/framework`·리소스를 함께 정적 분석했다는 점이다. 차이는 V126이 `bkcrack` 알려진 평문 공격으로 `update.zip`/`otacerts.zip`을 열고 system 목록을 확인한 저자 보고인 반면, Veloster N은 `nudl`로 확보한 `JSN.KOR.SOP.V141.260114.STD_H`의 `system.ext4`/sparse/`debugfs` 경로를 문서화했고 framework 30개가 실차와 달랐다. 양쪽 모두 특정 사례이고 국내 Stinger 동일 빌드 자료는 아니다. |
 
 결론: Tucson V140에도 V126과 **같은 경로·같은 종류**의 `update_package.zip`이 있지만 **동일 시스템 패키지라고 볼 근거는 없다**. 기존 확보 자료 및 인벤토리의 검토 범위에서는 추가 시스템 패키지가 식별되지 않았다. 현재 확보한 증거로는 Tucson 연구의 국내 ENC 분석 직접 적용 가능성을 입증할 수 없다. 미확인 내부 구성 요소의 존재 가능성이나 향후 기술적 적용 가능성까지 배제하지 않는다. V126 원문은 이미 STG03-09에서 확보·인용된 자료와 실질적으로 동일하다. 따라서 기존 결론을 변경할 신규 증거는 없으며 상태는 `BLOCKED`, 기존 국내 자료 분석은 `PAUSED`, 외부 신규 증거는 `WAITING_FOR_NEW_EVIDENCE`로 유지한다. 48절의 교차 검토 결과는 수행 범위 기준 `ACCEPTED`다.
+
+## 49. 신규 국내 Gen5 ADB 성공 사례 재검토 — Veloster N Dashboard
+
+사용자 지시로 같은 `STG01` 범위에서 `reikop/veloster-n-dashboard`의 README, `INSTALL.md`, `docs/ADB.md`, `docs/STATUS.md`, `docs/BUILD.md`, 공개 소스, 커밋/PR API, i30 PD 포크 소스를 다시 확인하고 기존 로컬 DEX/JNI/XML 산출물과 대조했다. PC 정적 조회만 수행했고 저장소 복제, 파일 다운로드, 코드 실행, 실차 연결, ADB 활성화, Factory Test 명령 입력, OEM 차량 제어 호출, 펌웨어 수정, 외부 연락, 신규 작업 ID 생성은 하지 않았다. 비공개 Engineering Mode 진입 절차·비밀번호·실차 사진은 이 절에 옮기지 않고 외부 조회에도 전달하지 않았다.
+
+이번 조회에서 재고정한 공개 출처는 다음과 같다.
+
+| 출처 | 고정값 | 확인 범위 |
+|---|---|---|
+| `reikop/veloster-n-dashboard` `main` HEAD | commit `908a5546859a537683f97d637e2c216b251a576b`, tree `99784461be96c277484dbde661cb75559468d5d7`, 2026-11-28T01:30:29Z, "Release 1.15.0: USB update" | README, INSTALL, docs, 트리, 커밋 조회 시점 |
+| `shared/src/com/veloster/vehicle/UsbDebugControl.java` | blob `e363ef84ad71e9739ca9e6b64994b28220195312`, 1,420 bytes | `MiscManager.setSystem` reflection, feature/property 확인 |
+| `shared/src/com/veloster/vehicle/FontManager.java` | blob `2593506b46eb5828e5b619dd3044018882d71840`, 18,092 bytes | `/system/bin/amossu` 호출, REBOOT 권한 확인 포함 |
+| `apps/hub/AndroidManifest.xml` | blob `f9e207eeee192890cbbb13e9696b89068ab939c3`, 3,654 bytes | My Apps 매니페스트 존재 확인; 전체 권한은 별도 심사 필요 |
+| `sung9155/i30-pd-dashboard` `main` HEAD | commit `30b7add48b731577c76440dd4b7aaa67e31f2ab7`, 2026-11-28T15:22:42Z 작성, 2026-11-29T01:37:43Z 커밋 | 포크의 현재 main; 이전 보고의 `ea824ebe...`는 조회 시점 값 |
+| PR #23 | state `open`, `merged=false`, head `b322ddee47681b043a2acd9002423067543bef4c`, base `908a5546...`, 1 commit, 12 files, +550/-8 | 보안 근거/reproducible build 주장은 main 확정 증거가 아님 |
+
+이 절에서 “로컬 DEX/JADX 산출물”은 2020 국내 Stinger 실차에서 추출한 DEX가 아니라 **미국형 `HKMC_Navi_GEN5_MOBIS_ExSL.apk`(939,572 bytes, SHA-256 `0b99fc...8a4f`)**를 STG03-08에서 JADX로 디컴파일한 `analysis/stg03-08-jadx/sources`다. 입력 식별과 해시는 `docs/STG03_08_REPORT.md` 6항·`docs/STG03_15_REPORT.md` 및 `manifest/usa_stinger_2019_21_CK19_V140_inventory.json` 38~41행에 있다. 아래 “국내 공통 참조 가능” 판정은 이 미국형 앱 산출물에 대한 정적 확인이며 국내 Stinger APK/ODEX 본체 확보를 뜻하지 않는다. 신규 역분석 없이 기존 산출물의 식별자·라인만 재인용한다.
+
+확인 수준은 다음과 같이 구분한다. `SIMPLE_REFERENCE`는 import·문자열·component 상태 조회처럼 식별자가 나타나는 수준, `CALL_SITE`는 객체 생성과 메서드 호출 지점이 있는 수준, `IMPLEMENTATION_BODY`는 해당 클래스/메서드의 실제 구현 본체를 확보한 수준이다. 이 절에서 `IMPLEMENTATION_BODY`로 확정된 OEM 항목은 없다.
+
+### 49.1 Diagnosis/Factory Test 구조와 표시 조건
+
+`docs/ADB.md`는 최초 진입 위치를 **Settings → SW 정보/업데이트** 화면으로 설명한다. 숨은 5+1 터치와 연도 선택 규칙은 **다운로드본 `260114`의 코드 경로 분석**이며, 모든 실차 버전의 같은 화면·인증 값을 확인한 것으로 제시하지 않는다. 진입 처리 개념은 `SystemInfo` click → `InputPasswordExt` → `Calendar.YEAR` 참조다. 구체 인증 값은 이 문서에 옮기지 않는다.
+
+USB 디버깅 단계는 **Diagnosis → Factory Test**이며 `DTC for developer`와 다르다. 분석본의 `sendCmd` 입력 형식은 `0A 01` → `65 01` → `0A 02` 세 줄이고, `65` 처리는 factory mode 상태를 요구하며 종료 처리에 USB 상태 복구 코드가 없다고 문서는 설명한다. OFF는 가운데 줄을 `65 00`으로 바꾼다. 이 명령은 Stinger 실차에 입력하지 않는다. `INSTALL.md`도 같은 순서를 차 화면 수동 조작으로 안내하면서, 화면 반응이 없어도 노트북 측 변화로 나타날 수 있다고 적는다.
+
+Veloster N의 Engineering Mode 진입 성공 근거는 순정 APK/ODEX와 framework/resource의 code path 분석이다. Stinger의 2026-11-29 실차 Engineering Mode 진입은 `CONFIRMED_ON_VEHICLE`이지만 확인 메뉴에 `Module Info`와 ADB 메뉴가 없었고(`NOT_FOUND_IN_INSPECTED_MENUS`) 국내 ADB 숨김 정책은 `UNVERIFIED_KR`이다. 진입 성공은 Factory Test 존재, ADB 표시, 권한, 안전한 설정 변경을 뜻하지 않는다.
+
+### 49.2 `MiscManager.setSystem()`과 `sendCmd` 호출 경로
+
+Veloster N `UsbDebugControl.java`는 `com.hkmc.misc.MiscManager`를 reflection으로 생성하고 `setSystem(int)`에 `5`(ON) 또는 `6`(OFF)을 전달한다. 상태 확인은 `com.hkmc.Feature.hasFeature("com.hkmc.software.ium")` 분기로 `sys.usb.config` 또는 `persist.sys.dipo.state`를 읽는다. `ium`일 때 ON은 `adb`, OFF는 `host`; 비(非)`ium`일 때 ON은 `debug`, OFF는 `carplay` 문자열을 상태로 해석한다.
+
+i30 PD 포크는 `ium` feature가 없으면 `intent.action.FACTORY_TEST` + `intent.extra.FACTORY_TEST` broadcast로 `{0x0A,0x01}`, `{0x65,0x01/0x00}`, `{0x0A,0x02}`를 800ms 간격으로 보낸다. 주석은 시스템 `MicomFactoryService`가 micom에 전달해 포트를 즉시 전환하고, 재시작 시 CarPlay로 돌아간다고 설명한다. 이는 **PD 포크 소스의 구현 주석**이지 Stinger의 service 존재나 동작 증거가 아니다. `sendCmd` 메서드 자체는 이번 공개 소스 조회에서 별도 클래스로 열지 못했고, Factory Test 문자열 경로는 `docs/ADB.md`의 분석본 보고와 i30 broadcast 코드로만 확인했다.
+
+기존 미국형 JADX 산출물(`analysis/stg03-08-jadx/sources`)에서 확인된 `MiscManager` 근거는 다음과 같다.
+
+- `com/mnsoft/navi/NativeCall.java` 36행: `import com.hkmc.misc.MiscManager;` — `SIMPLE_REFERENCE`.
+- `com/mnsoft/navi/NativeCall.java` 3172~3173행: `new MiscManager(getCurrentContext())` 후 `getLCDTemperature()` 호출 — `CALL_SITE`.
+- `com/mnsoft/navi/NativeCall.java` 3186~3187행: `new MiscManager(...)` 후 `getLCDInfo()` 호출 — `CALL_SITE`.
+- `com/mnsoft/navi/util/NaviConfig.java` 1378~1379행: `new MiscManager(...)` 후 `setNavigationForeground(state)` 호출 — `CALL_SITE`.
+- `MiscManager` 자체의 선언 또는 구현 본체 파일은 확보되지 않아 `IMPLEMENTATION_BODY`는 `UNKNOWN`이다.
+
+위 지정 범위에서 `setSystem(5/6)`, `com.hkmc.software.ium`, `FACTORY_TEST` broadcast, `MicomFactoryService`, `sendCmd`, `InputPasswordExt`는 확인되지 않았다. 따라서 `MiscManager` 객체 자체는 공통 참조 가능하지만 **USB 디버깅 호출 경로의 동일성은 UNKNOWN**이다. 추가로 Factory Test 미발견은 `NOT_FOUND_IN_INSPECTED_MENUS`로 유지하며 기능 부재를 뜻하지 않는다.
+
+### 49.3 Engineering Activity와 패키지 식별자
+
+Veloster N 문서가 말하는 진입 UI는 `SystemInfo`/`InputPasswordExt` code path이고, OEM 코드 원문은 배포하지 않는다. `docs/BUILD.md`는 빌드 전용 OEM 선언이 APK에 포함되지 않으며 실제 실행에는 차량의 `automotive` 라이브러리가 필요하다고 명시한다. i30 PD도 같은 패키지 계승을 보이지만 feature 분기가 다르다.
+
+기존 미국형 JADX 산출물에서는 다음만 확인했다.
+
+- `com/mnsoft/navi/NaviDeviceManager.java` 23행: `import com.hkmc.device.EngineeringMode;` — `SIMPLE_REFERENCE`; 580~583행: `getEngineeringMode()`가 `new EngineeringMode(getContext())`를 반환 — `CALL_SITE`.
+- `com/mnsoft/navi/util/NaviConfig.java` 1244~1248행: `ComponentName.unflattenFromString("com.hkmc.system.app.swupdate/.UpdateModeActivity")`로 component enabled 상태를 조회 — `SIMPLE_REFERENCE` + 상태 조회; 2265~2269행: `com.android.settings.deviceinfo.SystemInfoActivity` intent를 설정하고 launch — `CALL_SITE`.
+- `com/mnsoft/navi/util/NaviConfig.java` 2375~2376행: `new EngineeringMode(...)` 후 `requestVersion(19)` 호출 — `CALL_SITE`.
+- 기존 46절의 `NativeCall.java` 판독은 `getEngineeringMode().onChangedMyDataButtonState(...)` 참조를 기록하지만 이번 지정 범위 재검색에서는 해당 라인을 다시 열지 않았다.
+
+이는 참조·component 상태 조회·제한적 객체 생성 호출 골격이며 `IMPLEMENTATION_BODY`가 아니다. `HKMC_EngineerMode.apk/.odex`, `InputPasswordExt` 리소스, manifest, 권한 정책, 실제 Activity/Service 구현 본체는 확보되지 않았다. Stinger 확인 메뉴에 `Module Info`가 없었으므로 Veloster N의 `ADB_HIDE_FEATURE` 표시 조건을 Stinger에 대입할 수 없다. Factory Test 미발견을 근거로 기능 부재를 단정하지 않으며 차량별 구성, 지역 설정, Feature Flag, SW 빌드 차이, 별도 진단 메뉴, 기능 제거 가능성은 모두 미검증 가설로 유지한다.
+
+### 49.4 gen5fw ADB 숨김 정책과의 차이
+
+`upstream/gen5fw/README.md`와 `analysis/stg03-09-public/gen5-followup.html`은 해외 펌웨어에서 `/etc/permissions/com.hkmc.software.engineermode.adb_hide.xml`의 `com.hkmc.software.engineermode.adb_hide` feature를 제거하거나 `mDispAdb`를 바꾸는 방식으로 ADB 항목을 노출한 사례를 보고한다. `ADB_HIDE_FEATURE`가 있으면 `mDispAdb`와 무관하게 visibility를 `GONE`(8)으로 만든다는 설명도 해외 정적 분석에 속한다.
+
+Veloster N은 이더넷 ADB 탭 숨김 feature를 code path로 설명하지만 Wi-Fi ADB broadcast를 PC 최초 진입 수단으로 제시하지 않는다. 국내 Stinger에서는 ADB 메뉴가 관찰 메뉴에 없고 feature XML 본체도 없으므로, 국내 정책을 `ADB_HIDE_FEATURE`로 설명할 수 없다. 세 사례는 모두 별개다: (A) gen5fw 해외 펌웨어 수정·재패키징 보고, (B) Veloster N 순정 code path 분석 및 해당 기기 ADB 성공 보고, (C) 국내 Stinger 진입 성공 관찰과 ADB 메뉴 미발견.
+
+### 49.5 기존 JNI/DEX/XML 자료의 식별자 존재 여부
+
+| 식별자 | 기존 확인 위치 | 판정 |
+|---|---|---|
+| `MiscManager`, `setNavigationForeground`, `getLCDTemperature`, `getLCDInfo` | 미국형 JADX `NativeCall.java` 36·3172~3173·3186~3187행, `NaviConfig.java` 1378~1379행 | `SIMPLE_REFERENCE` + `CALL_SITE`; `IMPLEMENTATION_BODY`와 USB `setSystem(5/6)`는 미확인 |
+| `com.hkmc.software.ium`, `FACTORY_TEST`, `MicomFactoryService`, `sendCmd`, `InputPasswordExt` | 지정한 기존 JADX 산출물에서 미확인 | `UNKNOWN`; 공개 PD 소스 문맥에만 존재 |
+| `EngineeringMode`, `getEngineeringMode`, `requestVersion(19)` | 미국형 JADX `NaviDeviceManager.java` 23·580~583행, `NaviConfig.java` 2375~2376행 | `SIMPLE_REFERENCE` + `CALL_SITE`; `IMPLEMENTATION_BODY` 미확보 |
+| `UpdateModeActivity`, `SystemInfoActivity` | 미국형 JADX `NaviConfig.java` 1244~1248·2265~2269행 | `SIMPLE_REFERENCE` + component 상태 조회/intent launch; 화면·Activity 본체 미확보 |
+| `adb_hide`, `mDispAdb`, `ADB_HIDE_FEATURE`, `com.hkmc.software.engineermode.adb_hide.xml` | 해외 HTML 344~349행/upstream README 69~74행 | `OVERSEAS_STATIC`; 국내 `UNKNOWN` |
+| `/system/bin/amossu` | Veloster N 공개 소스에 존재 | `VERIFIED_SOURCE`(Veloster N); 국내 존재 `UNKNOWN`, 소유자 `UNKNOWN`, 권한 `UNKNOWN`, setuid 적용 `UNKNOWN`, 호출 정책 `UNKNOWN`, Root Shell 확보 가능성 `UNKNOWN` |
+| `18d1:d00d`, `Telechips / DiPO`, `jsn_kr`, `eng.vmadmin.20250902.081552` | Veloster N 문서에만 존재 | `VERIFIED_DOCUMENT`(Veloster N); Stinger USB 열거 증거 없음 |
+
+`analysis/stg03-14-objdump-*.txt`의 `d00d`는 우연한 ARM/Thumb 명령 값이며 USB PID `0xd00d`의 증거가 아니다.
+
+### 49.6 USB VID/PID와 연결 구조
+
+Veloster N `docs/ADB.md`의 성공 사례 USB 이름은 `Telechips / DiPO`, VID `0x18d1`, PID `0xd00d`다. 대상 확인은 `adb devices -l`, `adb shell getprop ro.product.name`, `ro.build.version.sdk`, `ro.build.version.incremental`로 `jsn_kr`, `17`, `eng.vmadmin.20250902.081552`를 확인한다. 문서는 데이터 케이블, 케이블 교체 이력, A-A/OTG 조합의 USB 역할 차이, 두 호스트 전원 직접 연결 금지를 별도로 설명한다. 설정 ON은 물리 열거 성공이 아니다.
+
+국내 Stinger에서는 USB VID/PID, gadget 설정, port host/device 역할, `adbd` 존재, 커넥터 조합, 물리 열거 로그가 모두 `UNKNOWN`이다. 실차 USB 연결은 `NO_GO`이고 USB Host 포트 간 직접 연결도 금지한다.
+
+### 49.7 일반 ADB shell, APK 설치, Root 권한의 검증 수준 구분
+
+| 수준 | Veloster N/i30 PD 공개 근거 | 국내 Stinger 판정 |
+|---|---|---|
+| OEM USB 디버깅 요청 | `UsbDebugControl.java` 소스와 문서에 존재 | `UNKNOWN`; feature/service 본체 없음 |
+| 물리 USB 열거 | Veloster N 문서가 `adb devices -l`, USB 이름/VID/PID 보고 | `UNKNOWN`; 로그 없음, 실차 NO_GO |
+| ADB shell | `adb shell getprop` 성공 보고; 구형 adbd에서 `adb shell -T` 실패 언급 | `UNKNOWN`; shell 세션 증거 없음 |
+| 일반 APK 설치 | `adb install -r N-Dashboard-API17.apk`, `My-Apps-API17.apk` Success 보고; 서명 및 V1/JAR 요구 | `UNVERIFIED`; ABI/API/서명/설치 경로 미확인 |
+| My Apps 실행 | `adb shell am start -n com.veloster.carplayhub/.HubActivity`, 바로가기/알림 경로 | `UNVERIFIED`; 실행 진입점과 서명 신뢰 미확인 |
+| Root helper 호출 | `FontManager.root()`가 `/system/bin/amossu`를 `ProcessBuilder`로 실행 | `UNKNOWN`; Stinger에 파일/권한 증거 없음 |
+| Root shell 획득 | Veloster N 차주가 `amossu root`를 확인했다는 `RESEARCHER_REPORTED` | `UNVERIFIED/BLOCKED`; 독립 로그와 국내 적용성 없음 |
+| 시스템 수정 지속성 | 글꼴 적용은 재부팅 후 표시를 요구하나 실차 확인 범위 미보고 | `UNVERIFIED`; 복구 수단도 미검증 |
+
+요청한 OEM USB 디버깅 검증 수준을 항목별로 분리하면 다음과 같다.
+
+| 검증 항목 | Veloster N | i30 PD | 국내 Stinger |
+|---|---|---|---|
+| 공개 소스 구현 존재 | `UsbDebugControl.java`에 OEM reflection 구현 존재 | 포크에 feature 부재 시 Factory Test broadcast 구현 존재 | 해당 호출 경로 `UNKNOWN`; 기존 미국형 JADX에도 `setSystem(5/6)` 없음 |
+| 개발자 실차 성공 보고 | README/INSTALL/ADB 문서에 특정 차주 성공 보고 존재 | 별도 실차 성공 보고를 이번 조회에서 확정하지 않음 | 해당 보고 없음 |
+| 독립 재현 여부 | 이번 문서 재검토만 수행; 독립 재현 아님 | 코드 존재만으로 독립 실차 성공 확정 불가 | `NOT_REPRODUCED`; 실차 NO_GO |
+| ADB Shell 확보 | `adb shell getprop` 성공 보고 존재 | 미확인 | `UNKNOWN`; shell 세션 증거 없음 |
+| APK 설치 성공 | Dashboard와 My Apps의 `adb install -r` Success 보고 존재 | 미확인 | `UNVERIFIED`; ABI/API/서명/경로 미확인 |
+| Root Shell 확보 | `amossu root`는 연구자 보고 수준 | 미확인 | `UNVERIFIED/BLOCKED` |
+| 재부팅 지속성 | 글꼴 표시 요구는 있으나 실차 확인 범위 미보고 | 미확인 | `UNVERIFIED`; 백업·복구도 미검증 |
+
+따라서 “국내 Gen5 ADB 성공 사례”는 **Veloster N JSN 차량과 i30 PD 포크 맥락의 성공/보고**다. i30 PD의 코드 존재는 독립적인 실차 성공 확정 근거가 아니다. ADB 연결, APK 설치, root shell은 서로 다른 검증 단계이며 그 어느 것도 2020 Stinger 국내형에서 재현되지 않았다.
+
+### 49.8 i30 PD와의 공통점과 차이
+
+공통점은 `com.veloster.*` 패키지 계승, Java 7/API 17/DEX 035, 낮은 Android API, OEM `automotive` 컴파일 의존, reflection 기반 OEM 호출, ADB 요청과 물리 연결의 분리다. 차이는 Stinger/Veloster N의 `com.hkmc.software.ium` feature 분기와 `MiscManager.setSystem(5/6)` 경로에 비해 i30 PD는 feature 부재 시 Factory Test broadcast와 `MicomFactoryService` 주석 경로를 사용한다는 점이다. 서명 신호 해석과 차량별 데이터도 포크마다 다르다. 이번 조회에서 i30 PD HEAD는 `30b7add4...`로 이전 문서의 `ea824ebe...`와 달라, 포크는 가변 소스로만 취급한다.
+
+이 공통점은 “Dashboard 아키텍처가 두 플랫폼에 이식됐다”는 근거이지 “Stinger Gen5 Standard에 같은 OEM API/feature/서명/USB 경로가 있다”는 증명이 아니다.
+
+### 49.9 초기 APK 설치 이후 My Apps의 OEM 기능 호출 구조
+
+설치 전에는 순정 SW 정보 화면의 최초 진입과 Factory Test가 필요하고, 설치 후에는 이미 설치된 앱에서 `MiscManager.setSystem()` 또는 PD Factory Test broadcast로 USB 디버깅을 요청할 수 있다. `docs/ADB.md`는 “처음 앱을 설치하기 전에는 이 버튼을 사용할 수 없다”고 명시한다. 즉 **설치 후 호출 경로의 존재는 초기 진입 가능성의 근거가 아니다**.
+
+Veloster N 1.11.0은 N Dashboard 설정 → 정보 → USB 디버깅을 추가했고, My Apps는 `com.veloster.carplayhub/.HubActivity`를 launch 한다. 앱은 `UsbDebugControl`, `FontManager`, OEM shared library를 사용하지만 공개 빌드는 서명 전 APK까지만 만들며 AOSP platform test key 서명 사례와 V1/JAR 요구가 문서화돼 있다. 실제 Stinger에서는 서명 신뢰, install 경로, OEM 공유 라이브러리, ABI/API, 런치 진입점, 재부팅/복원 정책이 대부분 `UNKNOWN`이므로 My Apps 구조를 그대로 전용할 수 없다.
+
+### 49.10 완료 조건 직접 답과 기존 연구 차이
+
+1. **기존 연구와 신규 연구의 기술적 차이:** 기존 gen5fw/xakcop 계열은 해외 펌웨어 수정과 Recovery/`adb_hide`/`amossu` 보고다. Veloster N은 순정 APK/ODEX·framework code path 분석과 특정 JSN 실차에서 ADB/APK 설치 성공을 문서화한다. i30 PD는 같은 앱 계승이지만 Factory Test/Micom 분기가 다르다. 국내 Stinger는 Engineering Mode 진입만 확인됐고 구현·ADB·root는 미확인이다.
+2. **국내 Stinger 적용 가능성:** 부분 비교 가치만 있다. `MiscManager` 참조는 기존 미국형 JADX 산출물에 있지만 국내 Stinger APK/ODEX 본체, USB `setSystem`, feature, service, 권한, ADB, root helper, 백업·복구 증거가 없어 적용 가능성은 `UNVERIFIED/BLOCKED`다.
+3. **관련 식별자와 근거 파일:** 위 49.5 표와 22·35~46절 참조. 핵심 로컬 파일은 `analysis/stg03-08-jadx/sources/com/mnsoft/navi/util/NaviConfig.java`, `NaviDeviceManager.java`, `NativeCall.java`, `analysis/stg03-09-public/gen5-followup.html`, `upstream/gen5fw/README.md`다.
+4. **ADB/Root 구분:** OEM 요청, 물리 열거, shell, APK 설치, root helper 호출, root shell을 별개로 기록했다. ADB 연결은 root를 뜻하지 않고, 앱 설치는 시스템 수정 권한을 뜻하지 않는다.
+5. **추가 확보가 필요한 시스템 구성 요소:** 같은 빌드의 `HKMC_EngineerMode.apk/.odex`, `HKMC_SwUpdate.apk/.odex`, framework/resource, `build.prop`/`default.prop`/`packages.xml`, `adbd`, USB gadget/init 설정, `MicomFactoryService`, `com.hkmc.software.ium`, `adb_hide` feature, `amossu` owner/mode/정책, 검증 가능한 백업·복구 자료.
+6. **안전한 최소 후속 범위:** K5 JF PE와 Stinger의 공개 버전/빌드/메뉴 구조를 기존 문서로 비교하고, 위 식별자를 기존 비민감 자료에서만 대조한다. 새 다운로드, 바이너리 분석, 도구 개발, 실차 연결, 설정 변경, 펌웨어 작업은 포함하지 않는다.
+7. **기존 결론 변경:** 없다. 실차 ADB/Root `NO_GO`, M1 부분 진전·미달성, M2 `NO_GO`, M3 미착수, Engineering 구현 분석 `BLOCKED`, 기존 국내 자료 분석 `PAUSED`를 유지한다.
+8. **공개 정책:** 비공개 진입 절차·인증 값·실차 사진은 기록하지 않았고 외부 검색 질의에 전달하지 않았다. Veloster N 공개 문서의 구체 인증 값도 재인용하지 않았다. 공개 프로젝트의 인증 값도 핵심 근거에 필요하지 않으므로 출력하지 않았다. 민감 자료가 포함된 경로는 외부 AI 컨텍스트와 검색 범위에서 제외했고, 기존 검사 결과는 이 절의 지정 범위 검사로 한정한다. PR #23은 열린 PR이므로 attestation/재현 빌드 주장을 main 확정 증거로 쓰지 않는다.
+
+9. **최종 상태:** 이 최소 보완은 `COMPLETED_WITH_LIMITATIONS`다. 실차 ADB/Root는 `NO_GO`를 유지하고 신규 작업 ID, 신규 펌웨어 다운로드, 신규 바이너리 분석, 도구 개발, 실차 연결, 설정 변경, Factory Test 명령 입력, OEM API 실행, ADB/Root 시험, 승인 없는 commit/push는 수행하지 않았다.

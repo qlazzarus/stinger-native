@@ -57,3 +57,4 @@ __pycache__/
 
 # 비공개 연구 기록 및 법률 검토
 /private-research/
+/private/

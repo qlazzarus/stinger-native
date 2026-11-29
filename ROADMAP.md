@@ -18,15 +18,15 @@
 | STG11 | 홈 서버 및 외부 서비스 연동 | 미착수 |
 | STG12 | 안정화, 자동 실행 및 유지보수 | 미착수 |
 
-STP00~STP07은 보류, CROSS-01·02와 STG01 공개 증거·Engineering Mode 역추적 보완은 최종 완료 승인이다. Veloster N Dashboard는 P0 비교 연구 대상, i30 PD Dashboard는 P1 이식 구조 비교 대상으로 유지한다. 국내 DEX에서 EngineeringMode 객체 생성·호출과 SW 정보 component/intent 참조를 확인했으나 구현 본체와 순정 최초 진입 UI·인증 구현은 미확보다. 진입 실패 원인은 UNKNOWN, 구현 분석은 BLOCKED, 기존 국내 자료 분석은 PAUSED다. 국내 Stinger 동일 빌드 시스템 자료는 여전히 INCOMPLETE다. NUDL은 CLOSED_WITH_LIMITATIONS, 외부 신규 증거는 WAITING_FOR_NEW_EVIDENCE, 국내 Root 적용성은 UNVERIFIED/BLOCKED다. 실차 ADB·Root는 NO_GO다.
+STP00~STP07은 보류, CROSS-01·02와 STG01 공개 증거·Engineering Mode 역추적 보완은 최종 완료 승인이다. Veloster N Dashboard는 P0 비교 연구 대상, i30 PD Dashboard는 P1 이식 구조 비교 대상으로 유지한다. 국내 DEX에서 EngineeringMode 객체 생성·호출과 SW 정보 component/intent 참조를 확인했으나 구현 본체와 순정 최초 진입 UI·인증 구현은 미확보다. 2026-11-29 사용자 실차 보고로 국내 Engineering Mode 진입은 CONFIRMED_ON_VEHICLE, 최초 진입 방법은 USER_VERIFIED_PRIVATE다. 진입 절차·비밀번호·커뮤니티 원문·실차 사진은 비공개 민감 자료다. ADB 메뉴는 NOT_FOUND_IN_INSPECTED_MENUS, 국내 ADB 숨김 정책은 UNVERIFIED_KR이다. 진입 성공은 구현 분석 BLOCKED, 기존 국내 자료 분석 PAUSED, 국내 Root 적용성 UNVERIFIED/BLOCKED, 실차 ADB·Root NO_GO를 해제하지 않는다. K5 JF PE 국내형을 우선 비교 대상으로 추가한다. 국내 Stinger 동일 빌드 시스템 자료는 여전히 INCOMPLETE다. NUDL은 CLOSED_WITH_LIMITATIONS이며 외부 신규 증거는 WAITING_FOR_NEW_EVIDENCE다.
 
 | 마일스톤 | 상태 |
 |---|---|
-| M1: 국내 동일 빌드 시스템 자료 확보 및 PC 정적 분석 | 미달성 |
+| M1: 국내 동일 빌드 시스템 자료 확보 및 PC 정적 분석 | 부분 진전, 미달성 (Engineering Mode 실차 진입 확인) |
 | M2: 실차 ADB 및 Root Shell 검증 | NO_GO |
 | M3: Hello, Stinger! 네이티브 앱 실행 | 미착수 |
 
-각 단계 완료는 사용자와 ChatGPT 리뷰 및 승인 후 확정한다. 기존 수행 범위의 승인은 목표 달성이나 실차 승인이 아니다. L0 오프라인 자율 승인은 유지하며 신규 증거 또는 구체적 신규 연구 질문 없이 반복하지 않는다. 재개는 국내 동일 빌드 시스템 파일, 국내 연구자의 기술적 답변, Issue #37의 유의미한 답변, 국내 Engineering Mode 성공 사례, 검증 가능한 백업·복구 사례, 기존 결론을 변경할 신규 공개 연구 중 유의미한 신규 증거가 확보된 경우에만 검토한다. 신규 증거는 실차 NO_GO를 해제하지 않는다. 상세 P0·P1과 출처·버전·해시 확인 항목은 인계 문서에 통합한다.
+각 단계 완료는 사용자와 ChatGPT 리뷰 및 승인 후 확정한다. 기존 수행 범위의 승인은 목표 달성이나 실차 승인이 아니다. L0 오프라인 자율 승인은 유지하며 신규 증거 또는 구체적 신규 연구 질문 없이 반복하지 않는다. 재개는 국내 동일 빌드 시스템 파일, 국내 연구자의 기술적 답변, Issue #37의 유의미한 답변, 국내 Engineering Mode 성공 사례, 검증 가능한 백업·복구 사례, 기존 결론을 변경할 신규 공개 연구 중 유의미한 신규 증거가 확보된 경우에만 검토한다. 2026-11-29 국내 Engineering Mode 성공 사례가 사용자 실차 증거로 확인됐으므로 문서·상태 갱신과 최소 후속 범위 검토만 수행한다. 신규 증거는 실차 NO_GO를 해제하지 않는다. 상세 P0·P1과 출처·버전·해시 확인 항목은 인계 문서에 통합한다.
 
 ## 과거 진행 기록
 
@@ -87,6 +87,13 @@ PREP01~03 완료 승인. L1 관찰은 필수 선행에서 제외하고 공식 �
 ### STG01 보완 조사 — 외부 증거 대기 (2026-11-28)
 
 STG01-SUPP A~C 완료 승인, 보완 조사 전체 부분 완료. 기존 국내 자료 반복 분석 **PAUSED**, 외부 자료 확보 **WAITING_FOR_EVIDENCE**. 성과·미검증·자료 우선순위·재개 승인 순서는 [STG01 연구 현황](docs/STG01_RESEARCH.md)에 정리했다. 기존 STG03·04 및 STG05 조사 승인 유지, 실차 ADB·Root NO_GO, Milestone 1 미달성. 신규 외부 증거 전 추가 분석을 시작하지 않는다.
+
+### 2026-11-29 국내 Engineering Mode 진입 증거 — 문서·상태 갱신
+사용자가 국내형 2020 Stinger 실차에서 Engineering Mode 진입 성공을 보고했다. 진입 성공은 `CONFIRMED_ON_VEHICLE`, 최초 진입 방법은 `USER_VERIFIED_PRIVATE`이며 절차·비밀번호·커뮤니티 원문·실차 사진은 비공개 자료로 분류한다. 확인 메뉴는 Navigation, Screen Capture, Log, Factory Reset, Telematics Server Setting, DMB EWS Test이며 Navigation 하위 GPS/DR/MM, Route, Debug, Config, Version과 추가 옵션을 확인했다. 메뉴 존재와 실제 기능·권한은 구분한다. ADB 메뉴는 `NOT_FOUND_IN_INSPECTED_MENUS`이고 국내 ADB 숨김 정책은 `UNVERIFIED_KR`이다. Engineering Mode 구현 분석은 `BLOCKED`, 국내 Root 적용성은 `UNVERIFIED/BLOCKED`, 실차 ADB·Root는 `NO_GO`, M1은 부분 진전·미달성, M2는 NO_GO다. 신규 바이너리 분석·도구 개발·설정 변경은 부대 범위가 아니다. [인계 문서](docs/STINGER_NATIVE_RESEARCH_HANDOFF.md).
+
+### 2026-11-29 국내 실차 Kernel Log·DropBox 증거 — 최종 정정 완료 (별도 상태)
+
+[국내 로그 증거 보고서](docs/STG01_KR_VEHICLE_LOG_EVIDENCE_REPORT.md)의 기존 Kernel Log·DropBox 추가 분석이 `APPROVED_WITH_MINOR_CORRECTIONS`에 따라 필수 정정·확인을 반영하고 `COMPLETED_WITH_LIMITATIONS`로 종료됐다. 신규 작업 ID 없음. `bits_per_pixel:32`를 Kernel Log 직접 기록으로 정정했고, Android 4.2.2·API 17·JDQ39·`LGE/koecn/koecn`·`TCC893X_EVM`·`user/release-keys`·2025-01-14 빌드 반영 여부를 확인했다. DropBox 커버리지는 전체 1,115 / 분석 성공 1,000 / 초과 접근 84 / 실패 2 / 미지원 21로 명시했다. `setSystem` 103건과 태그 71건은 오탐으로 유지한다. Engineering Mode 관찰 구성요소, Recovery 10개 비교, OEM 업데이터 문맥, p1~p23 매핑 출처를 로그 근거로 정리했다. 기존 STG01 승인 상태와 별도로 신규 증거 분석 상태를 관리하며, 실차 ADB·Root NO_GO, M1 미달성, M2 NO_GO, M3 미착수를 유지한다.
 
 ### STG01 공개 증거 보완 — 수행 범위 승인 (2026-11-29)
 
