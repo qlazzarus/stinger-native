@@ -5,7 +5,7 @@
 | 단계 | 목적 | 상태 |
 |---|---|---|
 | STG00 | 실차 AVN 모델 및 기준 버전 특정 | 완료 (사용자 제공 실차 확인) |
-| STG01 | 기존 Gen5 루팅 사례 및 오픈소스 분석 | 공개 증거 및 Engineering Mode 역추적 보완 최종 승인; 구현 분석 BLOCKED, 외부 신규 증거 대기 |
+| STG01 | 기존 Gen5 루팅 사례 및 오픈소스 분석 | 공개 증거·Engineering Mode 역추적·LGE 플랫폼 계보 연구 최종 승인(`APPROVED / COMPLETED_WITH_LIMITATIONS`); 구현 분석 BLOCKED, 외부 신규 증거 대기 |
 | STG02 | 동일 버전 순정 펌웨어 확보 및 무결성 확인 | 기존 수행 범위 승인; 추가 자료 필요 |
 | STG03 | 펌웨어 복호화, 추출 및 정적 분석 | 기존 수행 범위 승인 |
 | STG04 | 기존 루팅 방법과 현재 펌웨어 비교 | 기존 수행 범위 승인 |
@@ -18,7 +18,7 @@
 | STG11 | 홈 서버 및 외부 서비스 연동 | 미착수 |
 | STG12 | 안정화, 자동 실행 및 유지보수 | 미착수 |
 
-STP00~STP07은 보류, CROSS-01·02와 STG01 공개 증거·Engineering Mode 역추적 보완은 최종 완료 승인이다. Veloster N Dashboard는 P0 비교 연구 대상, i30 PD Dashboard는 P1 이식 구조 비교 대상으로 유지한다. 국내 DEX에서 EngineeringMode 객체 생성·호출과 SW 정보 component/intent 참조를 확인했으나 구현 본체와 순정 최초 진입 UI·인증 구현은 미확보다. 2026-11-29 사용자 실차 보고로 국내 Engineering Mode 진입은 CONFIRMED_ON_VEHICLE, 최초 진입 방법은 USER_VERIFIED_PRIVATE다. 진입 절차·비밀번호·커뮤니티 원문·실차 사진은 비공개 민감 자료다. ADB 메뉴는 NOT_FOUND_IN_INSPECTED_MENUS, 국내 ADB 숨김 정책은 UNVERIFIED_KR이다. 진입 성공은 구현 분석 BLOCKED, 기존 국내 자료 분석 PAUSED, 국내 Root 적용성 UNVERIFIED/BLOCKED, 실차 ADB·Root NO_GO를 해제하지 않는다. K5 JF PE 국내형을 우선 비교 대상으로 추가한다. 국내 Stinger 동일 빌드 시스템 자료는 여전히 INCOMPLETE다. NUDL은 CLOSED_WITH_LIMITATIONS이며 외부 신규 증거는 WAITING_FOR_NEW_EVIDENCE다.
+STP00~STP07은 보류, CROSS-01·02와 STG01 공개 증거·Engineering Mode 역추적 보완은 최종 완료 승인이다. Veloster N Dashboard는 P0 비교 연구 대상, i30 PD Dashboard는 P1 이식 구조 비교 대상으로 유지한다. 국내 DEX에서 EngineeringMode 객체 생성·호출과 SW 정보 component/intent 참조를 확인했으나 구현 본체와 순정 최초 진입 UI·인증 구현은 미확보다. 2026-11-29 사용자 실차 보고로 국내 Engineering Mode 진입은 CONFIRMED_ON_VEHICLE, 최초 진입 방법은 USER_VERIFIED_PRIVATE다. 진입 절차·비밀번호·커뮤니티 원문·실차 사진은 비공개 민감 자료다. ADB 메뉴는 NOT_FOUND_IN_INSPECTED_MENUS, 국내 ADB 숨김 정책은 UNVERIFIED_KR이다. 진입 성공은 구현 분석 BLOCKED, 기존 국내 자료 분석 PAUSED, 국내 Root 적용성 UNVERIFIED/BLOCKED, 실차 ADB·Root NO_GO를 해제하지 않는다. K5 JF PE 국내형을 우선 비교 대상으로 추가한다. 2026-11-29 승인된 LGE 플랫폼 계보 연구에서 국내 Stinger Platform metadata는 `STD5-LGE`, K5 JF PE는 `STD5-LGE`, 유럽 Tucson은 `STD5-MOBIS`로 확인됐다(증거 수준 `OEM_BINARY_STRING`). `ECN-LGE`가 국내 Stinger 또는 Tucson 공통 플랫폼이라는 가설은 철회했고 `koecn`과의 관계는 UNKNOWN이다. 유럽 Tucson은 차이점 비교 대상으로만 유지하고 추가 분석은 보류한다. 국내 Stinger 동일 빌드 시스템 자료는 여전히 INCOMPLETE다. NUDL은 CLOSED_WITH_LIMITATIONS이며 외부 신규 증거는 WAITING_FOR_NEW_EVIDENCE다.
 
 | 마일스톤 | 상태 |
 |---|---|

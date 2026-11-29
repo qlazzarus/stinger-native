@@ -25,7 +25,7 @@
 | 화면상 업데이트 날짜 | 2025.05.16 |
 | 실차 확인일 | 2026-11-24 |
 
-출처: [BASELINE.md](BASELINE.md)의 사용자 실차 확인값. SD 카드와 내장 시스템 전체의 버전 일치는 확인되지 않았다. 2026-11-29 사용자 실차 증거로 Engineering Mode 진입은 `CONFIRMED_ON_VEHICLE`, 최초 진입 방법은 `USER_VERIFIED_PRIVATE`다. 진입 방법·비밀번호·커뮤니티 원문·사진은 비공개 민감 자료이며 임의 복원하지 않고 사용자 제공 대기 상태로 기록한다. 비교 후보 K5 JF PE 국내형은 `JFES.S5ALC.KR`, `JF_PE.KOR.SOP.061.250114.STD_H`, `JF_PE.KOR.0.4.531.230209.MICOM`이며 SW 계열·빌드 식별자·MICOM 버전이 일치하지만 바이너리 동일성은 **UNVERIFIED**다. 실제 차량의 Bootloader, 정확한 SoC 서브모델, 물리 RAM 확정값, Recovery 접근 및 복구 성공은 직접 증거가 없어 **UNKNOWN**이다. 2026-11-29 Kernel Log/DropBox로 일부 플랫폼 값이 확인됐으나 제조사 진본 인증이나 전체 구성 확정은 아니다. 다른 차량의 사양을 국내 baseline으로 대입하지 않는다.
+출처: [BASELINE.md](BASELINE.md)의 사용자 실차 확인값. SD 카드와 내장 시스템 전체의 버전 일치는 확인되지 않았다. 2026-11-29 사용자 실차 증거로 Engineering Mode 진입은 `CONFIRMED_ON_VEHICLE`, 최초 진입 방법은 `USER_VERIFIED_PRIVATE`다. 진입 방법·비밀번호·커뮤니티 원문·사진은 비공개 민감 자료이며 임의 복원하지 않고 사용자 제공 대기 상태로 기록한다. 비교 후보 K5 JF PE 국내형은 `JFES.S5ALC.KR`, `JF_PE.KOR.SOP.061.250114.STD_H`, `JF_PE.KOR.0.4.531.230209.MICOM`이며 SW 계열·빌드 식별자·MICOM 버전이 일치하지만 바이너리 동일성은 **UNVERIFIED**다. 2026-11-29 승인된 LGE 플랫폼 계보 연구에서 국내 SD의 `oem_variant_resource.npkg` `CAR_LIST` Platform 필드가 `STD5-LGE`(`CK`/`CK19`)로 확인됐다. `JFPE`도 `STD5-LGE`, 유럽 Tucson `TLFL`은 `STD5-MOBIS`, `ECN-LGE`는 별도 5개 VehicleCode다. 증거 수준은 `OEM_BINARY_STRING`이며 매핑표 적용 범위·실제 장착 AVN 대응·명칭 공식 정의는 별도 검증 대상이다. `ECN-LGE`가 국내 Stinger 값이라는 가설과 Tucson 공통 플랫폼 가설은 철회했고, `koecn`·`ECN-LGE`·`STD5-LGE`의 관계는 **UNKNOWN**이다. 국내·유럽 컨테이너의 공통 payload는 독립 2증거로 계산하지 않는다. 실제 차량의 Bootloader, 정확한 SoC 서브모델, 물리 RAM 확정값, Recovery 접근 및 복구 성공은 직접 증거가 없어 **UNKNOWN**이다. 2026-11-29 Kernel Log/DropBox로 일부 플랫폼 값이 확인됐으나 제조사 진본 인증이나 전체 구성 확정은 아니다. 다른 차량의 사양을 국내 baseline으로 대입하지 않는다.
 
 ## 3. 국내 SD 이미지와 메타데이터 연구 성과
 
@@ -76,7 +76,7 @@
 
 ## 8. 다음에 필요한 최소 증거
 
-**P0:** 국내 동일 빌드의 `HKMC_SwUpdate.apk/.odex` 대응 파일, `HKMC_EngineerMode.apk/.odex` 대응 파일, 관련 framework/resource, 그리고 위 파일의 출처·빌드·무결성 정보. 파일명은 비교 플랫폼 기반 후보이며 국내 Stinger의 실제 파일명으로 확정하지 않는다. K5 JF PE 국내형을 우선 비교 대상으로 추가하고, Veloster N Dashboard는 P0, i30 PD Dashboard는 P1 비교 대상으로 유지한다. 국내 Engineering Mode는 실차 진입이 확인됐지만 구현 본체와 ADB 숨김 정책은 미확인이므로 `com.hkmc.software.engineermode.adb_hide.xml`, `Module Info`, `mDispAdb`, `ADB_HIDE_FEATURE` 대응 여부를 기존 자료 대조 범위에서 구분한다. 개별 파일이나 이미 존재하는 비민감 속성 기록이 있으면 전체 펌웨어 없이도 일부 질문을 정적 검토할 수 있다. 진입 절차와 비밀번호는 공개 질의나 외부 AI에 전달하지 않는다.
+**P0:** 국내 동일 빌드의 `HKMC_SwUpdate.apk/.odex` 대응 파일, `HKMC_EngineerMode.apk/.odex` 대응 파일, 관련 framework/resource, 그리고 위 파일의 출처·빌드·무결성 정보. 파일명은 비교 플랫폼 기반 후보이며 국내 Stinger의 실제 파일명으로 확정하지 않는다. 2026-11-29 승인 기준 P0는 국내 Stinger 동일 빌드, K5 JF PE `STD5-LGE`, 국내 Engineering APK/ODEX 및 LGE Framework, LG전자 공식 공개 소스 확보 후보다. P1은 기타 `STD5-LGE` VehicleCode 대응 차량, 국내 LGE AVN 포렌식 논문 사례, 해외 Stinger Root 성공 사례, Veloster N 및 i30 PD APK 설치 구현이다. 유럽 Tucson(`STD5-MOBIS`)은 동일 플랫폼 비교 대상이 아닌 차이점 비교 대상으로만 유지하고 추가 분석은 보류한다. 논문에 등장하는 K5·니로 EV의 정확한 Platform 라벨은 `UNKNOWN`이다. K5 JF PE 국내형을 우선 비교 대상으로 추가하고, Veloster N Dashboard는 P0, i30 PD Dashboard는 P1 비교 대상으로 유지한다. 국내 Engineering Mode는 실차 진입이 확인됐지만 구현 본체와 ADB 숨김 정책은 미확인이므로 `com.hkmc.software.engineermode.adb_hide.xml`, `Module Info`, `mDispAdb`, `ADB_HIDE_FEATURE` 대응 여부를 기존 자료 대조 범위에서 구분한다. 개별 파일이나 이미 존재하는 비민감 속성 기록이 있으면 전체 펌웨어 없이도 일부 질문을 정적 검토할 수 있다. 진입 절차와 비밀번호는 공개 질의나 외부 AI에 전달하지 않는다.
 
 **P1:** `build.prop`, `packages.xml`, 관련 시스템 서비스, 국내 Stinger `amossu` 존재·소유자·mode·권한 정책 증거, 검증 가능한 백업·복구 자료. i30 PD 차량별 이식 구조, 제조사 API·Framework 비교, 최소 일반 APK 실행 선행 조건, 성공 당시 중동형 원본 및 캐나다형 비교 자료, OS/시스템 구성, 내장 파티션·Recovery도 비교 대상으로 유지한다. 다른 차량·지역·버전은 비교 대상으로만 사용한다. 중동형은 PC 정적 비교용이며 국내 차량에 설치하지 않는다.
 
