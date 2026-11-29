@@ -1,11 +1,11 @@
 # 연구 로드맵
 
-이 문서의 현재 상태 표와 마일스톤은 2026-11-28 사용자 승인에 따른 단일 관리 기준이다. [인계 문서](docs/STINGER_NATIVE_RESEARCH_HANDOFF.md)는 설명과 근거를 제공한다. 과거 보고서의 당시 상태는 역사적 기록이다.
+이 문서의 현재 상태 표와 마일스톤은 2026-11-28 사용자 승인 및 2026-11-29 STG01 최종 승인을 반영한 단일 관리 기준이다. [인계 문서](docs/STINGER_NATIVE_RESEARCH_HANDOFF.md)는 설명과 근거를 제공한다. 과거 보고서의 당시 상태는 역사적 기록이다.
 
 | 단계 | 목적 | 상태 |
 |---|---|---|
 | STG00 | 실차 AVN 모델 및 기준 버전 특정 | 완료 (사용자 제공 실차 확인) |
-| STG01 | 기존 Gen5 루팅 사례 및 오픈소스 분석 | 부분 완료; 보완 A~C 완료 승인, 외부 증거 대기 |
+| STG01 | 기존 Gen5 루팅 사례 및 오픈소스 분석 | 공개 증거 및 Engineering Mode 역추적 보완 최종 승인; 구현 분석 BLOCKED, 외부 신규 증거 대기 |
 | STG02 | 동일 버전 순정 펌웨어 확보 및 무결성 확인 | 기존 수행 범위 승인; 추가 자료 필요 |
 | STG03 | 펌웨어 복호화, 추출 및 정적 분석 | 기존 수행 범위 승인 |
 | STG04 | 기존 루팅 방법과 현재 펌웨어 비교 | 기존 수행 범위 승인 |
@@ -18,7 +18,7 @@
 | STG11 | 홈 서버 및 외부 서비스 연동 | 미착수 |
 | STG12 | 안정화, 자동 실행 및 유지보수 | 미착수 |
 
-STP00~STP07은 보류, CROSS-01·02는 완료 승인이다. NUDL은 CLOSED_WITH_LIMITATIONS, 외부 자료 WAITING_FOR_EVIDENCE, 신규 시스템 자료 INCOMPLETE, 기존 국내 자료 분석 PAUSED, 국내 Root 적용성 UNVERIFIED/BLOCKED다. 실차 ADB·Root는 NO_GO다.
+STP00~STP07은 보류, CROSS-01·02와 STG01 공개 증거·Engineering Mode 역추적 보완은 최종 완료 승인이다. Veloster N Dashboard는 P0 비교 연구 대상, i30 PD Dashboard는 P1 이식 구조 비교 대상으로 유지한다. 국내 DEX에서 EngineeringMode 객체 생성·호출과 SW 정보 component/intent 참조를 확인했으나 구현 본체와 순정 최초 진입 UI·인증 구현은 미확보다. 진입 실패 원인은 UNKNOWN, 구현 분석은 BLOCKED, 기존 국내 자료 분석은 PAUSED다. 국내 Stinger 동일 빌드 시스템 자료는 여전히 INCOMPLETE다. NUDL은 CLOSED_WITH_LIMITATIONS, 외부 신규 증거는 WAITING_FOR_NEW_EVIDENCE, 국내 Root 적용성은 UNVERIFIED/BLOCKED다. 실차 ADB·Root는 NO_GO다.
 
 | 마일스톤 | 상태 |
 |---|---|
@@ -26,7 +26,7 @@ STP00~STP07은 보류, CROSS-01·02는 완료 승인이다. NUDL은 CLOSED_WITH_
 | M2: 실차 ADB 및 Root Shell 검증 | NO_GO |
 | M3: Hello, Stinger! 네이티브 앱 실행 | 미착수 |
 
-각 단계 완료는 사용자와 ChatGPT 리뷰 및 승인 후 확정한다. 기존 수행 범위의 승인은 목표 달성이나 실차 승인이 아니다. L0 오프라인 자율 승인은 유지하며 신규 증거 또는 구체적 신규 연구 질문 없이 반복하지 않는다. 재개는 인계 문서의 조건과 기존 승인·안전 제한을 따른다. 상세 P0·P1은 [자료 확보 보고서](docs/STG01_CROSS_EVIDENCE_ACQUISITION.md)를 따른다.
+각 단계 완료는 사용자와 ChatGPT 리뷰 및 승인 후 확정한다. 기존 수행 범위의 승인은 목표 달성이나 실차 승인이 아니다. L0 오프라인 자율 승인은 유지하며 신규 증거 또는 구체적 신규 연구 질문 없이 반복하지 않는다. 재개는 국내 동일 빌드 시스템 파일, 국내 연구자의 기술적 답변, Issue #37의 유의미한 답변, 국내 Engineering Mode 성공 사례, 검증 가능한 백업·복구 사례, 기존 결론을 변경할 신규 공개 연구 중 유의미한 신규 증거가 확보된 경우에만 검토한다. 신규 증거는 실차 NO_GO를 해제하지 않는다. 상세 P0·P1과 출처·버전·해시 확인 항목은 인계 문서에 통합한다.
 
 ## 과거 진행 기록
 
@@ -87,6 +87,10 @@ PREP01~03 완료 승인. L1 관찰은 필수 선행에서 제외하고 공식 �
 ### STG01 보완 조사 — 외부 증거 대기 (2026-11-28)
 
 STG01-SUPP A~C 완료 승인, 보완 조사 전체 부분 완료. 기존 국내 자료 반복 분석 **PAUSED**, 외부 자료 확보 **WAITING_FOR_EVIDENCE**. 성과·미검증·자료 우선순위·재개 승인 순서는 [STG01 연구 현황](docs/STG01_RESEARCH.md)에 정리했다. 기존 STG03·04 및 STG05 조사 승인 유지, 실차 ADB·Root NO_GO, Milestone 1 미달성. 신규 외부 증거 전 추가 분석을 시작하지 않는다.
+
+### STG01 공개 증거 보완 — 수행 범위 승인 (2026-11-29)
+
+[공개 근거 심층 보고서](docs/STG01_PUBLIC_EVIDENCE_REPORT.md)의 공개 자료 조사·정적 비교 수행 범위가 ACCEPTED다. 이는 기술적 수행 범위의 승인이며 국내 Stinger Root 적용성 입증이나 Milestone 1 달성을 뜻하지 않는다. Veloster N Dashboard를 P0 비교 대상, i30 PD Dashboard를 P1 이식 구조 비교 대상으로 추가했다. `amossu`는 factory helper 호출과 실제 권한 정책·root shell 증거를 분리해 유지한다. 국내 Gen5 시스템 패키지 확보 사례를 기록했으나 국내 Stinger 동일 빌드 시스템 자료는 여전히 미확보다. 해외 Issue #37 답변 대기와 국내 신규 공개 증거는 별도로 관리한다. 기존 승인 이력과 연구 결과는 삭제·덮어쓰기 하지 않는다. 실차 ADB·Root NO_GO, Milestone 1 미달성 유지.
 
 ### STG03-13~15 L0 오프라인 연구 — 종결 (2026-11-28)
 
