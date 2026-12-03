@@ -123,3 +123,21 @@ codex 보고를 DeepSeek 독립 검증으로 간주하지 않는다.
 `.gitignore`에 `/references/` 규칙을 추가했고 `git check-ignore`로 실제 제외를 확인했다. `git ls-files -- references/` 출력은 0개였다. 추적 파일이 발견되면 자동 제거하지 않고 보고하는 정책을 유지했으나 해당 사례는 없었다.
 
 기존 연구 상태는 변경되지 않았다. M1 미달성, M2 `NO_GO`, M3 미착수. 실차 접근, ADB/Root/Recovery/Factory Test, 펌웨어 수정·설치, commit/push는 수행하지 않았다.
+
+## 10. 2026-12-03 공개 자료 보완 및 후속 검색
+
+신규 작업 ID 없음. 선행 외부 조사 판정은 사용자가 `APPROVED_WITH_LIMITATIONS — EXTERNAL_EVIDENCE_DISCOVERY_COMPLETED`로 승인했다. 아래는 2026-12-03 공개 본문 열람에 한정하며 기존 기록을 대체하지 않는다. 인증 목록과 판매·수리 자료는 별개의 증거 수준이다. 동일 판매 사이트의 페이지들은 독립 교차 검증으로 계산하지 않는다.
+
+| 분류 / 출처 | 확인한 내용과 범위 | 제한 |
+|---|---|---|
+| `EXISTING_EVIDENCE_STRENGTHENED` / [몰도바 인증 목록 152쪽](https://ro.anrceti.md/files/doc/lista_produselor_oc/Lista%20Web_01.07.2025.pdf#page=152) | 2020-05-08 행 `A6751-20`에 LG Electronics, HyundaiKia 모델 `IAH8502CKNG`, `IAH8503CKNG`, `IAH7102CKNG` 등 기재. 상태 `Anulat`, 종료일 2023-05-08. 기존 잠정 기록을 원문 행으로 보강. | 공식 공개 목록의 제품군 기록이지 국내 Stinger 장착 또는 인증 현재 효력 증거가 아니다. `Anulat`의 사유 미확인. |
+| `NEW_EVIDENCE / COMPARISON_ONLY` / [인증 목록 LAN6120EKJF](https://ro.anrceti.md/files/doc/lista_produselor_oc/Lista%20Web_01.05.2025.pdf#page=43) | `CET7812-23` 행에 LG·HyundaiKia `LAN6120EKJF`, HW/SW 1.0, 2023-03-16~2028-03-16 및 `Valid` 기재. | 목록의 상태와 인증 표기 버전은 실제 차량 SW 빌드나 현재 효력 확인이 아니다. |
+| `NEW_EVIDENCE / COMPARISON_ONLY` / [Ceed JD 판매 본문](https://bazadampov.ru/dampy-shtatnyh-golovnyh-ustrojstv/lan6002ekjd-kia-ceed-aeu1k-kia-ceed-jd) | 판매자 SeNa, 게시일 미확인. `LAN6002EKJD`, `LAN6000KKPS`, `koecn`, `TCC893X_EVM`, Android 4.2.2/JDQ39, 2022-05-19 빌드 표기 및 덤프 검증 주장. 본문만 열람, 파일 미확보. | 제3자 주장; 파일 진위·권리·검증 재현성·지역 및 국내 동일성 UNKNOWN. 기존 Optima 판매 페이지와 같은 사이트로 독립 검증 아님. |
+| `NEW_EVIDENCE / COMPARISON_ONLY` / [Stinger 수리업체](https://meisterhand-service.de/radio-cd-navigation-infotainment/reparatur-defekter-kia-stinger-navigationssysteme/) | Meisterhand Service, 게시일 미확인. `IAH8503CKNG`와 `96560-J5470FHV`, `96560-J5451FHV`를 LG Stinger 모델로 표기, OS 복구 서비스 주장. | 수리 과정·성공·국내 실물 품번과 대응 미검증. |
+| `NEW_EVIDENCE / COMPARISON_ONLY` / [NetBSD Cortex-A9 주변장치 글](https://qiita.com/yamori813/items/6e05f2cc425a793fcacc) | yamori813, 2025-03-13 게시·03-26 갱신. SCU/GIC/PL310과 주변장치 주소 취득을 설명하고 TCC893X의 문제를 다른 SoC와 비교. | TCC893X 부팅 성공이나 QEMU 구현 아님. BC250 초기 관측의 향후 비교 후보일 뿐. |
+| `NEW_EVIDENCE / COMPARISON_ONLY` / [인증 목록 LAN6002EKJD](https://ro.anrceti.md/files/doc/lista_produselor_oc/Lista%20Web_01.07.2025.pdf#page=44) | `CET7868-23` 행에 LG Electronics HyundaiKia `LAN6002EKJD` 등과 HW/SW 1.0, 2023-04-27~2028-04-27 및 `Valid` 기재. | 제품 식별을 보강하나 `koecn`, 차종, 해당 차량 빌드 및 국내 동일성은 기재하지 않는다. 현재 인증 효력 별도 미확인. |
+| `NEW_EVIDENCE / COMPARISON_ONLY` / [기기 목록 사본](https://www.fortressofsolitude.co.za/wp-content/uploads/2016/01/Google-Play-Supported-Devices-Sheet-1.pdf#page=63) | 제3자 호스팅 목록에 `Hyundai / CAR AVN SYSTEM / koecn / TCC893X_EVM` 행. 게시·원본 작성 시점과 원본 출처 검증 불가. [kristate/krackinfo의 ANDROID_H.md](https://github.com/kristate/krackinfo/blob/master/ANDROID_H.md)에도 동일 조합과 2017-10-19 날짜 열이 있다. 저장소 README와 해당 표 행 열람. | 동일 원본 계보 가능성을 배제할 수 없어 두 목록을 독립 증거로 계산하지 않음. 저장소 commit 미확인, Issues·Releases·fork 상세 접근 실패. LG 제조사, 차종·지역·SW 버전 및 바이너리 동일성은 이 행으로 확인 불가. 보안 취약성 여부 근거 아님. |
+
+후속 검색은 `koecn`, `LGE/koecn/koecn`, `TCC893X_EVM`, `LAN6002EKJD`, `LAN6000KKPS`, `LAN6120EKJF`, `IAH8502CKNG`, `IAH8503CKNG`, `96560-J5470FHV`, `96560-J5451FHV`와 kernel, framework, backup, recovery, open source 등을 조합한 공개 웹·GitHub 검색에 한정했다. IONIQ EV 포럼은 정상 원문 접근 실패로 `NOT_ACCESSIBLE`; 검색 요약은 증거로 승격하지 않았다. 기존 C457 및 cvetaevvitaliy SDK는 신규 성과가 아니다.
+
+연구 질문 판정: 여러 제품에서 `koecn` 사용은 실차 로그와 제3자 표기상 `SUPPORTED_HYPOTHESIS`이나 공식 공통 플랫폼 정의는 `UNKNOWN`; LGE 소프트웨어 계보 문서, 기존 두 소스에 없는 관련 개발 자료, 합법 공개 OEM 시스템 구성/검증 가능한 동일 빌드 백업·복구 연구는 이번 범위에서 각각 `NOT_FOUND_IN_SEARCH_SCOPE`. 국내 Stinger 적용성·바이너리 동일성 `UNVERIFIED`. M1 `NOT_ACHIEVED`, 실차 ADB/Root `NO_GO` 유지. 다운로드·구매·제조사 서버 직접 접근·접근 제한 우회·추가 분석 및 실행은 하지 않았다.
