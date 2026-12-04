@@ -142,18 +142,18 @@
 | boot 파티션 | `mmcblk0boot0 … partition 1 8.00 MiB`, `mmcblk0boot1 … partition 2 8.00 MiB`, 둘 다 `unknown partition table` | L251, L252, L254, L255 | `LOG_REFERENCE` |
 | 파티션 열거 | `mmcblk0: p1 p2 p3 p4 < p5 p6 … p23 >` — p1~p23 전체 열거 | L253 | `LOG_REFERENCE` |
 | 외장 SD 구분 | `mmcblk1: mmc1:5048 HDMNS 28.9 GiB`, `mmcblk1: p1` — 내장 `mmcblk0`와 별개 장치 | L573, L576 | `LOG_REFERENCE` |
-| p2 | `EXT4-fs (mmcblk0p2)` 마운트, fstab상 `/system` | L311, fstab L19 | `LOG_REFERENCE` |
-| p3 | `EXT4-fs (mmcblk0p3)` 마운트, fstab상 `/data` | L314, L315, fstab L15 | `LOG_REFERENCE` |
-| p5 | `EXT4-fs (mmcblk0p5)` 마운트, fstab상 `/cache` | L312, L313, fstab L14 | `LOG_REFERENCE` |
-| p15 | `EXT4-fs (mmcblk0p15)`, `[/ivibackup:…/p15]` | L316, L317, L418, fstab L25 | `LOG_REFERENCE` |
-| p16 | `EXT4-fs (mmcblk0p16)`, `[/ivilog:…/p16]` | L318, L319, L417, fstab L26 | `LOG_REFERENCE` |
-| p18 | `EXT4-fs (mmcblk0p18)`, `[/ivimymusic:…/p18]` | L320, L321, L416, fstab L28 | `LOG_REFERENCE` |
-| p19 | `EXT4-fs (mmcblk0p19)`, `[/ivivr:…/p19]` | L322, L323, L415, fstab L29 | `LOG_REFERENCE` |
-| p20 | `EXT4-fs (mmcblk0p20)`, `[/ivivrwork:…/p20]` | L324, L325, L414, fstab L30 | `LOG_REFERENCE` |
-| p21 | `EXT4-fs (mmcblk0p21)`, `[/ivitmslog:…/p21]` | L326, L327, L413, fstab L31 | `LOG_REFERENCE` |
-| p22 | `EXT4-fs (mmcblk0p22)`, `[/ivivmemo:…/p22]` | L328, L329, L412, fstab L32 | `LOG_REFERENCE` |
-| p11 | fstab `/snapshot`, cmdline `wrs_ss_sbdev=/dev/block/mmcblk0p11` — Hibernation/Fastboot 스냅샷 저장 | L37, fstab L21 | `LOG_REFERENCE` |
-| Hibernation 관련 | `/safeboot`=p12, `/safesystem`=p13, `/saferecovery`=p14, `/safesnapshot`=p17 | fstab L22~L27 | `LOG_REFERENCE` |
+| p2 | `EXT4-fs (mmcblk0p2)` 마운트, Recovery fstab상 `/system` | L311, Recovery fstab L19 | `LOG_REFERENCE` |
+| p3 | `EXT4-fs (mmcblk0p3)` 마운트, Recovery fstab상 `/data` | L314, L315, Recovery fstab L15 | `LOG_REFERENCE` |
+| p5 | `EXT4-fs (mmcblk0p5)` 마운트, Recovery fstab상 `/cache` | L312, L313, Recovery fstab L14 | `LOG_REFERENCE` |
+| p15 | `EXT4-fs (mmcblk0p15)`, `[/ivibackup:…/p15]` | L316, L317, L418, Recovery fstab L25 | `LOG_REFERENCE` |
+| p16 | `EXT4-fs (mmcblk0p16)`, `[/ivilog:…/p16]` | L318, L319, L417, Recovery fstab L26 | `LOG_REFERENCE` |
+| p18 | `EXT4-fs (mmcblk0p18)`, `[/ivimymusic:…/p18]` | L320, L321, L416, Recovery fstab L28 | `LOG_REFERENCE` |
+| p19 | `EXT4-fs (mmcblk0p19)`, `[/ivivr:…/p19]` | L322, L323, L415, Recovery fstab L29 | `LOG_REFERENCE` |
+| p20 | `EXT4-fs (mmcblk0p20)`, `[/ivivrwork:…/p20]` | L324, L325, L414, Recovery fstab L30 | `LOG_REFERENCE` |
+| p21 | `EXT4-fs (mmcblk0p21)`, `[/ivitmslog:…/p21]` | L326, L327, L413, Recovery fstab L31 | `LOG_REFERENCE` |
+| p22 | `EXT4-fs (mmcblk0p22)`, `[/ivivmemo:…/p22]` | L328, L329, L412, Recovery fstab L32 | `LOG_REFERENCE` |
+| p11 | Recovery fstab `/snapshot`, cmdline `wrs_ss_sbdev=/dev/block/mmcblk0p11` — Hibernation/Fastboot 스냅샷 저장 | L37, Recovery fstab L21 | `LOG_REFERENCE` |
+| Hibernation 관련 | `/safeboot`=p12, `/safesystem`=p13, `/saferecovery`=p14, `/safesnapshot`=p17 | Recovery fstab L22~L27 | `LOG_REFERENCE` |
 | /ivibackup | 실제 마운트·저장·복원 로그(`save partition`, `FSCK`, `restore mount`) | L418, L493, L507 | `LOG_REFERENCE` |
 | EXT4 마운트 파티션 | p2, p3, p5, p15, p16, p18, p19, p20, p21, p22 (10개) | `consolidated.json` | `LOG_REFERENCE` |
 
@@ -173,6 +173,47 @@
 | `/data` 압축 | `PM_POST_FREEZE_PROCESS: start to compress '/data'`, `compress RESULT: '0'` | L403, L404 | `LOG_REFERENCE` |
 | keystore 이동 | `PM:FS: move task [keystore] … to /dev/wrs_ss_safe/` | L411 | `LOG_REFERENCE` |
 | `/mnt/secure/data` | `delete /mnt/secure/data` | L396, L407 | `LOG_REFERENCE` |
+
+**2026-12-04 보정 — 로그 계층(facility) 구분**
+
+위 표의 `PM_*`·`[FASTBOOT]` 태그는 **Kernel Log 파일에 들어 있으나, 모두 커널 `printk` 출력으로 단정할 수 없다.** 원본 `kernel_log_20261129.154756.txt`의 각 줄은 `<N>` priority 접두를 가지며, 집계 결과는 다음과 같다.
+
+| 접두 | 줄 수 | 최상위 토큰 | facility / level 해석 |
+|---|---:|---|---|
+| `<12>` | 59 | `[FASTBOOT]` 27, `PM_THAW_PROCESS_PREPARE:` 8, `PM_POST_FREEZE_PROCESS:` 6, 기타 `start`·`insmod`·`end` 등 | `N>>3 = 1` = **`LOG_USER`**, level 4 = `LOG_WARNING` |
+| `<11>` | 50 | `init:` 50 | `N>>3 = 1` = **`LOG_USER`**, level 3 = `LOG_ERR` |
+| `<4>`~`<6>` | — | 커널 기동 메시지, `PM:FS:` 25 포함 | facility 0 = `LOG_KERN` |
+
+커널 `printk`의 `KERN_*` 접두는 `<0>`~`<7>`이며 **facility는 항상 0(LOG_KERN)**이다. 따라서 `<12>`/`<11>` 줄은 **커널 printk가 생성할 수 없다**. 이 줄들은 facility 1로 `/dev/kmsg`에 기록된 것이며, 작성 주체는 커널 밖 계층이다.
+
+**그러나 다음은 확정하지 않는다.**
+
+| 항목 | 상태 |
+|---|---|
+| priority/facility 값 자체의 관측 | **`QUICKBOOT_LOG_FACILITY: OBSERVED_REPORTED`** |
+| 커널 밖(userspace) 계층이 기록했다는 해석 | **`QUICKBOOT_USERSPACE_LOGGING: SUPPORTED_HYPOTHESIS`** |
+| 실제 기록 프로세스의 신원 | **`QUICKBOOT_LOG_WRITER: UNKNOWN`** |
+
+미검증 사유를 명시한다. 이 우려는 **OEM 수정 커널에서의 예외**와 **로그 수집·변환 경로의 개입** 두 가지이며, 둘 다 배제되지 않았다.
+- OEM 수정 커널이 `printk`가 아닌 경로로 facility 1을 쓰는지 미확인이다.
+- 로그를 수집·전송·변환하는 과정에서 priority 접두가 재작성·정규화됐을 가능성을 배제하지 않는다.
+- 반대 방향 추론은 성립하지 않는다. `<6>` 줄도 userspace가 쓸 수 있으므로 **`<6>`은 커널 기원의 증명이 아니다**.
+
+**결과적으로 이 계층 차이는 QuickBoot 구현 차이의 증거가 아니다.** 로그 문자열 대조만으로 커널 대 커널을 판별할 수 없다.
+- `QUICKBOOT_LOG_MARKER_DIFFERENCE: OBSERVED_REPORTED`
+- `QUICKBOOT_IMPLEMENTATION_DIFFERENCE: HYPOTHESIS`
+
+**`PM_HIBERNATION_PREPARE` 식별자 — C457 소스 대조 정정**
+
+이전 판본은 `PM_HIBERNATION_PREPARE`를 C457 소스에서 "0건"으로 적었다. 이는 **출력 문자열만** 찾은 협소한 검색의 결과이며 오기다.
+
+| 확인 대상 | 결과 | 판정 |
+|---|---|---|
+| 식별자 정의 | `include/linux/suspend.h:272` — `#define PM_HIBERNATION_PREPARE 0x0001` | **존재** |
+| 호출 지점 | `kernel/power/hibernate.c:1373` — `pm_notifier_call_chain(PM_HIBERNATION_PREPARE)` | **존재** |
+| 출력 문자열 리터럴 | 소스 전체 `"PM_HIBERNATION_PREPARE` **0건** | **출력 문자열 미발견** |
+
+**식별자 부재와 출력 문자열 미발견은 다른 사실이다.** 정확한 진술은 "C457에 식별자가 존재하며, 이 이름을 문자열로 출력하는 코드는 조사 범위에서 발견되지 않았다"이다. 나아가 **C457이 해당 이름을 절대 출력하지 않는다고 확정하지 않는다** — 조사 범위 한정이며, 주석·동적 조립·범위 밖 파일 가능성이 남는다. `PM_POST_FREEZE_PROCESS`·`PM_THAW_PROCESS_PREPARE`는 mainline notifier 목록에 없어 OEM 명칭으로 보이나, 이 역시 구현 차이의 증거가 아니다.
 
 **2026-12-04 보정 — cmdline 예약 영역 및 QuickBoot 제어 변수**
 
@@ -437,7 +478,7 @@ I SystemLogVcrmService: [setSystemLogRunningStatus] isSystemLogActivated -> fals
 | 정상 부팅과 Recovery 구분 | 9개 65줄 로그는 recovery 세션, 1개는 recovery 이미지 속성 덤프. 정상 부팅 시스템 속성과 동일시하지 않음 | `LOG_REFERENCE` / `PROPERTY_DUMP` |
 | `ro.debuggable` / `ro.secure` | `ro.debuggable=1`, `ro.secure=1` 모두 recovery 이미지 속성 덤프에만 확인 | `PROPERTY_DUMP` |
 | Recovery 식별자 | `recovery` 문자열 139회, `ro.boot.mode=emmc`, `ro.factorytest=0` | `LOG_REFERENCE` |
-| fstab / 파티션 | fstab 계열 `/dev/block/platform/bdm/by-num/pN` 라인 220회. 7.10 참조 | `LOG_REFERENCE` |
+| fstab / 파티션 | Recovery 세션 로그 1건의 `recovery.emmc.fstab` 테이블 **22행 = eMMC 19행 + 비-eMMC 3행**. `by-num/pN` 라인 220회는 별도 계수. 7.10 참조 | `LOG_REFERENCE` |
 | Mount Point | `/boot`, `/cache`, `/data`, `/misc`, `/recovery`, `/sdcard`, `/system`, `/splash`, `/snapshot`, `/safeboot`, `/safesystem`, `/saferecovery`, `/ivibackup`, `/ivilog`, `/safesnapshot`, `/ivimymusic`, `/ivivr`, `/ivivrwork`, `/ivitmslog`, `/ivivmemo` | `LOG_REFERENCE` |
 | 업데이트 검증 | `upgrade` 36회, `verify` 18회. `upgrade.log` 실행 로그와 별개 | `LOG_REFERENCE` |
 | Recovery 오류/복구 결과 | 실제 recovery 진입 성공, 오류, factory reset, 복구 성공 여부는 미확인 | `UNKNOWN` |
@@ -461,35 +502,68 @@ Recovery 로그 존재만으로 실제 Recovery 접근, ADB, Root 또는 복구 
 
 ### 7.10 파티션 매핑 출처별 정리
 
-p1~p23의 확인된 매핑은 Kernel Log fstab과 Recovery fstab에서 나온다. 두 출처를 임의로 합치지 않는다.
+**2026-12-04 정정 — 출처 표기 오류.** 이전 판본은 p1~p23 매핑의 출처를 "Kernel fstab"과 "Recovery fstab" 두 개로 적었다. 원본 재대조 결과 **"Kernel fstab"이라는 출처는 존재하지 않는다**. Kernel Log에는 `fstab_name` 0건, `/boot emmc` 0건, `/system ext4` 0건이며, 마운트 경로와 `by-num/pN` 장치가 같은 줄에 결합된 행도 0건이다(`by-num/pN`은 전부 `PM:FS` 문맥의 단독 표기). 아래 표의 모든 매핑은 **Recovery 세션 로그 1건의 `recovery.emmc.fstab` 테이블**에서 나온 단일 출처다. 따라서 "두 출처를 임의로 합치지 않는다"는 이전 전제는 성립하지 않는다.
+
+**Provenance (단일 출처)**
+
+| 항목 | 값 |
+|---|---|
+| 출처 위치 | Kernel Log **아님**. DropBox tar 내 `SYSTEM_RECOVERY_LOG@*…txt.gz` 멤버 (파일명은 마스킹) |
+| 멤버 규모 | 412줄. 속성 덤프 + recovery 문맥 + fstab 테이블 혼재 |
+| 테이블 헤더 | `recovery filesystem fstab_name : /etc/recovery.emmc.fstab` |
+| 테이블 번호 행 | **22행** (index 0~21) |
+| 인용 줄번호 규칙 | **멤버 줄번호 = 테이블 index + 12** (전 22행에서 delta=12 일정, 검증 완료) |
+| 적용 대상 | 위 `SYSTEM_RECOVERY_LOG@*…txt.gz` 멤버 1건에만 적용. 다른 9개 세션 로그·Kernel Log에는 적용하지 않는다 |
+
+**행 수 정합 — 20행과 19개 파티션의 차이**
+
+테이블 index 1~20은 **20행**이나, 그중 eMMC 파티션(`by-num/pN`)을 가리키는 행은 **19행**이다. 차이 1행의 성격은 확인됐다.
+
+| 구분 | index | 마운트 | 장치 | 판정 |
+|---|---|---|---|---|
+| 차이 1행 | 6 | `/sdcard` | `/dev/block/mmcblk1` / `mmcblk1p1` | **외장 SD**. `mmcblk0`(eMMC)의 파티션이 아니므로 `pN` 매핑에서 제외되는 것이 정상 |
+| (참고) 테이블 선두 | 0 | `/tmp` | `ramdisk` | eMMC 아님 |
+| (참고) 테이블 말미 | 21 | `/usb` | `/dev/block/sda1` / `sda` | USB 저장장치. eMMC 아님 |
+
+즉 **22행 = eMMC 19행 + 비-eMMC 3행(`/tmp`, `/sdcard`, `/usb`)**이다. 미확인으로 남는 행은 없다.
+
+**선언 / 마운트 관측 / 파티션 존재 구분**
+
+| 구분 | 해당 파티션 | 의미 |
+|---|---|---|
+| **선언 + 마운트 관측** | p2, p3, p5, p15, p16, p18, p19, p20, p21, p22 | Recovery 테이블 선언과 `EXT4-fs (mmcblk0pN)` 관측이 모두 존재 |
+| **선언만** (마운트 관측 없음) | p1, p6, p8, p9, p11, p12, p13, p14, p17 | Recovery 이미지가 **가정한** 항목. 정상 부팅에서의 마운트는 관측되지 않음 |
+| **선언·관측 모두 없음** | p4, p7, p10, p23 | 커널 파티션 열거에만 존재. 용도 `UNKNOWN` |
+
+p1~p23 열거(`mmcblk0: p1 p2 … p23`)는 커널 로그의 **파티션 존재** 사실이며, 위 표의 **선언**과 **마운트 관측**과 각각 별개 계층이다. 선언이 있다고 마운트가 있었던 것은 아니고, 마운트 기록이 없다고 파티션이 없거나 장애가 있었던 것도 아니다. **raw 파티션에 파일시스템 마운트 기록이 없다는 사실을 장애·미사용·손상의 근거로 사용하지 않는다.**
 
 | 파티션 | 매핑/파일시스템 | 출처 | 검증 수준 |
 |---|---|---|---|
-| p1 | `/boot` emmc | Kernel fstab | `LOG_REFERENCE` |
-| p2 | `/system` ext4 | Kernel fstab + `EXT4-fs (mmcblk0p2)` | `LOG_REFERENCE` |
-| p3 | `/data` ext4 | Kernel fstab + `EXT4-fs (mmcblk0p3)` | `LOG_REFERENCE` |
+| p1 | `/boot` emmc | Recovery fstab | `LOG_REFERENCE` |
+| p2 | `/system` ext4 | Recovery fstab + `EXT4-fs (mmcblk0p2)` | `LOG_REFERENCE` |
+| p3 | `/data` ext4 | Recovery fstab + `EXT4-fs (mmcblk0p3)` | `LOG_REFERENCE` |
 | p4 | 미확인 | — | `UNKNOWN` |
-| p5 | `/cache` ext4 | Kernel fstab + `EXT4-fs` | `LOG_REFERENCE` |
-| p6 | `/recovery` emmc | Kernel fstab | `LOG_REFERENCE` |
+| p5 | `/cache` ext4 | Recovery fstab + `EXT4-fs` | `LOG_REFERENCE` |
+| p6 | `/recovery` emmc | Recovery fstab | `LOG_REFERENCE` |
 | p7 | 미확인 | — | `UNKNOWN` |
-| p8 | `/splash` emmc | Kernel fstab | `LOG_REFERENCE` |
-| p9 | `/misc` emmc | Kernel fstab + `get/set_bootloader_message_block` | `LOG_REFERENCE` |
+| p8 | `/splash` emmc | Recovery fstab | `LOG_REFERENCE` |
+| p9 | `/misc` emmc | Recovery fstab + `get/set_bootloader_message_block` | `LOG_REFERENCE` |
 | p10 | 미확인 | — | `UNKNOWN` |
-| p11 | `/snapshot` emmc, `wrs_ss_sbdev` | Kernel fstab + cmdline | `LOG_REFERENCE` |
-| p12 | `/safeboot` emmc | Kernel fstab | `LOG_REFERENCE` |
-| p13 | `/safesystem` ext4 | Kernel fstab | `LOG_REFERENCE` |
-| p14 | `/saferecovery` emmc | Kernel fstab | `LOG_REFERENCE` |
-| p15 | `/ivibackup` ext4, 실제 마운트 | Kernel fstab + `EXT4-fs` | `LOG_REFERENCE` |
-| p16 | `/ivilog` ext4, 실제 마운트 | Kernel fstab + `EXT4-fs` | `LOG_REFERENCE` |
-| p17 | `/safesnapshot` emmc | Kernel fstab | `LOG_REFERENCE` |
-| p18 | `/ivimymusic` ext4, 실제 마운트 | Kernel fstab + `EXT4-fs` | `LOG_REFERENCE` |
-| p19 | `/ivivr` ext4, 실제 마운트 | Kernel fstab + `EXT4-fs` | `LOG_REFERENCE` |
-| p20 | `/ivivrwork` ext4, 실제 마운트 | Kernel fstab + `EXT4-fs` | `LOG_REFERENCE` |
-| p21 | `/ivitmslog` ext4, 실제 마운트 | Kernel fstab + `EXT4-fs` | `LOG_REFERENCE` |
-| p22 | `/ivivmemo` ext4, 실제 마운트 | Kernel fstab + `EXT4-fs` | `LOG_REFERENCE` |
+| p11 | `/snapshot` emmc, `wrs_ss_sbdev` | Recovery fstab + cmdline | `LOG_REFERENCE` |
+| p12 | `/safeboot` emmc | Recovery fstab | `LOG_REFERENCE` |
+| p13 | `/safesystem` ext4 | Recovery fstab | `LOG_REFERENCE` |
+| p14 | `/saferecovery` emmc | Recovery fstab | `LOG_REFERENCE` |
+| p15 | `/ivibackup` ext4, 실제 마운트 | Recovery fstab + `EXT4-fs` | `LOG_REFERENCE` |
+| p16 | `/ivilog` ext4, 실제 마운트 | Recovery fstab + `EXT4-fs` | `LOG_REFERENCE` |
+| p17 | `/safesnapshot` emmc | Recovery fstab | `LOG_REFERENCE` |
+| p18 | `/ivimymusic` ext4, 실제 마운트 | Recovery fstab + `EXT4-fs` | `LOG_REFERENCE` |
+| p19 | `/ivivr` ext4, 실제 마운트 | Recovery fstab + `EXT4-fs` | `LOG_REFERENCE` |
+| p20 | `/ivivrwork` ext4, 실제 마운트 | Recovery fstab + `EXT4-fs` | `LOG_REFERENCE` |
+| p21 | `/ivitmslog` ext4, 실제 마운트 | Recovery fstab + `EXT4-fs` | `LOG_REFERENCE` |
+| p22 | `/ivivmemo` ext4, 실제 마운트 | Recovery fstab + `EXT4-fs` | `LOG_REFERENCE` |
 | p23 | 미확인 | — | `UNKNOWN` |
 
-`p2=/system` 근거는 fstab의 `/system ext4 /dev/block/platform/bdm/by-num/p2`와 Kernel Log의 `EXT4-fs (mmcblk0p2)`다. `p11=/snapshot` 근거는 fstab의 `/snapshot emmc .../p11`과 cmdline `wrs_ss_sbdev=/dev/block/mmcblk0p11`이다. Recovery fstab은 Recovery 이미지 관찰값이며 현재 정상 시스템 구성을 보증하지 않는다. `/ivibackup` 존재와 실제 백업 복구 가능성은 구분한다.
+`p2=/system` 근거는 Recovery fstab의 `/system ext4 /dev/block/platform/bdm/by-num/p2`와 Kernel Log의 `EXT4-fs (mmcblk0p2)`다. `p11=/snapshot` 근거는 Recovery fstab의 `/snapshot emmc .../p11`과 cmdline `wrs_ss_sbdev=/dev/block/mmcblk0p11`이다. Recovery fstab은 Recovery 이미지 관찰값이며 현재 정상 시스템 구성을 보증하지 않는다. `/ivibackup` 존재와 실제 백업 복구 가능성은 구분한다.
 
 ## 8. 추론 및 가설
 

@@ -93,6 +93,8 @@ BC250 연구에서는 압축 해제 이미지 비교, MMU 및 BSS 루프 종료 
 
 **P0:** 국내 동일 빌드의 `HKMC_SwUpdate.apk/.odex` 대응 파일, `HKMC_EngineerMode.apk/.odex` 대응 파일, 관련 framework/resource, 그리고 위 파일의 출처·빌드·무결성 정보. 파일명은 비교 플랫폼 기반 후보이며 국내 Stinger의 실제 파일명으로 확정하지 않는다. 2026-11-29 승인 기준 P0는 국내 Stinger 동일 빌드, K5 JF PE `STD5-LGE`, 국내 Engineering APK/ODEX 및 LGE Framework, LG전자 공식 공개 소스 확보 후보다. P1은 기타 `STD5-LGE` VehicleCode 대응 차량, 국내 LGE AVN 포렌식 논문 사례, 해외 Stinger Root 성공 사례, Veloster N 및 i30 PD APK 설치 구현이다. 유럽 Tucson(`STD5-MOBIS`)은 동일 플랫폼 비교 대상이 아닌 차이점 비교 대상으로만 유지하고 추가 분석은 보류한다. 논문에 등장하는 K5·니로 EV의 정확한 Platform 라벨은 `UNKNOWN`이다. K5 JF PE 국내형을 우선 비교 대상으로 추가하고, Veloster N Dashboard는 P0, i30 PD Dashboard는 P1 비교 대상으로 유지한다. 국내 Engineering Mode는 실차 진입이 확인됐지만 구현 본체와 ADB 숨김 정책은 미확인이므로 `com.hkmc.software.engineermode.adb_hide.xml`, `Module Info`, `mDispAdb`, `ADB_HIDE_FEATURE` 대응 여부를 기존 자료 대조 범위에서 구분한다. 개별 파일이나 이미 존재하는 비민감 속성 기록이 있으면 전체 펌웨어 없이도 일부 질문을 정적 검토할 수 있다. 진입 절차와 비밀번호는 공개 질의나 외부 AI에 전달하지 않는다.
 
+**P0 추가 후보 (2026-12-04, 기존 우선순위 대체 아님):** 실차 로그에 `/system/vendor/bin/fastboot_suspend` 및 `fastboot_resume` 서비스 실행 기록이 있다(`[FASTBOOT] Run … service`). QuickBoot **userspace 계층** 분석을 위한 P0 확보 후보로 **추가**한다. 위에 열거된 기존 P0 항목을 삭제하거나 대체하지 않으며, 상대 우선순위는 기존 항목과 동일선상에서 별도 결정한다. **바이너리 실물 미확보 상태이며 정체·패키지 소속·호출 관계·실행 권한·구현은 전부 `UNKNOWN`이다.** 로그에 경로가 있다는 사실은 파일이 현재 시스템에 존재한다는 증거가 아니다.
+
 **P1:** `build.prop`, `packages.xml`, 관련 시스템 서비스, 국내 Stinger `amossu` 존재·소유자·mode·권한 정책 증거, 검증 가능한 백업·복구 자료. i30 PD 차량별 이식 구조, 제조사 API·Framework 비교, 최소 일반 APK 실행 선행 조건, 성공 당시 중동형 원본 및 캐나다형 비교 자료, OS/시스템 구성, 내장 파티션·Recovery도 비교 대상으로 유지한다. 다른 차량·지역·버전은 비교 대상으로만 사용한다. 중동형은 PC 정적 비교용이며 국내 차량에 설치하지 않는다.
 
 **출처·버전·해시 확인 항목:** 자료를 받으면 원문·제공자·차량·지역·모델·SW·파일 크기·SHA-256·제공된 서명·수신 날짜·URL을 기록하고, APK/ODEX 짝과 framework/resource가 같은 빌드인지 확인한다. build metadata와 packages 등록 경로는 파일 본체 확보로 승격하지 않는다. 자체 해시 일치와 제조사 진본 인증은 다르다. 필요한 최소 오프라인 정적 분석은 사용자 리뷰와 승인 이후에만 제안한다. 구체적인 출처 후보·공백 및 미발송 문의는 [자료 확보 보고서](STG01_CROSS_EVIDENCE_ACQUISITION.md)와 [기존 요청서](STG01_SUPPLEMENT_2026-11-28_C_REQUESTS.md)를 참고한다.
@@ -115,6 +117,7 @@ BC250 연구에서는 압축 해제 이미지 비교, MMU 및 BSS 루프 종료 
 - 신규 자료 우선순위 **P0**: K5 JF PE 국내형 우선 비교 자료, 해외 Root 성공 당시 중동형 SW·AVN 모델, 중동 펌웨어 사용 이유와 필수 조건, 국내 동일 빌드 Navi APK·네이티브 라이브러리, 국내 Engineering APK·ODEX·Framework, 국내 순정 updater, 국내 amossu 존재·권한 정책. **P1**: 국내 build.prop·OS/하드웨어 정보, 내장 파티션·Recovery, 검증 가능한 백업·복구 사례, 해외 성공 당시 펌웨어 원본, 국내 시스템 펌웨어 전체. Engineering Mode 진입 절차와 비밀번호는 우선순위 질의에 포함하지 않는다.
 - 보류: AES/RSA 내부 구현 상세, OTP 드라이버·ioctl, PRNM·지도 콘텐츠 상세, MPD 인증, UPGRADE.LGK 처리, 기존 ENC/SIGN 반복, 기존 국내 자료 반복 분석, NUDL 추가 개발, 신규 바이너리 분석·도구 개발. 재개 조건 중 국내 Stinger Engineering Mode 성공 사례는 2026-11-29 사용자 실차 증거로 확인됐다. 이 증거로 기존 자료 대조와 문서 갱신 범위만 처리하며, 검증 가능한 백업·복구 사례나 별도 안전 승인 없이 실차 NO_GO를 해제하지 않는다.
 - **M1 부분 진전·미달성, M2 NO_GO, M3 미착수.** 신규 자료나 외부 답변만으로 실차 NO_GO가 자동 해제되지는 않는다.
+- **ODEX 분석 범위 구분 (2026-12-04 정정)**: 이전 판본의 "framework classpath 없이는 ODEX 분석 불가"는 **과잉 일반화**였다. 도구 usage 기준으로 **부분 분석은 classpath 없이 가능**하다 — `list dependencies`·`list strings/classes/methods/fields`·`dump`는 classpath 옵션이 요구되지 않고, `deodex`만 `-b`/`-d`(classpath)를 조건부로 요구한다. 다만 **`list dependencies`로 확인되는 것은 해당 ODEX 파일에 기록된 의존성 목록이며, 실제 기기 시스템의 전체 `BOOTCLASSPATH`와 동일하지 않다**. ODEX의 checksum 기반 의존성 검사 때문에 의존성 전부 충족·완전 deodex 성공을 보장하지 않는다. 국내 순정 ODEX 실물 미확보이므로 `ODEX_ANALYSIS_API17: UNVERIFIED`, `ANALYSIS_ENVIRONMENT: PARTIALLY_READY`를 유지한다. 대규모 classpath 선수집은 선행 조건으로 확정하지 않는다.
 
 ## 10. 다른 LLM이 지켜야 할 조건
 
@@ -154,7 +157,7 @@ MacBook은 개발·Git·문서 관리 및 Navigation Updater 환경이고 ANALYS
 
 국내 Kernel Log는 `tcc893x`, Linux `3.1.10-tcc`, ARMv7 32-bit, CPU 2개, L2 512 KiB, 커널 보고 1699 MB, framebuffer 800×480 및 32 bits per pixel을 기록한다. CPU ID 기반 Cortex-A9는 **로그 기반 도출**이며 로그의 명시적 문자열이 아니다. 물리 RAM 용량과 정확한 SoC는 `UNKNOWN`. Recovery 속성 덤프에 Android 4.2.2/API 17/JDQ39, `LGE/koecn/koecn`, `TCC893X_EVM`, `user/release-keys`가 있으나 정상 부팅 전체의 확정값이 아니다. [로그 보고](STG01_KR_VEHICLE_LOG_EVIDENCE_REPORT.md).
 
-내장 eMMC는 로그상 7.28 GiB, p1~p23 열거, p2 `/system`, p3 `/data`, p5 `/cache`, p11 `/snapshot` 등의 매핑이 Recovery fstab과 마운트 기록에 나온다. 외장 SD는 별도다. Recovery 로그 10건과 updater 호출 단서는 Recovery 진입·복구 성공이 아니다. `LGUInitDecrypt`와 검증 호출·성공 표기는 로그 문맥의 관측이며 알고리즘과 실행 파일은 `UNKNOWN`. USB gadget 설정·Host 드라이버 기록은 ADB 활성화 또는 물리 포트 역할의 증명이 아니다. FASTBOOT 로그는 OEM hibernation 문맥이며 Android bootloader fastboot와 동일시하지 않는다. `setSystem` 검색 결과는 오탐이다. Engineering Activity 및 `com.lge.ivi.engineermode` 관련 로그는 구현 본체 확보나 ADB 가능성을 뜻하지 않는다. Factory Mode와 ADB는 확인한 메뉴 범위에서 미발견이며 기능의 절대 부재가 아니다. 민감한 로그 원문과 진입 정보는 `PRIVATE_RESTRICTED`다.
+내장 eMMC는 로그상 7.28 GiB, p1~p23 열거, p2 `/system`, p3 `/data`, p5 `/cache`, p11 `/snapshot` 등의 매핑이 나온다. **2026-12-04 정정**: 이 매핑의 출처는 **Recovery 세션 로그의 `recovery.emmc.fstab` 테이블 단일 건**이며, 이전에 병기했던 "Kernel fstab"은 존재하지 않는다(Kernel Log에 `fstab_name`·`/boot emmc`·마운트경로+`by-num/pN` 결합 행 **0건**). 테이블은 22행 = eMMC 19행 + 비-eMMC 3행(`/tmp`, `/sdcard`=`mmcblk1` 외장 SD, `/usb`=`sda1`)이다. **선언과 마운트 관측은 별개 계층**으로, 마운트가 관측된 것은 p2·p3·p5·p15·p16·p18·p19·p20·p21·p22이고 p1·p6·p8·p9·p11·p12·p13·p14·p17은 **선언만** 존재한다. raw 파티션에 마운트 기록이 없다는 사실을 장애·미사용·손상의 근거로 사용하지 않는다. 외장 SD는 별도다. Recovery 로그 10건과 updater 호출 단서는 Recovery 진입·복구 성공이 아니다. `LGUInitDecrypt`와 검증 호출·성공 표기는 로그 문맥의 관측이며 알고리즘과 실행 파일은 `UNKNOWN`. USB gadget 설정·Host 드라이버 기록은 ADB 활성화 또는 물리 포트 역할의 증명이 아니다. FASTBOOT 로그는 OEM hibernation 문맥이며 Android bootloader fastboot와 동일시하지 않는다. **2026-12-04 보정**: 이 로그의 `PM_*`·`[FASTBOOT]` 줄은 `<12>`/`<11>` priority(facility 1 = `LOG_USER`)이며 커널 `printk`는 facility 1을 만들 수 없다 → `QUICKBOOT_LOG_FACILITY: OBSERVED_REPORTED`, `QUICKBOOT_USERSPACE_LOGGING: SUPPORTED_HYPOTHESIS`, `QUICKBOOT_LOG_WRITER: UNKNOWN`(OEM 수정 커널 예외와 수집·변환 경로 개입 미배제). 이 계층 차이는 구현 차이의 증거가 아니므로 `QUICKBOOT_IMPLEMENTATION_DIFFERENCE: HYPOTHESIS`. C457에는 `PM_HIBERNATION_PREPARE` **식별자가 존재**하며(`suspend.h:272`, `hibernate.c:1373`) 문자열로 출력하는 코드만 미발견이다 — 식별자 부재와 출력 문자열 미발견을 구분하고, 절대 출력하지 않는다고 확정하지 않는다. `setSystem` 검색 결과는 오탐이다. Engineering Activity 및 `com.lge.ivi.engineermode` 관련 로그는 구현 본체 확보나 ADB 가능성을 뜻하지 않는다. Factory Mode와 ADB는 확인한 메뉴 범위에서 미발견이며 기능의 절대 부재가 아니다. 민감한 로그 원문과 진입 정보는 `PRIVATE_RESTRICTED`다.
 
 국내 `upgrade.lgk`는 1,741,294,433 bytes, SHA-256 `7ebbbec95e31492ad84b4e4e575ee78d6b430a21b81373e2bbb28ce73e1b76b1`로 RAW 내 사본과 기존 기록이 일치했으나 진본 인증 및 내부 형식은 `UNKNOWN`. `SIGNATURE.mpd`는 12,209 bytes이며 지도 관련 자료로 조사되었고, 내부 파일 검증·불일치 원인은 미해결이다. `.npkg` 플랫폼 필드는 구조화 문자열이다. 미국형 JNI에서 확인한 AES/RSA 및 SHA 경로는 `VERIFIED_STATIC`이나 국내 구현이나 런타임 강제의 근거가 아니다. 일부 과거 보고의 CRC 전체 미검증 표현은 3절의 **5개 표본** 일치와 구분한다. LGK 내부 또는 eMMC에 앱이 반드시 존재한다는 과거 추정은 입증되지 않았다. [EXP-20261201-02](EXP-20261201-02_REPORT.md), [EXP-20261202-01](EXP-20261202-01_REPORT.md).
 
@@ -268,6 +271,14 @@ P0는 국내 동일 빌드 시스템·Engineering APK·OEM framework·updater, �
 | `OEM_SYSTEM_MATERIALS` | `INCOMPLETE` |
 | `INDEPENDENT_RECOVERY` | `UNVERIFIED` |
 | `QEMU_RESEARCH` | `PRESERVED / PAUSED` |
+| `QUICKBOOT_LOG_FACILITY` | `OBSERVED_REPORTED` |
+| `QUICKBOOT_USERSPACE_LOGGING` | `SUPPORTED_HYPOTHESIS` |
+| `QUICKBOOT_LOG_WRITER` | `UNKNOWN` |
+| `QUICKBOOT_LOG_MARKER_DIFFERENCE` | `OBSERVED_REPORTED` |
+| `QUICKBOOT_IMPLEMENTATION_DIFFERENCE` | `HYPOTHESIS` |
+| `STINGER_QUICKBOOT_IMPLEMENTATION_IDENTITY` | `UNVERIFIED` |
+| `ANALYSIS_ENVIRONMENT` | `PARTIALLY_READY` |
+| `ODEX_ANALYSIS_API17` | `UNVERIFIED` |
 | `VM5_DEFINITION` | `APPROVED` |
 | `VM5` | `NOT_ACHIEVED` |
 | M1 / M2 / M3 | `NOT_ACHIEVED` / `NO_GO` / `NOT_STARTED` |
