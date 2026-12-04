@@ -433,3 +433,12 @@ GPL 공개 소스와 독점 OEM system APK/framework는 구분한다. 공개 Ker
 - 일반 APK 실행과 Root 확보는 별도 경로로 유지한다. 국내 적용성은 `UNVERIFIED`이고 실차 ADB/Root는 `NO_GO`다.
 - 이번 작업은 신규 작업 ID, clone/download, 실차 접근, 도구 개발, 취약점 PoC 실행, commit/push 없이 문서 범위에서 종료한다. 최종 판정: `APPROVED / COMPLETED_WITH_LIMITATIONS` (2026-11-29). 승인 후 추가 로컬 분석은 수행하지 않는다.
 
+
+
+## 공개 자료 보완 — Ceed CD Framework 및 모델 비교 (2026-12-04 승인)
+
+기존에는 [같은 논문](https://doi.org/10.1007/s11416-022-00430-5)을 보안 관점에서 인용했다. Gianpiero Costantino·Ilaria Matteucci, 2022-05-25 공개, §3.1.3·§4.1·§4.2.1의 추가 근거는 유럽 Ceed **CD**, `CD.EUR.SOP.003.30.180703.STD_M`, Android 4.2.2 Gen5 iAVN에 한정된다. 기존 Ceed JD 판매 자료와 다른 대상이다. 연구진은 `com.lge.ivi.jar`에 `ConfigurationManager`와 `CarInfoManager`가 있음을 보고하고, 비시스템 앱이 OEM 인터페이스에 접근할 수 있다고 설명했다. 연구진이 작성한 Android 앱의 실행 및 그 접근에 Root 권한이 없었다고 보고했다. 기본 상태에서 제3자 앱 설치가 허용된다는 뜻은 아니며 설치 가능성과 버전별 정책은 별개다. 개별 API 권한·서명 요건과 국내 Stinger 동일 구현은 `UNVERIFIED`다.
+
+`CEED_NON_ROOT_APP_EXECUTION: SUCCESS_REPORTED`; `K3_GT_NON_ROOT_APP_EXECUTION: UNKNOWN`; `STINGER_NON_ROOT_APP_EXECUTION: UNVERIFIED`; `STINGER_ROOT_REQUIRED_FOR_NATIVE_APP: UNKNOWN`. Root 필요 여부를 독립 질문으로 유지하고, 비Root 앱 실행과 Root 연구를 향후 분리하는 것은 **설계 후보**다. 공식 M1~M3·STG 완료 조건은 바뀌지 않는다.
+
+공개 [ANRCETI 제품 목록](https://ro.anrceti.md/files/doc/lista_produselor_oc/Lista%20Web_01.05.2025.pdf#page=102)의 LG `IA88613QLNG` 등과 [Sportage QL 수리 사례](https://oematic.pl/blog/naprawa-nawigacji-kia-sportage-ia88613qlng-usb/)의 동일 모델·부품번호는 `COMPARISON_ONLY`: 국내 QL PE의 `STD5-LGE`나 Stinger 동일성을 확정하지 않는다. 해당 사례의 USB 회로 수리는 부팅 불능 복구 증거가 아니다. [ANRCETI UM 모델 목록](https://ro.anrceti.md/files/doc/lista_produselor_oc/Lista%20Web_01.05.2025.pdf#page=136)의 `IAH8434UMNG` 등도 Sorento UM 비교 후보이며 국내 장착·플랫폼은 미검증이다. Carnival KA4 후석 RSE QuickBoot 자료는 대상 장치가 달라 국내 Stinger AVN 근거에서 제외한다.

@@ -162,6 +162,10 @@ MacBook은 개발·Git·문서 관리 및 Navigation Updater 환경이고 ANALYS
 
 국내 SD `CAR_LIST`의 CK/CK19는 `STD5-LGE`, 비교 K5 JF PE도 `STD5-LGE`, Tucson TLFL은 `STD5-MOBIS`로 기록된다. `ECN-LGE`를 국내 Stinger나 Tucson의 공통 값으로 본 초기 가설은 철회했다. K5 JF PE 버전 계열 유사성은 바이너리 동일성이 아니다. K5·Niro 포렌식, Optima·Ceed 판매자 자료, 공식 인증 목록, 공개 기기 목록, OSS와 수리업체 자료는 비교 근거다. 같은 판매 사이트의 항목 및 동일 원본 가능성이 있는 기기 목록은 독립 증거로 합산하지 않는다. [플랫폼 보고](STG01_LGE_PLATFORM_RESEARCH_REPORT.md), [외부 증거](STG01_STD5_LGE_EXTERNAL_EVIDENCE_REPORT.md).
 
+**Ceed CD 비교 보완:** [Costantino·Matteucci 논문](https://doi.org/10.1007/s11416-022-00430-5)(2022-05-25, §3.1.3·4.1·4.2.1)은 유럽 Ceed CD의 Android 4.2.2 Gen5 iAVN에서 `com.lge.ivi.jar`, `ConfigurationManager`·`CarInfoManager`, 비시스템 앱의 OEM 인터페이스 접근과 연구진 앱 실행을 보고하며, 연구진 접근은 비Root였다. 이는 기존 Ceed JD 자료와 다른 차량·빌드다. `CEED_NON_ROOT_APP_EXECUTION: SUCCESS_REPORTED`, `K3_GT_NON_ROOT_APP_EXECUTION: UNKNOWN`, `STINGER_NON_ROOT_APP_EXECUTION: UNVERIFIED`, `STINGER_ROOT_REQUIRED_FOR_NATIVE_APP: UNKNOWN`. 개별 API 권한과 국내 적용성은 미검증이다. 비Root 앱과 Root 연구를 분리하는 것은 향후 설계 후보이며 기존 마일스톤은 변하지 않는다. [상세](STG01_LGE_PLATFORM_RESEARCH_REPORT.md).
+
+Sportage QL `IA88613QLNG` 및 Sorento UM 계열 모델은 `COMPARISON_ONLY`; Sportage USB 회로 수리는 부팅 불능 복구가 아니다. Carnival KA4 후석 RSE의 QuickBoot는 국내 Stinger AVN 근거에서 제외한다.
+
 `LGE_KOECN_COMMON_PLATFORM: SUPPORTED_HYPOTHESIS`; `KOECN_OFFICIAL_PLATFORM_DEFINITION: UNKNOWN`; `LGE_SOFTWARE_LINEAGE: UNKNOWN`; `KR_STINGER_PHYSICAL_MODEL: UNVERIFIED`; `KR_STINGER_SYSTEM_BINARY_IDENTITY: UNVERIFIED`. `IAH8502CKNG`, `IAH8503CKNG`, `LAN6120EKJF`, `LAN6002EKJD`, 부품번호 `96560-J5470FHV` 및 `96560-J5451FHV`는 공개 자료의 후보이지 국내 실물 식별이 아니다.
 
 [C457 커널](https://github.com/C457/android_kernel_kia_tcc893x) 기준 commit `85915ecabdc7dc619f4d3033fd24f8de6990e12f`, tree `84fed3ffde378fca9d634e554b5b2808203ee3fc`, Linux 3.1.10, TCC893X/DAUDIO 소스다. 최초 commit 제목과 실제 출처는 구분한다. 기존 SDK와 소스 차이는 [타당성 보고](STG02_TCC893X_QEMU_FEASIBILITY_REPORT.md)에 기록됐다. Mac APFS 대소문자 충돌로 작업 트리 무결성을 가정하지 않았으며 BC250 case-sensitive 트리에서 25,549 파일 일치, mismatch 0으로 보고했다. GCC `arm-eabi 4.6`을 이용한 독립 in-tree 빌드가 성공했다. 연구 커널과 국내 순정 커널의 동일성은 `UNVERIFIED`다.
