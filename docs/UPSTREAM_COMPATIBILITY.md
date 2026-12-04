@@ -82,6 +82,75 @@ ANALYSIS_HOST Ghidra 의사코드와 기존 LLVM Thumb/DEX 결과를 대조했�
 
 STG03-01~11 결과를 [통합 보고서](STG03_FINAL_REPORT.md)에 정리했다. 미국·유럽 ENC는 대응 파일별 SHA-256 동일, 국내는 다르며 국내 처리 연관성은 SUPPORTED_HYPOTHESIS다. US gen5fw PARTIALLY_COMPATIBLE은 외부 ZIP·항목명 수준이고 EU도 외부 구조 유사성만 관찰했다. 내부 복호화·시스템 확보·제조사 서명 검증으로 확장하지 않는다. Stinger 성공의 정확한 중동 버전은 UNKNOWN. [STG04 예비 평가](STG04_PRELIMINARY_ASSESSMENT.md), [재개 조건 백로그](STG03_RESEARCH_BACKLOG.md).
 
+## 2026-12-04 신규 공개 출처 — LG LAN6000/LAN6200 (4PDA) 중복 판정
+
+ChatGPT 공개 자료 조사에서 2018년 LG Gen5 기반 AVN의 `upgrade.lgk` 연구 기록이 보고되었다. **중복 판정 결과: 연구 질문은 기존 범위와 중복, 대상·플랫폼 식별자는 신규.** 따라서 **신규 이정표·신규 작업 ID·ROADMAP 변경 없이** 이 절에만 기록한다.
+
+### 출처 메타데이터 (주장 수준)
+
+| 항목 | 값 | 검증 상태 |
+|---|---|---|
+| URL | `https://4pda.to/forum/index.php?showtopic=933986` | **`NOT_ACCESSIBLE` — HTTP 403** (2026-12-04 직접 조회) |
+| 접근성 | 로그인/지역 차단 추정. 본문·첨부 미열람 | `UNKNOWN` |
+| 스레드 대상(보고) | LG `LAN6000`, `LAN6200`, `IAH8434UMNG` | `RESEARCHER_REPORTED` |
+| 작성자(보고) | Alexx99, ignat61 | `RESEARCHER_REPORTED` |
+| 게시일(보고) | 2018-12-22, 2018-12-23 | `RESEARCHER_REPORTED` |
+| 플랫폼(보고) | Telechips **TCC8931**, Android 4.2.2 | `RESEARCHER_REPORTED` |
+| 차량 디렉터리(보고) | `CAVNEU_CK`, `CAVNEU_K`, `CAVNEU_UM` | `RESEARCHER_REPORTED` |
+| 첨부 자료 | 존재·접근성·해시 **전부 `UNVERIFIED`** | 미확인 |
+
+기존 4PDA 접근 기록은 **다른 스레드**(`showtopic=951764`)로 403이었다. 이번 `showtopic=933986`도 403이며, 위 표의 모든 항목은 **제3자 요약 경유 보고**이고 원문 대조는 성립하지 않았다. 작성자·날짜·차량·플랫폼은 **보고된 메타데이터**이며 본 저장소가 확인한 사실이 아니다.
+
+### 사전 확인 — 계열 식별자 중복 여부
+
+| 식별자 | 기존 기록 | 신규성 |
+|---|---|---|
+| `LAN6000` | `LAN6000KKPS`가 `docs/STG01_STD5_LGE_EXTERNAL_EVIDENCE_REPORT.md`에 판매자 표기로 존재 | **부분 중복** — 계열명은 기존, `LAN6000` 단독 표기는 신규 |
+| `LAN6200` | **0건** | **신규** |
+| `IAH8434UMNG` | `IAH8434` 계열만 `STG01_LGE_PLATFORM_RESEARCH_REPORT.md`에 존재 | **부분 중복** — 접미사 포함 완전 표기는 신규 |
+| `TCC8931` | **0건** (기존은 `TCC893X`/`TCC8930ST` 계열) | **신규 서브모델 표기** |
+| `CAVNEU*` | **0건** | **신규** |
+| `upgrade_parser` | **4개 문서에 기존 기록** (`UPSTREAM_COMPATIBILITY`, `STG03_02`, `STG03_03`, `STG01_SUPPLEMENT_C`) | **중복 — 기존 연구 범위 내** |
+| `upgrade.lgk` | 기존 STG03 계열의 중심 주제 | **중복** |
+| 4PDA 스레드 ID | `951764`만 존재 | **신규 스레드 ID**(933986) |
+
+**핵심**: `upgrade_parser`는 **이미 4개 문서에서 추적 중**이며, 기존 IONIQ 이용자 제보(goingelectric.de)가 그 출처다. 신규 출처는 **같은 이름을 다른 계열(LG LAN6000/6200)에서 재보고**한 것이다. 이는 기존 연구 질문의 **범위 확장이 아니라 대상 추가**다.
+
+### 연구 의미 — 재평가 대상 (확정 아님)
+
+K3 GT 연구자가 확보한 파티션 이미지·OEM Framework 자료의 **확보 경로**가 공식 업데이트 컨테이너 기반이었을 가능성을 재평가할 근거다. 다만:
+
+| 항목 | 상태 |
+|---|---|
+| K3 GT 자료 확보 경로 | **세분화** — `K3GT_LGK_BASED_SYSTEM_ACQUISITION: RESEARCHER_REPORTED`, `K3GT_ANALYSIS_TOOL: ANTIGRAVITY_RESEARCHER_REPORTED`, `K3GT_INITIAL_ANALYSIS_REFERENCE: UNKNOWN`. 단일 `UNKNOWN` 표기는 사용하지 않는다 |
+| LG LAN6000/LAN6200 `upgrade.lgk`와 국내 Stinger `upgrade.lgk`의 구조 동일성 | **`UNVERIFIED`** |
+| `upgrade_parser` 도구의 실체·기능·국내 대응 | **`UNKNOWN`** (기존 판정 유지) |
+| 국내 `upgrade.lgk` 활용 가능성 | **유지** (기존 결론 불변) |
+
+`CAVNEU_CK`의 `CK`는 기존 국내 로그의 `carType=CK`와 **문자열이 일치**하나, 이는 **명명 유사성일 뿐 동일 플랫폼·동일 빌드의 증거가 아니다**. `CAVNEU_*`가 차량별 디렉터리라는 보고와 국내 `carType=CK`의 관계는 `HYPOTHESIS`로만 둔다.
+
+### 판정
+
+- `LAN6000_LAN6200_4PDA_SOURCE: NOT_ACCESSIBLE / RESEARCHER_REPORTED` — 원문 미열람, HTTP 403
+- `LAN6200_IAH8434UMNG_IDENTITY: UNVERIFIED` — 국내 Stinger 대응 없음
+- `TCC8931_VS_TCC893X_RELATION: UNKNOWN` — 서브모델 계층 관계 미확인
+- `CAVNEU_DIRECTORY_NAMING: RESEARCHER_REPORTED` — 국내 `carType=CK`와의 관계 `HYPOTHESIS`
+- `UPGRADE_PARSER_DUPLICATE: CONFIRMED` — 기존 4개 문서에서 추적 중
+- `K3GT_LGK_BASED_SYSTEM_ACQUISITION: RESEARCHER_REPORTED` — K3 GT 연구자 보고, 독립 재현 없음
+- `K3GT_ANALYSIS_TOOL: ANTIGRAVITY_RESEARCHER_REPORTED` — 사용 도구는 연구자 진술
+- `K3GT_INITIAL_ANALYSIS_REFERENCE: UNKNOWN` — 최초 분석 참조 자료 미확인
+- `K3GT_ORIGINAL_PACKAGE_SOURCE: PARTIALLY_IDENTIFIED` — 원본 패키지 출처 일부만 확인
+- `STINGER_LGK_SYSTEM_EXTRACTION_FEASIBILITY: UNVERIFIED` — 기존 결론 유지(`STINGER_LGK_EXPLOITABILITY` 통합)
+- `KR_LGK_FORMAT_COMPATIBILITY: UNVERIFIED` — K3 GT와 Stinger의 LGK 내부 레이아웃 호환성은 **확정하지 않는다**. `.ver`(외부 매니페스트)과 LGK 내부 SHA-256 슬롯은 **다른 계층**이므로 직접 비교 대상이 아니다(`manifest ≠ container internal layout`)
+
+**신규 연구 질문(승인 없이 착수하지 않음)**
+1. `CAVNEU_CK` 디렉터리의 `CK`가 국내 `carType=CK` 계열과 같은 명명 체계인가.
+2. LG LAN6000/LAN6200의 `upgrade.lgk`와 국내 Stinger LGK가 동일 컨테이너 형식인가.
+3. `upgrade_parser`가 국내 LGK를 처리하는가 (기존 미해결 질문의 연장).
+4. K3 GT 자료가 공식 업데이트 컨테이너에서 추출되었는가.
+
+위 4건 모두 **원문 접근 또는 실물 자료 확보가 선행 조건**이며, 다운로드·실행·복호화·재패키징은 별도 승인 전 수행하지 않는다.
+
 ## STG04 적용 범위 (2026-11-28)
 
 국내 Baseline의 gen5fw 실행·복호화 호환성과 Root 접근은 UNKNOWN이다. 미국형 PARTIALLY_COMPATIBLE은 조사한 외부 컨테이너 수준이다. Tucson V126과 확보한 V140은 다른 버전이며 Stinger 성공 버전과 CK19 CAN 소스 예제의 동일성은 미확인이다. 국내 ENC는 SUPPORTED_HYPOTHESIS를 유지한다. [상세 근거](STG04_EVIDENCE_MATRIX.md). 연구자 [Issue #37](https://github.com/rgerganov/gen5fw/issues/37)은 조회 당시 답변 0개였다.
