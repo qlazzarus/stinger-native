@@ -171,11 +171,90 @@
 | keystore 이동 | `PM:FS: move task [keystore] … to /dev/wrs_ss_safe/` | L411 | `LOG_REFERENCE` |
 | `/mnt/secure/data` | `delete /mnt/secure/data` | L396, L407 | `LOG_REFERENCE` |
 
+**2026-12-04 보정 — cmdline 예약 영역 및 QuickBoot 제어 변수**
+
+`bootparts`·`sys.quickboot.force.disable`는 **cmdline(L37)에 존재하나 위 표에 누락**되어 있었다. 아래는 로그 원문 근거이며, **의미 해석은 별도 절(§7.3.4)**에서 분리 기록한다.
+
+| 식별자 | 로그 원문 | 출처 | 검증 수준 |
+|---|---|---|---|
+| `bootparts` (hib) | `bootparts=0x7800000@0x0(hib)` → 125,829,120 B = **120 MiB** | L37 | `LOG_REFERENCE` |
+| `bootparts` (swp) | `0x8800000@0x7800000(swp)` → 142,606,336 B = **136 MiB** | L37 | `LOG_REFERENCE` |
+| `bootparts` 합계 | `0x8800000` + `0x7800000` = `0x10000000` = **256 MiB** | L37 | `LOG_REFERENCE` |
+| `sys.quickboot.force.disable` | `sys.quickboot.force.disable=1` | L37 | `LOG_REFERENCE` |
+| `wrs_ss_sbdev` (재확인) | `wrs_ss_sbdev=/dev/block/mmcblk0p11` | L37 | `LOG_REFERENCE` |
+| `androidboot.mode` | `androidboot.mode=emmc` | L37 | `LOG_REFERENCE` |
+| `androidboot.memtype` | `androidboot.memtype=2` | L37 | `LOG_REFERENCE` |
+
+**USB 모드 정책 (Hibernation 인접)** — 동일 블록이 부팅 중 **3회** 반복 관측된다.
+
+| 식별자 | 값 | 출처 | 검증 수준 |
+|---|---|---|---|
+| `persist.sys.usb.config` | `iap2,ncm` | L381, L533, L592 | `LOG_REFERENCE` |
+| `sys.usb.config` | `iap2,ncm` | L382, L534, L593 | `LOG_REFERENCE` |
+| `sys.usb.mode` | `usb_host` | L383, L536, L594 | `LOG_REFERENCE` |
+
+**차량 구성 식별자 (정책 분기 근거)**
+
+| 식별자 | 값 | 출처 | 검증 수준 |
+|---|---|---|---|
+| `misc.configuration.carType` | `CK` | L390 | `LOG_REFERENCE` |
+| `ro.lge.ivimodel` | `1` | L387 | `LOG_REFERENCE` |
+| `misc.configuration.ivimodel` | `2` | L391 | `LOG_REFERENCE` |
+| `ro.lge.sw_version` | `XX.KOR.SOP.00.061` | L386 | `LOG_REFERENCE` |
+| `ro.build.fingerprint` | `LGE/koecn/koecn:4.2.2/JDQ39/…:user/release-keys` (**사용자명 구간 마스킹**) | L385 | `LOG_REFERENCE` |
+
+> `carType=CK`는 **차량별 정책 분기의 직접 근거**다. 다른 차종(`BD` 등)의 진입·메뉴 정책 관측값을 본 차량에 그대로 적용하지 않는다.
+> `ro.lge.ivimodel`이 **비어 있지 않음**에도 하이버네이션이 정상 완료된 점은, IVI 모델 변수만으로 resume 분기가 결정된다는 설명을 **지지하지 않는다**. 인과는 `UNVERIFIED`다.
+
 일반 Android Bootloader의 `fastboot` 프로토콜(USB 다운로드 모드)과 이 로그의 `[FASTBOOT]` 태그는 **다른 계층**이다. 여기서 확인된 것은 OEM Hibernation/스냅샷 계열 동작으로, `/system/vendor/bin/fastboot_suspend`·`fastboot_resume` 서비스 실행과 `/data` 압축, 스냅샷 파티션(p11) 사용이 기록된 것이다. `fastboot` 문자열만으로 부트로더 fastboot 모드 진입 가능성을 주장하지 않는다.
 
 APK 설치 지속성, 재부팅 후 데이터 보존, 스냅샷 복원 성공 여부는 **연구 질문**으로만 기록하며 실제 동작을 확정하지 않는다.
 
-### 7.3.3 Kernel Log — OEM 업데이트 구조 (STG03 최소 비교)
+### 7.3.4 Kernel Log — `bootparts` 의미의 읽기 전용 소스 검토 (2026-12-04)
+
+**범위 구분**: 아래 소스는 **해외 비교용 C457 커널(`upstream/android_kernel_kia_tcc893x`)** 이며, **국내 순정 커널 구현이 아니다**. `KR_STOCK_KERNEL_IDENTITY: UNVERIFIED`를 유지한다. 검토는 **읽기 전용**이며 빌드·실행·수정을 수행하지 않았다.
+
+**검토 결과**
+
+| 확인 항목 | 소스 근거 | 판정 |
+|---|---|---|
+| `bootparts` 파싱 코드 | C457 소스 전체 `bootparts` **0건** | **`ABSENT_IN_C457_SOURCE`** |
+| `hib`/`swp` 영역명 | C457 소스에 해당 영역명 **0건** | **`ABSENT_IN_C457_SOURCE`** |
+| 커널 SD RAM 예약 경로 | `tcc8930_mem_reserve()` → `tcc_reserve_sdram()` (`arch/arm/mach-tcc893x/io.c:117`) → `pmap_get_info("total")` + `memblock_remove()` | `OBSERVED_IN_C457_SOURCE` |
+| 예약 테이블 공급원 | ATAG `0x5443436d` (`TCCm`) → `parse_tag_tcc_pmap()` (`arch/arm/plat-tcc/pmap.c:47`) | `OBSERVED_IN_C457_SOURCE` |
+| `pmap_t` 정의 | `{ char name[16]; __u32 base; __u32 size; }` (`arch/arm/plat-tcc/include/plat/pmap.h:20-24`) | `OBSERVED_IN_C457_SOURCE` |
+| `pmap` 런타임 조회 | `/proc/pmap` (`pmap.c:91`) | `OBSERVED_IN_C457_SOURCE` |
+| SNAPSHOT_BOOT 설정 | `kernel/power/Kconfig:170` `config SNAPSHOT_BOOT depends on PM && SWAP && ARCH_HIBERNATION_POSSIBLE` | `OBSERVED_IN_C457_SOURCE` |
+
+**해석 (가설 — 확정 아님)**
+
+- **확인된 사실**: 국내 실차 커널 cmdline에 `bootparts`가 **존재한다**(L37). 그리고 **조사한 C457 비교 커널 소스 범위에서는** 이를 직접 파싱하는 구현을 **발견하지 못했다**(`ABSENT_IN_C457_SOURCE`).
+- **부재 ≠ 배제**: 소스 검색 범위에서 발견되지 않았다는 사실은 C457 커널에 해당 처리가 없다는 증거가 아니며, 국내 순정 커널의 처리 여부는 더욱 `UNKNOWN`이다.
+- **별도 경로 확인**: 커널 측 SD RAM 캐러브아웃은 **ATAG `TCCm`(`pmap`)** 경로로 전달된다. 이 경로가 실재한다는 사실만 확인됐다.
+- **관계 `UNKNOWN`**: `bootparts`와 ATAG `TCCm` 예약 테이블의 **관계는 `UNKNOWN`**이다. 양자가 동일 정보를 중복 전달하는지, 상호 변환되는지, 무관한지 확인되지 않았다.
+- **소비 주체 `UNKNOWN`**: `bootparts`의 **실제 소비 주체는 `UNKNOWN`**이다. lk(부트로더) 또는 OEM userspace가 소비할 **가능성은 가설로만 유지**한다 → `SUPPORTED_HYPOTHESIS`. 확정하지 않는다.
+- 하이버네이션 이미지 저장 위치는 cmdline `wrs_ss_sbdev=/dev/block/mmcblk0p11`로 **별도 지정**된다. `hib` 예약 영역(RAM)과 `p11`(eMMC)은 **서로 다른 계층**이다 → 혼동 금지.
+
+**미검증으로 유지하는 항목 (승인 조건 §2)**
+
+| 항목 | 상태 |
+|---|---|
+| `bootparts` 선언이 실제 물리 RAM 예약으로 이행되는지 | **`UNVERIFIED`** |
+| `hib`/`swp`와 eMMC 영역의 정확한 대응 | **`UNVERIFIED`** |
+| `p11` `/snapshot` 내부 배치 | **`UNVERIFIED`** |
+| 실제 스냅샷 사용량 | **`UNVERIFIED`** |
+| 실제 저장 공간 여유 | **`UNVERIFIED`** |
+| `bootparts`의 **실제 소비 주체** | **`UNKNOWN`** |
+| `bootparts`와 ATAG `TCCm` 예약 테이블의 **관계** | **`UNKNOWN`** |
+| `sys.quickboot.force.disable`의 적용 시점·효과 | **`UNVERIFIED`** |
+
+**로그 측 보조 관측 (해석 아님)**
+
+- `Memory: 1710844k/1710844k available, 386304k reserved` (L42) — 총 예약량은 확인되나 **`bootparts` 합계(256 MiB = 262,144 KiB)와 일치하지 않는다**(386,304 KiB). 예약 항목이 복수이므로 **단순 비교 불가**.
+- `Total reserved memory: base=…, size=…` (`tcc_reserve_sdram()`의 `printk(KERN_DEBUG)`)는 로그에 **없다**. **부재 원인은 `UNKNOWN`**이다(`console=null`·로그레벨 억제는 가능한 설명 중 하나일 뿐 확정 근거가 아니다). **로그 부재를 근거로 어떤 주장도 하지 않는다.**
+- `bootparts`를 **QEMU 물리 RAM 설계 입력으로 확정하지 않는다.** machine 메모리 맵 후보로만 취급한다.
+
+
 
 | 식별자 | Kernel Log 문맥 | 출처 라인 | 검증 수준 |
 |---|---|---|---|
@@ -429,6 +508,8 @@ p1~p23의 확인된 매핑은 Kernel Log fstab과 Recovery fstab에서 나온다
 - p4/p6/p7/p8/p9/p10/p13/p14/p17/p23의 용도와 전체 파티션 실제 크기.
 - `/ivibackup`, `/snapshot`, `/safeboot`, `/safesystem`의 실제 내용과 복구 성공 가능성.
 - Hibernation 스냅샷 복원 성공률, APK 설치 지속성, 재부팅 후 데이터 보존 동작.
+- `bootparts` 선언(hib 120 MiB / swp 136 MiB)이 **실제 물리 RAM 예약으로 이행되는지**, eMMC 영역과의 정확한 대응, `p11` `/snapshot` 내부 배치, 실제 스냅샷 사용량, 실제 저장 공간 여유. C457 소스에 `bootparts` 파싱 코드가 없다는 사실만 확인됐다(§7.3.4).
+- `sys.quickboot.force.disable=1`의 **적용 시점과 효과**. cmdline 존재만 확인됐다.
 - `EngineeringMode`의 인증 절차, 비밀번호 검증, ADB 메뉴 노출 조건, `HKMC_EngineerMode` 구현.
 - `SystemInfoActivity` 외 엔지니어모드 Activity/Service 목록과 권한.
 - `ro.debuggable=1`의 정상 부팅 시스템 적용 여부, adbd 실행 여부, USB VID/PID, configfs/FunctionFS, USB Host/Device 역할, 물리 열거 로그.
@@ -452,7 +533,7 @@ p1~p23의 확인된 매핑은 Kernel Log fstab과 Recovery fstab에서 나온다
 
 | 완료 조건 | 결과 |
 |---|---|
-| 기존 Kernel Log 보고서 누락 증거 보완 | 충족 (7.3, 7.3.1~7.3.3) |
+| 기존 Kernel Log 보고서 누락 증거 보완 | 충족 (7.3, 7.3.1~7.3.4) |
 | 확인된 사실, 도출값, 추정 및 UNKNOWN 구분 | 충족 (`LOG_REFERENCE`/`DERIVED_FROM_LOG`/`ESTIMATE_NOT_LOGGED`/`UNKNOWN`) |
 | DropBox 분석 커버리지 정량화 | 충족 (7.5, 전체 1,115 / 성공 1,000 / 초과 접근 84 / 실패 2 / 미지원 21) |
 | 국내 Engineering Mode 구성요소 증거 | 충족 (7.7, 관찰된 구성요소로 한정) |
@@ -461,7 +542,7 @@ p1~p23의 확인된 매핑은 Kernel Log fstab과 Recovery fstab에서 나온다
 | 파티션 매핑 출처 및 검증 수준 | 충족 (7.10) |
 | 핵심 식별자 문맥 분석 결과 정리 | 충족 (7.6, `SIMPLE_REFERENCE`/`CALL_SITE`/`PROPERTY_DUMP`/`FALSE_POSITIVE`) |
 | 기존 해외 연구와 국내 실차 증거 구분 | 충족 (7.3.3, 7.6.1) |
-| 민감 정보 비노출 검증 | 충족 (7.2, 잔여 0건) |
+| 민감 정보 비노출 검증 | 충족 (7.2, 잔여 0건). **범위 한계**: 위 검증은 **검사 대상 파일과 검색 패턴 범위 내에서 미발견**을 뜻한다. 저장소 전체, 전체 Git 이력, 미검사 파일의 안전성을 인증하는 판정이 아니다 |
 | 기존 보고서 갱신 및 변경 범위 요약 | 충족 (4, 13) |
 | 실차 ADB/Root NO_GO 유지 | 충족 |
 
@@ -485,7 +566,7 @@ p1~p23의 확인된 매핑은 Kernel Log fstab과 Recovery fstab에서 나온다
 | Build Fingerprint | UNKNOWN | `LGE/koecn/koecn:4.2.2/JDQ39/…:user/release-keys` 직접 확인 | 빌드 담당자 계정은 마스킹, 진본 인증 아님 |
 | Android 버전/API | UNKNOWN | 4.2.2 / JDQ39 / SDK 17 확인(속성 덤프) | 정상 부팅 시스템 적용 여부는 별도 |
 | 내장 저장소/파티션 | 부분 UNKNOWN | eMMC 7.28 GiB, boot0/1 8 MiB, p1~p23 열거, EXT4 10개 마운트, fstab 매핑 | 파티션 크기·잔여 파티션 용도 UNKNOWN |
-| Fastboot/Hibernation | UNKNOWN | `wrs_ss_sbdev=p11`, `PM_HIBERNATION_PREPARE/POST`, suspend/resume 서비스 확인 | 부트로더 fastboot 모드, 복원 성공 여부 UNKNOWN |
+| Fastboot/Hibernation | UNKNOWN | `wrs_ss_sbdev=p11`, `PM_HIBERNATION_PREPARE/POST`, suspend/resume 서비스 확인. 2026-12-04 보정: cmdline `bootparts=0x7800000@0x0(hib),0x8800000@0x7800000(swp)`(120/136/256 MiB), `sys.quickboot.force.disable=1`, `iap2,ncm`+`usb_host` 3회 반복 확인 | 부트로더 fastboot 모드, 복원 성공 여부, `bootparts`의 실제 예약 이행·eMMC 대응·적용 시점 UNKNOWN |
 | OEM 업데이트 | 정적 분석만 | `LGUInitDecrypt` 217회, `verify_upgradeimage` 36회, `verifyok` 18회 실행 흔적 | 암호 알고리즘·키·서명 검증 본체 UNKNOWN |
 | EngineeringMode | 국내 구현 UNKNOWN | `setEngineeringMode(std::string)` 네이티브 로그 참조 확인 | 인증·권한·ADB 메뉴·구현 본체 UNKNOWN |
 | SystemInfoActivity | 국내 미확인 | 패키지 `com.lge.ivi.engineermode`의 Activity 실행·표시 기록 확인 | 정상 동작 아님(UI 크래시), ADB 메뉴 미확인 |

@@ -12,6 +12,7 @@
 | Recovery 손상 | 복구 경로 접근 불가 가능 | 국내 Recovery 없음 | 국내 해당 손상 복구 사례 미확인 | 버전별 이미지·검증된 저수준 복구 경로, 비용 UNKNOWN | 보류 |
 | Bootloader 손상 | 부팅 불능 가능 | 국내 bootloader 백업 없음 | 공식 정상 업데이트와 다른 문제; 대상 성공 근거 없음 | 공식 서비스의 재기록·교체 조건, 장비/비용 UNKNOWN | 보류 |
 | 내장 저장장치 물리적 고장 | 데이터 손실·시스템 불능 가능 | 내장 데이터 백업 없음 | 공식 센터 접점 존재; 수리·교체·재설정 및 사용자 데이터 보존 여부 UNKNOWN | 부품·장치 결합·센터 절차·비용 확인 필요 | 물리 접근·복구 미검증, 보류 |
+| Hibernation/QuickBoot 스냅샷 손상 | 부팅 정지·복원 실패·반복 재시도 가능(추정) | 스냅샷 백업 없음. p11 `/snapshot` 내용 미확인 | cmdline에 `wrs_ss_sbdev=p11`, `bootparts`(hib 120 MiB / swp 136 MiB), `sys.quickboot.force.disable=1` 확인(`LOG_REFERENCE`). **실제 스냅샷 사용량·여유 공간·강제 비활성 적용 시점 UNVERIFIED** | 스냅샷 크기 상한·여유 공간·실패 시 폴백 정책. `sys.quickboot.force.disable`의 실제 효과 검증 경로 | 손상 유발 시험 **금지**(비가역 위험). 로그 관측과 문서 확인만 허용. 독립 물리 복구 수단 확보 전 어떤 개입도 보류 |
 
 ## 공식 자료와 적용 범위
 
