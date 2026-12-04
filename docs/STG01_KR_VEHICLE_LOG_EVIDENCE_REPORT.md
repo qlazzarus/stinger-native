@@ -106,6 +106,9 @@
 | Linux version | `Linux version 3.1.10-tcc` | L2 | `LOG_REFERENCE` |
 | 빌드 일자(커널) | `Tue Jan 14 11:02:41 KST 2025`, 드라이버 빌드 문자열 다수 `Jan 14 2025` | L2, L130, L143, L144, L167, L363 | `LOG_REFERENCE` |
 | 이전 커널 헤더 | `Built against headers 3.1.10-tcc #273 SMP PREEMPT Tue Nov 11 16:34:39 KST 2014` | L362 | `LOG_REFERENCE` |
+| **커널 빌드 번호** | **`#1 SMP PREEMPT`** — **실행 커널의 빌드 번호는 `#1`** | L2, L363 | `LOG_REFERENCE` |
+| **Toolchain** | `gcc version 4.6.x-google 20120106 (prerelease) (GCC)` | L2 | `LOG_REFERENCE` |
+| **`#273` 출처 구분** | `#273`은 **실행 커널의 빌드 번호가 아니다.** L362의 *userspace 바이너리가 빌드 당시 대조한 커널 헤더* 문자열이며, 빌드 시각 `2014-11-11`도 헤더 기준 시점이다. 실행 커널은 별도로 `#1 … 2025-01-14`(L2·L363)로 보고된다. 두 번호를 혼용하지 않는다 | L362 vs L2/L363 | `LOG_REFERENCE` / `DERIVED_FROM_LOG` |
 | CPU 코어 | `ARMv7 Processor [412fc09c] revision 12`, `Brought up 2 CPUs`, `SMP: Total of 2 processors activated` | L3, L74, L75 | `LOG_REFERENCE` |
 | CPU 아키텍처 | 32-bit ARM/ARMv7 (`armv7l`), ARM64 아님 | L3, L363 | `LOG_REFERENCE` |
 | Cortex-A9 식별자 | `[412fc09c]`는 Cortex-A9 계열 MP Core ID로 알려진 값이나 로그에 "Cortex-A9" 문자열은 없음 | L3 | `DERIVED_FROM_LOG` |
@@ -181,6 +184,7 @@
 | `bootparts` (swp) | `0x8800000@0x7800000(swp)` → 142,606,336 B = **136 MiB** | L37 | `LOG_REFERENCE` |
 | `bootparts` 합계 | `0x8800000` + `0x7800000` = `0x10000000` = **256 MiB** | L37 | `LOG_REFERENCE` |
 | `sys.quickboot.force.disable` | `sys.quickboot.force.disable=1` | L37 | `LOG_REFERENCE` |
+| **`console`** | **`console=null`** — cmdline에 **존재한다** | L37 | `LOG_REFERENCE` |
 | `wrs_ss_sbdev` (재확인) | `wrs_ss_sbdev=/dev/block/mmcblk0p11` | L37 | `LOG_REFERENCE` |
 | `androidboot.mode` | `androidboot.mode=emmc` | L37 | `LOG_REFERENCE` |
 | `androidboot.memtype` | `androidboot.memtype=2` | L37 | `LOG_REFERENCE` |
@@ -251,7 +255,7 @@ APK 설치 지속성, 재부팅 후 데이터 보존, 스냅샷 복원 성공 �
 **로그 측 보조 관측 (해석 아님)**
 
 - `Memory: 1710844k/1710844k available, 386304k reserved` (L42) — 총 예약량은 확인되나 **`bootparts` 합계(256 MiB = 262,144 KiB)와 일치하지 않는다**(386,304 KiB). 예약 항목이 복수이므로 **단순 비교 불가**.
-- `Total reserved memory: base=…, size=…` (`tcc_reserve_sdram()`의 `printk(KERN_DEBUG)`)는 로그에 **없다**. **부재 원인은 `UNKNOWN`**이다(`console=null`·로그레벨 억제는 가능한 설명 중 하나일 뿐 확정 근거가 아니다). **로그 부재를 근거로 어떤 주장도 하지 않는다.**
+- `Total reserved memory: base=…, size=…` (`tcc_reserve_sdram()`의 `printk(KERN_DEBUG)`)는 로그에 **없다**. **부재 원인은 `UNKNOWN`**이다. **정정(2026-12-04)**: `console=null`은 **cmdline(L37)에 실제로 존재하는 값**이다. 이전 판본이 이를 "가능한 설명 중 하나"로만 기술한 것은 cmdline 원문 대조 없이 작성된 오기이며, **원문 우선 원칙**에 따라 정정한다. 다만 **`console=null`의 존재만으로 `KERN_DEBUG` 출력 억제가 확정되지는 않는다** — 실제 loglevel·`misc.log.hiddenconsole=on`(L305·L581) 등 별도 변수와의 인과는 `UNVERIFIED`다. **로그 부재를 근거로 어떤 주장도 하지 않는다.**
 - `bootparts`를 **QEMU 물리 RAM 설계 입력으로 확정하지 않는다.** machine 메모리 맵 후보로만 취급한다.
 
 
