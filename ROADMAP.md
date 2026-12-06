@@ -39,7 +39,7 @@ STP00~STP07은 보류, CROSS-01·02와 STG01 공개 증거·Engineering Mode 역
 | P2 | OEM Framework 및 읽기 전용 데이터 연동 |
 | P3 | HUD, 커스텀 런처와 장기 확장 |
 
-QEMU 및 범용 Android 에뮬레이터는 별도 보존 트랙이며 APK 설치 연구의 필수 선행 조건이 아니다. APP00~09와 AM1~6의 확인된 정의·상태는 [인계 문서](docs/STINGER_NATIVE_RESEARCH_HANDOFF.md)를 따른다. APP 설치 경로 및 해외 최초 설치의 기존 조사는 신규 증거까지 보류한다.
+QEMU 및 범용 Android 에뮬레이터는 별도 보존 트랙이며 APK 설치 연구의 필수 선행 조건이 아니다. APP00~09와 AM1~6의 확인된 정의·상태는 [인계 문서](docs/STINGER_NATIVE_RESEARCH_HANDOFF.md)를 따른다. APP02는 K3 GT 신규 보고의 증거 평가를 재개했으며 바이너리 분석은 자료를 기다린다. 해외 최초 설치의 기존 조사는 신규 증거까지 보류한다.
 
 ### APP 마일스톤
 
