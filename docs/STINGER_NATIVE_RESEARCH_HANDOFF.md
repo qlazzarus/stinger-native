@@ -12,7 +12,7 @@ PC 정적 분석, 격리 환경 실험, 벤치 시험, 실차 시험은 별도 �
 
 현재 사용자 지시에 따라 신규 직접 증거를 우선하고 추가 에뮬레이터 구축·APK 반복 빌드·기존 QEMU 연구는 보류한다. 기존 절의 이전 승인 대기·연구 보류 표현은 해당 시점의 기록이며, 현재의 정적 분석 자율 범위와 우선순위는 이 절, 최신 사용자 지시 및 [프로젝트 지침](../AGENTS.md)을 따른다. 공개 자료 확보와 별도 승인 대상은 프로젝트 지침 §4·§6을 따른다.
 
-**현재 앱 연구의 1차 목표는 국내 순정 AVN에서 일반 Android 앱을 실행하는 것이다.** Root는 필요성이 확인될 때 검토하는 선택 사항이다. APP00~02에서 비교 사례, 앱 설계 가능성, 국내 설치 경로의 근거를 조사했다. 국내 실차에서 확인된 진척은 Engineering Mode 진입과 기존 로그 관찰까지다.
+**현재 앱 연구의 1차 목표는 국내 순정 AVN에서 Root 권한 없이 자체 Android APK를 실행하는 것이다.** Root는 필수 선행 조건이 아닌 후순위 검토 수단이다. APP00~02에서 비교 사례, 앱 설계 가능성, 국내 설치 경로의 근거를 조사했다. 국내 실차에서 확인된 진척은 Engineering Mode 진입과 기존 로그 관찰까지다.
 
 | 항목 | 2026-12-06 인계 상태 |
 |---|---|
@@ -271,17 +271,31 @@ EXP-20261206-12는 사용자 판정 `APPROVED_WITH_LIMITATIONS`다. 2026-12-06 �
 
 범용 API 17 ODEX 환경, 기존 AOSP 패키지 관리 구조, 국내 진단 로그 및 LGK의 기존 분석은 각각 `CLOSED_WITH_LIMITATIONS`다. 동일 분석은 신규 증거 없이 반복하지 않으며 새 자료의 허용된 정적 분석은 가능하다. K3 시스템 파일은 `NOT_ACQUIRED`; 신규 증거가 실차 시험 승인을 뜻하지 않는다.
 
-K3 기존 파일 수령 시 출처·공유 범위·차량/빌드·원경로·크기·해시를 확인하고 작업 사본을 만든다. APK/JAR·ODEX 짝과 같은 빌드의 boot classpath 및 Framework 의존성을 확인한 뒤 services의 설치·서명 권한, Engineering Mode, Settings·Launcher, 설치 진입점 순서로 정적 분석하고 LGE Framework 활용은 후순위로 평가한다. 실제 미수령 파일의 구현이나 국내 동일성을 가정하지 않는다.
+K3 연구자는 바이너리와 관련 자료의 공유가 어렵다고 알렸다. 개별 바이너리의 실제 추출·보존 여부는 미검증이며, 도구의 제한과 실제 기술적 추출 가능성은 별개다. 추가 바이너리·키·우회 방법이나 차량 시험·추출을 요청하지 않고 자발적으로 가능한 텍스트 기반 기존 분석의 교차 확인을 중심으로 협력한다. 국내 구현 및 실차 적용은 여전히 미검증이다. 별도로 정당하게 확보한 신규 자료가 있다면 출처·공유 범위·차량/빌드·원경로·크기·해시 및 의존성을 확인한 후 허용된 정적 분석을 한다.
 
-**K3 GT 신규 연구자 보고 요약 접수** — 사용자가 기존 시스템 구성 조사 결과를 전달했다. 사용자가 제공한 답변 이미지에는 초안 표기가 있어 작성자·발신 이력은 미검증이다. 공개 허가가 확인되지 않아 세부 목록은 Git 제외 자료에만 보관한다. 이미지 내용은 연구자 보고로 전달됐으며 시스템 바이너리 `NOT_ACQUIRED`, 국내 적용성 `UNVERIFIED`다. APP02는 이 신규 증거의 범위·분석 가능성 평가를 위해 재개했으며 바이너리 정적 분석은 자료 수령 대기다. 사용자 요청에 따라 원본 이미지는 삭제했다. 종전 해외 최초 설치 사례의 반복 조사는 보류를 유지한다. 국내 최초 APK 설치 경로·서명·앱 실행 정책과 실차 `NO_GO`는 변하지 않는다.
+K3 협력 방향 변경은 사용자에게 `APPROVED`됐다. [해외 내비 인터페이스 정적 조사](EXP-20261206-13_NAVIGATION_INTERFACE_STATIC.md)는 기존 미국 MOBIS APK의 Binder·native 선언·차량 계기판 및 GPS broadcast 호출과 국내 구성표의 선택 필드를 검토했다. 국내 LGE 동일 구현·앱 접근 권한·HUD 동작이나 APK 설치 성공의 증거는 아니다.
+
+추가 K3 인계 문서 4종은 사용자 제공 비공개 자료로 보존하고 버전별 보고·계획·정정을 구분해 내부 검토했다. 시스템 바이너리는 포함되지 않았으며 공유 제한과 독립 미검증 상태는 유지한다. 국내 LGK·설치 경로·독립 복구 및 실차 NO_GO 판정은 변경하지 않는다.
+
+EXP-20261206-13과 K3 문서 비교는 `APPROVED_WITH_LIMITATIONS`다. [Manifest·DEX 선택 검증](EXP-20261206-14_NAVIGATION_IPC_VERIFICATION.md)은 해외 APK 사본의 서비스 선언과 Binder→native 선언 호출을 보강했으며, native 본체·국내 OEM 동일성·일반 앱의 실제 접근은 여전히 미검증이다. K3 문서의 기술적 세부 사항은 공개하지 않고 연구자 보고로만 내부 관리한다.
+
+EXP-20261206-14는 `APPROVED_WITH_LIMITATIONS`다. [JNI 보유 범위 후속 확인](EXP-20261206-15_JNI_SCOPE.md)은 현재 점검한 해외 ELF의 선택 동적 심볼 및 로더 참조를 구분했다. 대상 native 구현 본체와 직접 JNI 연결은 확인되지 않았다. 해외 IPC/JNI 연구는 제한부 종결을 제안하며, 국내 APK 목표 및 K3 텍스트 협력은 유지한다.
+
+EXP-20261206-15는 `APPROVED_WITH_LIMITATIONS`, 해외 Navigation IPC 및 JNI 정적 연구는 각각 `CLOSED_WITH_LIMITATIONS`다. K3 추가 질문은 보류하며 비공개 초안을 보존한다. [보유 자산 감사 및 선택 분석](EXP-20261206-16_ASSET_AUDIT.md)은 국내 복제본 내비 구성 3개와 C457 비교 Binder·ashmem 구현을 살폈다. 이는 국내 설치 정책이나 실차 기능 활성화의 근거가 아니다.
+
+`EXP-20261206-17 / COMPLETED_WITH_LIMITATIONS`: 사용자가 K3 비교 이미지 자료를 제공하여 비공개 보존 및 Phase A–C 정적 분석을 수행했다. 시스템 이미지의 ext4 구조와 일부 구성요소를 확인했고 대표 ODEX의 복원 파이프라인을 표본 검증했다. 읽기 전용 파일시스템 검사에서 오류가 보고되어 무손상으로 판정하지 않는다. 이미지의 순정성·제조사 진본·국내 Stinger 동일성과 설치·실행 정책은 미검증이며 Phase D 이후는 별도 승인 대기다. 과거 개별 바이너리 공유 거절 이력과 이번 제한된 이미지 제공은 구분한다.
+
+EXP-20261206-17은 `APPROVED_WITH_LIMITATIONS`다. 대용량 비교 이미지·선택 시스템 파일 및 파생물은 무결성 확인 후 BC250 우선 보관하고 원본 보호와 국내 SD RAW 이중 보존을 유지한다. 실제 경로·해시·Mac 사본 상태는 Git 제외 `private-research/RESEARCH_ASSET_LOCATIONS.md`를 따른다. 다음 연구 세션은 별도 승인 후 Phase D의 OEM 패키지 관리, Settings·Engineering Mode·Launcher 정적 분석부터 시작한다. SYST 오류와 실차 NO_GO는 유지한다.
+
+**K3 GT 연구자 보고** — 사용자가 기존 시스템 구성 및 후속 분석 결과를 전달했다. 기존 이미지의 작성자·발신 이력은 미검증이며 원본은 사용자 요청으로 삭제했다. 기술적 세부 내용은 Git 제외 내부 자료에서 `RESEARCHER_REPORTED`로 관리한다. 공유 제한과 검증 수준은 위의 최신 기록을 따른다. APP02는 텍스트 증거를 평가했으나 국내 최초 설치 경로·서명·앱 실행 정책과 실차 `NO_GO`는 변하지 않는다.
 
 **2026-12-06 EXP-07 당시 사용자 승인 이력** — `EXP-20261206-07: APPROVED_WITH_LIMITATIONS / COMPLETED_WITH_LIMITATIONS`, `OVERSEAS_FIRST_INSTALL_EVIDENCE_RESEARCH: COMPLETED_WITH_LIMITATIONS`, 당시 `APP_INSTALL_RESEARCH: PAUSED_PENDING_NEW_EVIDENCE`. Veloster 설치·일반 앱 UID 실행 및 i30 설치·USB 갱신은 `RESEARCHER_REPORTED`다. Veloster의 root 없는 최초 설치는 `UNVERIFIED`, i30 USB 갱신의 실제 실행 분기는 `UNKNOWN`이다. 앱 UID는 설치 주체의 권한, OEM 정책, 개발자 서명 허용 또는 국내 적용성을 확정하지 않는다. 국내 최초 설치·앱 실행 경로는 `NOT_CONFIRMED`, 서명·ADB 정책과 커널 CVE 패치 상태는 `UNKNOWN`, 독립 복구는 `UNVERIFIED`다. `HELLO_STINGER_APK_BUILD: COMPLETED_REPORTED`, 당시 `K3_SYSTEM_ARTIFACTS: WAITING_FOR_EVIDENCE`, 실차 앱 설치·ADB·Root·펌웨어 변경은 `NO_GO`다. 현재 K3 증거 검토와 파일 수령 상태는 위 후속 기록 및 상태표를 따른다.
 
-K3 GT 자료 수령 시 출처·차종·모델·빌드·원래 경로·크기·SHA-256·공유 가능 범위를 확인한다. 목록만 받은 경우 구현 분석을 주장하지 않는다. 실제 바이너리 동일성과 빌드 계열 비교를 구분하며 추가 실차 시험이나 추출은 요청하지 않는다. 해외 최초 설치 사례, 기존 AOSP 설치기·국내 로그·LGK 통계는 신규 증거 전 반복하지 않는다. 이 보류는 최신 [AGENTS.md](../AGENTS.md)의 정적 보안 연구 자율 범위를 제한하지 않는다.
+제공 가능한 텍스트의 출처·대상 빌드·분석 범위를 확인하되 목록이나 연구자 설명만으로 독립 구현 분석을 주장하지 않는다. 실제 바이너리 동일성과 빌드 계열 비교를 구분하며 추가 실차 시험이나 추출은 요청하지 않는다. 해외 최초 설치 사례, 기존 AOSP 설치기·국내 로그·LGK 통계는 신규 증거 전 반복하지 않는다. 이 보류는 최신 [AGENTS.md](../AGENTS.md)의 정적 보안 연구 자율 범위를 제한하지 않는다.
 
 `EXP-20261206-06`은 사용자 리뷰로 `APPROVED_WITH_LIMITATIONS / COMPLETED_WITH_LIMITATIONS`다. [최초 설치 후속 평가](EXP-20261206-07_FIRST_INSTALL_EVIDENCE.md)는 Veloster의 2026-10-22 일반 앱 UID 실행 보고와 i30의 3개 빌드 설치·동작 보고를 초기 공개 이력과 대조했다. i30 저장소에 복사된 Veloster 문서는 i30 독립 실차 증거가 아니다. i30 USB 앱 갱신은 기존 Hub 설치가 선행되며 실차 사용 분기는 `UNKNOWN`이다. 국내 최초 설치·실행 경로는 미확인이고 해당 사례 반복 연구는 신규 증거까지 보류한다.
 
-2026-12-06 `EXP-20261206-04`는 `APPROVED_WITH_LIMITATIONS`로 승인됐다. 별도의 EXP-20261206-05 공개 웹 조사에서 새 LGE Gen5 자체 APK 설치·실행 사례는 확인되지 않았고, AOSP 4.2.2 PackageManager의 설치·서명·삭제 검사 일부를 직접 확인했다. 당시 PackageInstaller 동버전 원문은 접근 실패였으며 후속 [EXP-20261206-06](EXP-20261206-06_APK_INSTALL_RESEARCH.md)에서 원문을 확보·분석했다. [공개 근거 조사](EXP-20261206-05_PUBLIC_APK_EVIDENCE.md). K3 GT 자료는 사용자가 직접 확보하며 출처·빌드·크기·해시·공유 범위를 확인한다.
+2026-12-06 `EXP-20261206-04`는 `APPROVED_WITH_LIMITATIONS`로 승인됐다. 별도의 EXP-20261206-05 공개 웹 조사에서 새 LGE Gen5 자체 APK 설치·실행 사례는 확인되지 않았고, AOSP 4.2.2 PackageManager의 설치·서명·삭제 검사 일부를 직접 확인했다. 당시 PackageInstaller 동버전 원문은 접근 실패였으며 후속 [EXP-20261206-06](EXP-20261206-06_APK_INSTALL_RESEARCH.md)에서 원문을 확보·분석했다. [공개 근거 조사](EXP-20261206-05_PUBLIC_APK_EVIDENCE.md). 당시 자료 확보 계획은 위의 최신 K3 협력 상태로 대체한다.
 
 2026-12-06 사용자는 설치 제한 구조·개발자 접근 정책의 PC 정적 연구를 허용했다. 기존 API 17 스텁과 C457 비교 커널 소스의 관찰, K3 GT 자료 우선순위 및 CVE 판단 한계는 [설치 정책 연구](EXP-20261206-04_INSTALL_SECURITY_ARCHITECTURE.md)를 따른다. 국내 서명·ADB 정책과 설치 경로는 여전히 미확인이다.
 
@@ -327,9 +341,17 @@ K3 GT 자료 수령 시 출처·차종·모델·빌드·원래 경로·크기·S
 | `KR_ADB_ACCESS_POLICY` | `UNKNOWN` |
 | `KR_APPLICATION_LAUNCH_PATH` | `NOT_CONFIRMED` |
 | `KR_INDEPENDENT_RECOVERY` | `UNVERIFIED` |
-| `K3_SYSTEM_ARTIFACTS` | `NOT_ACQUIRED` — 사용자 제공 답변 이미지 열람·삭제, 발신 이력 미검증 |
+| `K3_SYSTEM_ARTIFACTS` | `ARTIFACT_ACQUIRED` — 사용자 제공 비교 이미지, 제조사 진본 미검증 |
+| `K3_INDIVIDUAL_BINARY_EXTRACTION` | 당사 선택 추출 `STATICALLY_VERIFIED`; 연구자 기존 개별 보존 `UNVERIFIED` |
+| `K3_BINARY_SHARING` | 과거 개별 파일 `DECLINED`; 이번 이미지 `IMAGES_SUPPLIED_LIMITED` |
+| `K3_IMAGE_PROVENANCE` | `USER_SUPPLIED_RESEARCHER_REPORTED / AUTHENTICITY_UNKNOWN` |
+| `K3_SYST_FILESYSTEM` | `EXT4_READABLE_E2FSCK_ERRORS` |
+| `K3_OEM_ODEX_ANALYSIS` | `REPRESENTATIVE_PIPELINE_PARTIALLY_VERIFIED` |
+| `K3_APK_INSTALL_POLICY` | `UNVERIFIED` |
+| `K3_TEXT_BASED_COLLABORATION` | `AVAILABLE_REPORTED` |
+| `K3_APK_RUNTIME_VALIDATION` | `NOT_PERFORMED_REPORTED` |
 | `OVERSEAS_FIRST_INSTALL_EVIDENCE_RESEARCH` | `COMPLETED_WITH_LIMITATIONS` |
-| `APP_INSTALL_RESEARCH` | `REOPENED_FOR_EVIDENCE_REVIEW` — 답변 이미지 검토. 바이너리 분석은 자료 대기 |
+| `APP_INSTALL_RESEARCH` | `REOPENED_FOR_EVIDENCE_REVIEW` — K3 이미지 Phase A–C 완료, 실제 OEM 설치 정책 분석은 별도 승인 대기 |
 | `VEHICLE_APP_INSTALLATION` | `NO_GO` |
 | `VEHICLE_FIRMWARE_MODIFICATION` | `NO_GO` |
 | `K3_GT_EVIDENCE_REVIEW` | `COMPLETED_WITH_LIMITATIONS` |
@@ -363,7 +385,7 @@ APP00~02의 제한부 완료는 조사 수행 범위의 상태다. APP03·04의 
 |---|---|
 | APP00 | 비Root 앱 실행 사례 조사 — `COMPLETED_WITH_LIMITATIONS` |
 | APP01 | 국내 앱 실행 환경 식별 — `COMPLETED_WITH_LIMITATIONS` |
-| APP02 | APK 설치 경로 조사 — `COMPLETED_WITH_LIMITATIONS`, 국내 경로 미확인, 신규 보고 검토 재개·바이너리 대기 |
+| APP02 | APK 설치 경로 조사 — `COMPLETED_WITH_LIMITATIONS`, 국내 경로 미확인, K3 비교 이미지 수령·정책 분석은 별도 승인 대기 |
 | APP03 | API 17 빌드 환경 — `PARTIALLY_VERIFIED` |
 | APP04 | 최소 앱 제작 — `BUILD_COMPLETED`, 실차·PC 실행 미검증 |
 | APP05 | 범용 에뮬레이터 검증 — `DEFERRED`, 실행 미검증 |
