@@ -65,3 +65,5 @@ STG05A~E 조사 완료 승인. 실제 복구 수단 확보는 미달성이다. L
 
 
 - 2026-12-06: 인계 문서는 APPROVED_WITH_CORRECTIONS. 자체 APK의 국내 순정 AVN 설치·실행을 최우선으로 하고 Root는 필요할 때 검토한다. P0~P3은 ROADMAP, 수행 규칙은 AGENTS.md를 따른다. AM2 빌드는 COMPLETED_REPORTED, AM4 실차 실행은 미달성이다. PC·실차 실행은 미검증이며 APP 설치 연구는 신규 증거 대기다. 확인되지 않은 AM 정의와 QEMU 후속 정정의 승인 상태는 UNKNOWN으로 유지한다.
+
+- 2026-12-06: 인계 문서 APPROVED_WITH_MINOR_CORRECTIONS. 사용자가 AM1~AM6 정의와 상태를 확정했다. AM1 Root 없는 국내 APK 설치 경로 평가 NOT_ACHIEVED, AM2 API 17 최소 APK 제작 COMPLETED_REPORTED, AM3 PC 격리 APK 실행 DEFERRED, AM4 국내 순정 AVN 자체 APK 실행 NOT_ACHIEVED 및 최우선, AM5 OEM Framework 읽기 전용 연동 NOT_STARTED, AM6 순정 HUD 연동 NOT_STARTED. AM3 완료는 AM4 연구의 필수 선행 조건이 아니다. APP06 실차 적용 전 안전성·백업·복구 검증 NOT_ACHIEVED, APP07 국내 실차 APK 설치·실행 검증 NO_GO. 기존 APP 설치 연구 보류는 동일 분석 반복에 한정하며 신규 증거 기반 정적 연구는 AGENTS.md를 따른다. 이전 기록의 미확인 AM 정의는 이 결정으로 확정됐다.

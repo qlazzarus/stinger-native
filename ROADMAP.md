@@ -41,6 +41,21 @@ STP00~STP07은 보류, CROSS-01·02와 STG01 공개 증거·Engineering Mode 역
 
 QEMU 및 범용 Android 에뮬레이터는 별도 보존 트랙이며 APK 설치 연구의 필수 선행 조건이 아니다. APP00~09와 AM1~6의 확인된 정의·상태는 [인계 문서](docs/STINGER_NATIVE_RESEARCH_HANDOFF.md)를 따른다. APP 설치 경로 및 해외 최초 설치의 기존 조사는 신규 증거까지 보류한다.
 
+### APP 마일스톤
+
+2026-12-06 사용자 승인 기준이며 기존 STG·M1~3·VM5를 유지한다.
+
+| 마일스톤 | 정의 | 상태 |
+|---|---|---|
+| AM1 | Root 없는 국내 APK 설치 경로 평가 | `NOT_ACHIEVED` |
+| AM2 | API 17 최소 APK 제작 | `COMPLETED_REPORTED` |
+| AM3 | PC 격리 환경에서 APK 실행 | `DEFERRED` |
+| AM4 | 국내 순정 AVN 자체 APK 실행 | `NOT_ACHIEVED` — 최우선 |
+| AM5 | OEM Framework 읽기 전용 연동 | `NOT_STARTED` |
+| AM6 | 순정 HUD 연동 | `NOT_STARTED` |
+
+AM3 완료는 AM4 연구의 필수 선행 조건이 아니다. APP06은 실차 적용 전 안전성·백업·복구 검증으로 `NOT_ACHIEVED`이며 허용된 PC 정적 연구가 가능하다. APP07은 국내 순정 AVN APK 설치·실행 검증으로 `NO_GO`다. APP 설치 연구 보류는 기존 조사와 동일 분석의 반복에 적용하며 신규 증거 기반 정적 연구는 AGENTS.md를 따른다.
+
 ## 과거 진행 기록
 
 아래는 작성 당시의 상태를 보존한 이력이며 위 현재 상태보다 우선하지 않는다.

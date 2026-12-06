@@ -37,7 +37,7 @@ PC 정적 분석, 격리 환경 실험, 벤치 시험, 실차 시험은 별도 �
 
 **연구 성과는 있다.** 국내 지도 SD 이미지의 구조와 메타데이터를 검증하고, 해외 펌웨어와 내비게이션 코드의 공통점·차이를 좁혔으며, 해외 Root 성공 사례의 전제와 국내 적용을 막는 근거 부족을 구체화했다. 자료 확보를 위한 공개 연구 문의와 오프라인 분석 기반도 마련했다.
 
-**아직 국내 차량 Root는 달성하지 못했다.** 국내 순정 시스템·복구 구성요소와 검증된 내장 저장소 백업·복구 수단이 부족하다. 기존 해외 성공 사례, `.ver` 호환성 또는 CRC 표본 일치만으로 국내에서 Root가 가능하거나 안전하다고 판단할 수 없다.
+**국내 순정 AVN에서 자체 APK 설치·실행은 아직 달성하지 못했다.** 최초 설치 경로와 서명 정책, 실행 진입점, 동일 빌드 시스템 자료와 독립 복구 수단이 미확인이다. Root는 필요성이 확인될 때 검토한다.
 
 ## 2. 대상 차량과 신뢰 범위
 
@@ -93,15 +93,16 @@ PC 정적 분석, 격리 환경 실험, 벤치 시험, 실차 시험은 별도 �
 
 ## 7. 지금까지 해결하지 못한 핵심 문제
 
-1. 국내 `upgrade.lgk`의 내부 구조, 처리기와 검증 경로.
-2. 국내 ENC의 실제 암호 형식과 평문, SIGN의 검증 구조 및 실제 사용 여부.
-3. 국내 순정 updater, Engineering APK·대응 ODEX, `amossu` 및 관련 권한·설정의 실체.
-4. 현재 차량의 OS·하드웨어·부트 체인과 내장 파티션 구성.
-5. Engineering Mode 접근, ADB 노출·인증, Root 경로 및 부작용.
-6. AVN 내장 저장소의 정확한 백업 범위와 부팅 불능 상황에서 검증된 복구 수단.
-7. 해외 Root 성공에 쓰인 정확한 버전 및 지역별·버전별 성공 조건.
+1. 국내 자체 APK 최초 설치 경로.
+2. 국내 APK 서명 신뢰 정책 및 설치 후 실행 진입점.
+3. 국내 동일 빌드 OEM 시스템 구성요소.
+4. 독립적인 내장 저장소 백업·복구 수단.
+5. LGK·ENC·SIGN과 updater 구현.
+6. Engineering Mode 내부 구현과 ADB 정책. 실차 진입은 CONFIRMED_ON_VEHICLE이다.
+7. Root 필요성 및 국내 적용성.
+8. 그 밖의 플랫폼·부트 체인·해외 비교 증거.
 
-이 공백 때문에 국내 Root 적용성은 **UNVERIFIED/BLOCKED**이고 실차 ADB 및 Root는 **NO_GO**다. 이 판단은 연구가 성과 없이 끝났다는 뜻이 아니라, 실제 차량에 적용할 근거와 복구 조건이 아직 없다는 뜻이다.
+실차 APK 설치·ADB·Root·펌웨어 변경은 NO_GO다.
 
 ## 8. 다음에 필요한 최소 증거
 
@@ -258,7 +259,7 @@ K3 GT 자료 수령 시 출처·차종·모델·빌드·원래 경로·크기·S
 
 `EXP-20261206-06`은 사용자 리뷰로 `APPROVED_WITH_LIMITATIONS / COMPLETED_WITH_LIMITATIONS`다. [최초 설치 후속 평가](EXP-20261206-07_FIRST_INSTALL_EVIDENCE.md)는 Veloster의 2026-10-22 일반 앱 UID 실행 보고와 i30의 3개 빌드 설치·동작 보고를 초기 공개 이력과 대조했다. i30 저장소에 복사된 Veloster 문서는 i30 독립 실차 증거가 아니다. i30 USB 앱 갱신은 기존 Hub 설치가 선행되며 실차 사용 분기는 `UNKNOWN`이다. 국내 최초 설치·실행 경로는 미확인이고 해당 사례 반복 연구는 신규 증거까지 보류한다.
 
-2026-12-06 `EXP-20261206-04`는 `APPROVED_WITH_LIMITATIONS`로 승인됐다. 공개 웹 조사에서 새 LGE Gen5 자체 APK 설치·실행 사례는 확인되지 않았고, AOSP 4.2.2 PackageManager의 설치·서명·삭제 검사 일부를 직접 확인했다. 당시 PackageInstaller 동버전 원문은 접근 실패였으며 후속 [EXP-20261206-06](EXP-20261206-06_APK_INSTALL_RESEARCH.md)에서 원문을 확보·분석했다. [공개 근거 조사](EXP-20261206-05_PUBLIC_APK_EVIDENCE.md). K3 GT 자료는 사용자가 직접 확보하며 출처·빌드·크기·해시·공유 범위를 확인한다.
+2026-12-06 `EXP-20261206-04`는 `APPROVED_WITH_LIMITATIONS`로 승인됐다. 별도의 EXP-20261206-05 공개 웹 조사에서 새 LGE Gen5 자체 APK 설치·실행 사례는 확인되지 않았고, AOSP 4.2.2 PackageManager의 설치·서명·삭제 검사 일부를 직접 확인했다. 당시 PackageInstaller 동버전 원문은 접근 실패였으며 후속 [EXP-20261206-06](EXP-20261206-06_APK_INSTALL_RESEARCH.md)에서 원문을 확보·분석했다. [공개 근거 조사](EXP-20261206-05_PUBLIC_APK_EVIDENCE.md). K3 GT 자료는 사용자가 직접 확보하며 출처·빌드·크기·해시·공유 범위를 확인한다.
 
 2026-12-06 사용자는 설치 제한 구조·개발자 접근 정책의 PC 정적 연구를 허용했다. 기존 API 17 스텁과 C457 비교 커널 소스의 관찰, K3 GT 자료 우선순위 및 CVE 판단 한계는 [설치 정책 연구](EXP-20261206-04_INSTALL_SECURITY_ARCHITECTURE.md)를 따른다. 국내 서명·ADB 정책과 설치 경로는 여전히 미확인이다.
 
@@ -290,7 +291,7 @@ K3 GT 자료 수령 시 출처·차종·모델·빌드·원래 경로·크기·S
 | M1 / M2 / M3 | 부분 진전 미달성 / NO_GO / 실차 실행 미착수, APK 빌드 완료 보고 | [ROADMAP](../ROADMAP.md) |
 | 실차 ADB/Root | NO_GO | [안전 평가](STG05_REPORT.md) |
 
-현재 우선순위는 [ROADMAP](../ROADMAP.md)의 P0~P3을 따른다. QEMU와 범용 에뮬레이터는 별도 트랙으로 보존하며 국내 앱 설치의 필수 선행 조건이 아니다. 동일 분석은 신규 증거 없이 반복하지 않는다.
+현재 우선순위는 [ROADMAP](../ROADMAP.md)의 P0~P3을 따른다. QEMU와 범용 에뮬레이터는 별도 트랙으로 보존하며 국내 앱 설치의 필수 선행 조건이 아니다. APP_INSTALL_RESEARCH의 보류는 기존 조사와 동일 분석의 반복에 한정한다. 신규 증거 기반 정적 연구는 AGENTS.md의 허용 범위를 따른다.
 
 **상태 요약 (2026-12-06 문서 대조 기준)**
 
@@ -344,23 +345,25 @@ APP00~02의 제한부 완료는 조사 수행 범위의 상태다. APP03·04의 
 | APP03 | API 17 빌드 환경 — `PARTIALLY_VERIFIED` |
 | APP04 | 최소 앱 제작 — `BUILD_COMPLETED`, 실차·PC 실행 미검증 |
 | APP05 | 범용 에뮬레이터 검증 — `DEFERRED`, 실행 미검증 |
-| APP06·APP07 | 국내 실차 설치·실행 검증 — 세부 단계 정의 미확인, 실차 작업 `NO_GO` |
+| APP06 | 실차 적용 전 안전성·백업·복구 검증 — `NOT_ACHIEVED`. 허용된 PC 정적 연구 가능 |
+| APP07 | 국내 순정 AVN 자체 APK 설치·실행 검증 — `NO_GO` |
 | APP08 | OEM Framework·차량 데이터 연동 — 미착수 |
 | APP09 | 순정 HUD 연동 — 미착수 |
 
 | 마일스톤 | 정의 및 상태 |
 |---|---|
-| AM1 | 공식 정의·현재 상태 `UNKNOWN` |
-| AM2 | 최소 APK 빌드 결과 — `COMPLETED_REPORTED`. PC 및 실차 실행 `NOT_VERIFIED` |
-| AM3 | 공식 정의·현재 상태 `UNKNOWN` |
-| AM4 | 국내 순정 AVN 자체 APK 실행 — 최우선 목표, `NOT_ACHIEVED` |
-| AM5·AM6 | 공식 정의 `UNKNOWN`, 기존 APP00/01 작성 당시 미달성 보고. 현재 판정 기준 미확인 |
+| AM1 | Root 없는 국내 APK 설치 경로 평가 — NOT_ACHIEVED |
+| AM2 | API 17 최소 APK 제작 — COMPLETED_REPORTED |
+| AM3 | PC 격리 환경에서 APK 실행 — DEFERRED |
+| AM4 | 국내 순정 AVN 자체 APK 실행 — NOT_ACHIEVED, 프로젝트 최우선 |
+| AM5 | OEM Framework 읽기 전용 연동 — NOT_STARTED |
+| AM6 | 순정 HUD 연동 — NOT_STARTED |
 
-AM1·AM3·AM5·AM6의 정의는 확인된 로드맵·APP 보고서에서 발견하지 못했다. 정의를 임의로 확정하지 않는다. [APP 연구](EXP-20261206-02_APP_BUILD_REPORT.md), [설치 경로](EXP-20261206-03_APP_INSTALL_EVIDENCE.md).
+2026-12-06 사용자 승인 정의다. AM2의 빌드와 PC·실차 실행을 구분한다. AM3 완료는 AM4 연구의 필수 선행 조건이 아니다. [APP 연구](EXP-20261206-02_APP_BUILD_REPORT.md), [설치 경로](EXP-20261206-03_APP_INSTALL_EVIDENCE.md).
 
 ## 18. 공개 근거 목록
 
-E01~E23은 기존 보고서 또는 사용자 제공 목록이며 E24~E27은 12월 6일 공개 소스 분석에 사용한 고정 commit이다. 이번 문서 작업에서는 외부에 접속하지 않았으므로 접근 가능성·현재 내용·최신 응답은 `UNVERIFIED`다. 확인일이 별도 표시되지 않은 항목은 2026-12-03 이전 기존 기록의 조사 시점이며 정확한 공개일·버전은 `UNKNOWN`. 각 항목의 국내 적용성은 별도 명시하지 않으면 `COMPARISON_ONLY / UNVERIFIED`다. 아래의 내부 보고서는 자료별 상세 검토·실패 기록의 기준이다.
+E01~E23은 기존 보고서 또는 사용자 제공 목록이며 E24~E27은 12월 6일 공개 소스 분석에 사용한 고정 commit이며 E28~E29는 기존 보고서에서 사용한 별도 근거다. 이번 문서 작업에서는 외부에 접속하지 않았으므로 접근 가능성·현재 내용·최신 응답은 `UNVERIFIED`다. 확인일이 별도 표시되지 않은 항목은 2026-12-03 이전 기존 기록의 조사 시점이며 정확한 공개일·버전은 `UNKNOWN`. 각 항목의 국내 적용성은 별도 명시하지 않으면 `COMPARISON_ONLY / UNVERIFIED`다. 아래의 내부 보고서는 자료별 상세 검토·실패 기록의 기준이다.
 
 | Evidence ID / 출처·기관 | URL | 대상·뒷받침하는 주장 및 한계 |
 |---|---|---|
@@ -387,10 +390,12 @@ E01~E23은 기존 보고서 또는 사용자 제공 목록이며 E24~E27은 12�
 | E21 cantcs / Chunwol / Helloyunho | [Gen5W 연구](https://github.com/cantcs/HKG_Gen5W_ReverseEngineer), [한국 Gen5W](https://github.com/Chunwol/gen5w-kr), [유틸리티](https://github.com/Helloyunho/gen5w-utils) | 비교만; 유틸리티 commit `c8d6bc476dd983c1fbf7c311f201e6f0d4aed47f`의 `.ver` 문법과 국내 목록 비교는 포맷 전체 호환성 아님 |
 | E22 chenxiaolong | [nudl](https://github.com/chenxiaolong/nudl) | v1.3.0 commit `2a0e31a0e562941e23fcd4b7f94f9907c0ac776f`; 오프라인 mock 연구, 국내 manifest 미확보 |
 | E23 cfraz89 / prototux | [carjack](https://github.com/cfraz89/carjack), [AARE](https://github.com/prototux/AARE) | 후순위 공개 비교; 국내 실행·호환성 미검증 |
-| E24 AOSP 설치기 | [commit 8c61b89](https://github.com/aosp-mirror/platform_packages_apps_packageinstaller/tree/8c61b898160c77798d72840fb990476ccfcb9eaf) | Android 4.2.2 설치기 실제 구현. 12-05 접근 실패 후 12-06 [직접 분석](EXP-20261206-06_APK_INSTALL_RESEARCH.md). 국내 OEM 동일성 미검증 |
+| E24 AOSP 설치기 | [commit 8c61b89](https://github.com/aosp-mirror/platform_packages_apps_packageinstaller/tree/8c61b898160c77798d72840fb990476ccfcb9eaf) | Android 4.2.2 설치기 실제 구현. 12-06 EXP-20261206-05 접근 실패 후 같은 날 EXP-20261206-06에서 [직접 분석](EXP-20261206-06_APK_INSTALL_RESEARCH.md). 국내 OEM 동일성 미검증 |
 | E25 Veloster N 최신 비교 | [commit a04c469](https://github.com/reikop/veloster-n-dashboard/tree/a04c46927cb509a1e41e06518fc6528703564f0c) | 소스와 연구자 보고. 초기 설치·일반 UID 실행의 한계는 [후속 보고](EXP-20261206-07_FIRST_INSTALL_EVIDENCE.md) |
 | E26 i30 PD 최신 비교 | [commit e190459](https://github.com/sung9155/i30-pd-dashboard/tree/e190459fda0438ab736db946a0c30366a4dcc08f) | USB 앱 갱신 실차 보고. 최초 설치와 사용된 설치 분기는 별도. [분석](EXP-20261206-06_APK_INSTALL_RESEARCH.md) |
 | E27 iGAS 도구 | [commit 6396e8b](https://github.com/atawi44/hyundai-igas-firmware-tools/tree/6396e8b8ea512533cf2b6c43587c89fb2a3c4982) | 업데이트 ZIP 도구. 국내 LGK 적용 미검증 |
+| E28 Ceed CD 논문 | [Costantino·Matteucci 논문](https://doi.org/10.1007/s11416-022-00430-5) | 유럽 Ceed CD 비Root 앱·OEM Framework 관련 연구자 보고. 국내 적용성 미검증. [기존 보고](STG01_LGE_PLATFORM_RESEARCH_REPORT.md) |
+| E29 AOSP PackageManager | [Android 4.2.2_r1 소스](https://android.googlesource.com/platform/frameworks/base.git/%2B/android-4.2.2_r1/services/java/com/android/server/pm/PackageManagerService.java) | 설치·삭제 권한 및 서명 검사 구현. 국내 OEM 동일성 미검증. [EXP-20261206-05](EXP-20261206-05_PUBLIC_APK_EVIDENCE.md) |
 
 일부 외부 자료는 원문 접근 실패·변경 가능성이 있다. 특히 기존 보고의 IONIQ EV 포럼 접근 실패는 `NOT_ACCESSIBLE`이지 자료 부재가 아니다. `analysis/`, `upstream/`, `references/`, BC250 산출물은 `LOCAL_ONLY` 또는 `BC250_ONLY` / `NOT_AVAILABLE_IN_PUBLIC_REPOSITORY`이며 Git만으로 복원된다고 가정하지 않는다. [증거 인덱스](RESEARCH_EVIDENCE_INDEX.md), [재현성](REPRODUCIBILITY.md).
 
