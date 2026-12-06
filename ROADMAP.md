@@ -1,6 +1,6 @@
 # 연구 로드맵
 
-이 문서의 현재 상태 표와 마일스톤은 2026-11-28 사용자 승인 및 2026-11-29 STG01 최종 승인을 반영한 단일 관리 기준이다. [인계 문서](docs/STINGER_NATIVE_RESEARCH_HANDOFF.md)는 설명과 근거를 제공한다. 과거 보고서의 당시 상태는 역사적 기록이다.
+이 문서는 목표·마일스톤과 우선순위를 관리한다. 연구 수행 규칙은 AGENTS.md를 따른다. 2026-11-28 및 11-29 승인 이력은 보존한다. [인계 문서](docs/STINGER_NATIVE_RESEARCH_HANDOFF.md)는 설명과 근거를 제공한다. 과거 보고서의 당시 상태는 역사적 기록이다.
 
 | 단계 | 목적 | 상태 |
 |---|---|---|
@@ -11,35 +11,35 @@
 | STG04 | 기존 루팅 방법과 현재 펌웨어 비교 | 기존 수행 범위 승인 |
 | STG05 | 백업, 복구 방법 및 실차 적용 위험 분석 | A~E 조사 완료 승인; 실제 복구 수단 미확보 |
 | STG06 | ADB 및 Root Shell 접근 검증 | PREP 문서 준비 승인; 실차 ADB·Root 본 작업 NO_GO·미착수 |
-| STG07 | 네이티브 테스트 애플리케이션 실행 | 미착수 |
+| STG07 | 네이티브 테스트 애플리케이션 실행 | 실차 실행 검증 미착수. 최소 APK 빌드 완료 보고 |
 | STG08 | 순정 기능과 커스텀 앱 공존 검증 | 미착수 |
 | STG09 | CarPlay 및 Android Auto HUD 연동 연구 | 미착수 |
 | STG10 | 커스텀 런처 및 차량용 UI 개발 | 미착수 |
 | STG11 | 홈 서버 및 외부 서비스 연동 | 미착수 |
 | STG12 | 안정화, 자동 실행 및 유지보수 | 미착수 |
 
-STP00~STP07은 보류, CROSS-01·02와 STG01 공개 증거·Engineering Mode 역추적 보완은 최종 완료 승인이다. Veloster N Dashboard는 P0 비교 연구 대상, i30 PD Dashboard는 P1 이식 구조 비교 대상으로 유지한다. 국내 DEX에서 EngineeringMode 객체 생성·호출과 SW 정보 component/intent 참조를 확인했으나 구현 본체와 순정 최초 진입 UI·인증 구현은 미확보다. 2026-11-29 사용자 실차 보고로 국내 Engineering Mode 진입은 CONFIRMED_ON_VEHICLE, 최초 진입 방법은 USER_VERIFIED_PRIVATE다. 진입 절차·비밀번호·커뮤니티 원문·실차 사진은 비공개 민감 자료다. ADB 메뉴는 NOT_FOUND_IN_INSPECTED_MENUS, 국내 ADB 숨김 정책은 UNVERIFIED_KR이다. 진입 성공은 구현 분석 BLOCKED, 기존 국내 자료 분석 PAUSED, 국내 Root 적용성 UNVERIFIED/BLOCKED, 실차 ADB·Root NO_GO를 해제하지 않는다. K5 JF PE 국내형을 우선 비교 대상으로 추가한다. 2026-11-29 승인된 LGE 플랫폼 계보 연구에서 국내 Stinger Platform metadata는 `STD5-LGE`, K5 JF PE는 `STD5-LGE`, 유럽 Tucson은 `STD5-MOBIS`로 확인됐다(증거 수준 `OEM_BINARY_STRING`). `ECN-LGE`가 국내 Stinger 또는 Tucson 공통 플랫폼이라는 가설은 철회했고 `koecn`과의 관계는 UNKNOWN이다. 유럽 Tucson은 차이점 비교 대상으로만 유지하고 추가 분석은 보류한다. 국내 Stinger 동일 빌드 시스템 자료는 여전히 INCOMPLETE다. NUDL은 CLOSED_WITH_LIMITATIONS이며 외부 신규 증거는 WAITING_FOR_NEW_EVIDENCE다.
+STP00~STP07은 보류, CROSS-01·02와 STG01 공개 증거·Engineering Mode 역추적 보완은 최종 완료 승인이다. Veloster N 및 i30 PD는 비교 연구 대상으로 유지하며 과거 P0·P1 분류는 현재 우선순위보다 후순위다. 미국형 HKMC_Navi_GEN5_MOBIS_ExSL.apk의 JADX 산출물에서 EngineeringMode 객체 생성·호출과 SW 정보 component/intent 참조를 확인했다. 국내 동일 구현, 클래스 본체와 순정 최초 진입 UI·인증 구현은 미확보다. 2026-11-29 사용자 실차 보고로 국내 Engineering Mode 진입은 CONFIRMED_ON_VEHICLE, 최초 진입 방법은 USER_VERIFIED_PRIVATE다. 진입 절차·비밀번호·커뮤니티 원문·실차 사진은 비공개 민감 자료다. ADB 메뉴는 NOT_FOUND_IN_INSPECTED_MENUS, 국내 ADB 숨김 정책은 UNVERIFIED_KR이다. 진입 성공은 구현 분석 BLOCKED, 기존 국내 자료 분석 PAUSED, 국내 Root 적용성 UNVERIFIED/BLOCKED, 실차 ADB·Root NO_GO를 해제하지 않는다. K5 JF PE 국내형을 우선 비교 대상으로 추가한다. 2026-11-29 승인된 LGE 플랫폼 계보 연구에서 국내 Stinger Platform metadata는 `STD5-LGE`, K5 JF PE는 `STD5-LGE`, 유럽 Tucson은 `STD5-MOBIS`로 확인됐다(증거 수준 `OEM_BINARY_STRING`). `ECN-LGE`가 국내 Stinger 또는 Tucson 공통 플랫폼이라는 가설은 철회했고 `koecn`과의 관계는 UNKNOWN이다. 유럽 Tucson은 차이점 비교 대상으로만 유지하고 추가 분석은 보류한다. 국내 Stinger 동일 빌드 시스템 자료는 여전히 INCOMPLETE다. NUDL은 CLOSED_WITH_LIMITATIONS이며 외부 신규 증거는 WAITING_FOR_NEW_EVIDENCE다.
 
 | 마일스톤 | 상태 |
 |---|---|
 | M1: 국내 동일 빌드 시스템 자료 확보 및 PC 정적 분석 | 부분 진전, 미달성 (Engineering Mode 실차 진입 확인) |
 | M2: 실차 ADB 및 Root Shell 검증 | NO_GO |
-| M3: Hello, Stinger! 네이티브 앱 실행 | 미착수 |
+| M3: Hello, Stinger! 네이티브 앱 실행 | 실차 실행 검증 미착수. 최소 APK 빌드 COMPLETED_REPORTED, PC·실차 실행 미검증 |
 
-각 단계 완료는 사용자와 ChatGPT 리뷰 및 승인 후 확정한다. 기존 수행 범위의 승인은 목표 달성이나 실차 승인이 아니다. L0 오프라인 자율 승인은 유지하며 신규 증거 또는 구체적 신규 연구 질문 없이 반복하지 않는다. 재개는 국내 동일 빌드 시스템 파일, 국내 연구자의 기술적 답변, Issue #37의 유의미한 답변, 국내 Engineering Mode 성공 사례, 검증 가능한 백업·복구 사례, 기존 결론을 변경할 신규 공개 연구 중 유의미한 신규 증거가 확보된 경우에만 검토한다. 2026-11-29 국내 Engineering Mode 성공 사례가 사용자 실차 증거로 확인됐으므로 문서·상태 갱신과 최소 후속 범위 검토만 수행한다. 신규 증거는 실차 NO_GO를 해제하지 않는다. 상세 P0·P1과 출처·버전·해시 확인 항목은 인계 문서에 통합한다.
+각 단계 완료는 사용자와 ChatGPT 리뷰 및 승인 후 확정한다. 기존 수행 범위의 승인은 목표 달성이나 실차 승인이 아니다. L0 오프라인 자율 승인은 유지하며 신규 증거 또는 구체적 신규 연구 질문 없이 반복하지 않는다. 자료 확보와 분석의 자율 범위는 AGENTS.md를 따른다. 2026-11-29 국내 Engineering Mode 성공 사례가 사용자 실차 증거로 확인됐다. 신규 증거는 실차 NO_GO를 해제하지 않는다. 상세 P0·P1과 출처·버전·해시 확인 항목은 인계 문서에 통합한다.
 
-## 현재 연구 우선순위 (2026-12-04 사용자 승인)
+## 현재 연구 우선순위
 
-이 절은 **우선순위 참고 기준**이며, 위 STG 단계 번호와 M1~M3 정의를 변경하지 않는다. 각 항목의 승인 상태·실행 제한은 위 표와 [AGENTS.md](AGENTS.md)를 그대로 따른다.
+2026-12-06 사용자 지시 기준이다. 국내 순정 AVN에서 자체 Android APK 설치·실행이 최우선이며 Root는 필요한 경우 검토한다. 실차 시험 전 안전성과 복구 가능성 검증이 필요하다.
 
-| 순위 | 항목 | 비고 |
-|---|---|---|
-| **P0** | 국내 LGE OEM 시스템 자료 확보 및 증거 평가 | `OEM_SYSTEM_MATERIALS: INCOMPLETE` |
-| **P0** | QuickBoot, 백업 및 독립 복구 가능성 | `INDEPENDENT_RECOVERY: UNVERIFIED`. 손상 유발 시험 금지 |
-| **P0** | K3 GT 외부 개발자 기술 교류 | 외부 연락은 **사용자 직접 수행**. `PUBLICATION_PERMISSION: UNKNOWN` |
-| **P1** | QEMU 비교 커널 연구 보존 | `QEMU_RESEARCH: PRESERVED / PAUSED`. 신규 실행·빌드 미승인 |
-| **P2** | OEM Framework 및 네이티브 앱 연구 | 설계 단계. 권한 정책 미확인 |
-| **P3** | HUD, 커스텀 런처 및 장기 확장 | HUD 출력 경로·API 미확인 |
+| 순위 | 항목 |
+|---|---|
+| P0 | 국내 자체 APK 설치·실행 경로, K3 GT 기존 시스템 구성 요소 및 국내 동일 빌드 자료, OEM 설치·서명·런처·ADB 정책 정적 연구 |
+| P1 | 독립적인 백업·복구 가능성, 신규 LGE Gen5 보안 연구·기술 근거, OEM 보안 아키텍처 비교 |
+| P2 | OEM Framework 및 읽기 전용 데이터 연동 |
+| P3 | HUD, 커스텀 런처와 장기 확장 |
+
+QEMU 및 범용 Android 에뮬레이터는 별도 보존 트랙이며 APK 설치 연구의 필수 선행 조건이 아니다. APP00~09와 AM1~6의 확인된 정의·상태는 [인계 문서](docs/STINGER_NATIVE_RESEARCH_HANDOFF.md)를 따른다. APP 설치 경로 및 해외 최초 설치의 기존 조사는 신규 증거까지 보류한다.
 
 ## 과거 진행 기록
 
