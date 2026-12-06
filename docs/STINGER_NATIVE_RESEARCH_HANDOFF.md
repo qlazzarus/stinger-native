@@ -1,13 +1,27 @@
 # Stinger Native 연구 성과와 현재 상태 — LLM 전달용
 
-작성 기준: 2026-12-03까지의 기존 프로젝트 기록과 사용자 제공 후속 보고 요약. 13절 이후는 12월 연구와 정정 대기 사항을 통합하며 이전 절의 역사적 표현보다 우선한다. 이 문서는 기존 자료와 사용자 확인 상태를 정리한 인계 자료이며 새 바이너리 분석이나 실차 시험 결과가 아니다. 상대 링크는 이 문서의 위치를 기준으로 한다. 현재 승인 상태의 단일 기준은 [로드맵](../ROADMAP.md)이다. 사용자가 명시적으로 승인한 최신 상태를 따르며, 개별 과거 보고서의 ‘리뷰 대기’ 등 작성 당시 상태보다 우선한다. 진입 절차·비밀번호·커뮤니티 원문·실차 사진은 이 문서와 공개 문서에 기록하지 않는다.
-
+2026-12-06 문서 대조 기준. 공식 단계와 우선순위는 [로드맵](../ROADMAP.md)을 따른다. 아래 요약과 17절은 12월 5~6일 로컬 연구 보고의 결론을 반영한다. 비공개 보고서는 작업 ID로만 참조하며 원자료와 실험 결과의 독립 재검증은 이번 갱신 범위 밖이다.
 
 ## Executive Summary
 
-순정 기능을 보존하면서 국내 2020 Kia Stinger 3.3 GT RWD의 8인치 Gen5 Standard AVN에서 Root Shell, 네이티브 앱, 장기적으로 순정 HUD 연동을 연구한다. 국내 SD 사본과 해외 자료의 정적 분석, 실차 Engineering Mode 진입 및 로그 관찰, 비교용 C457 커널 빌드와 격리 QEMU 연구가 진행됐다. 가장 큰 병목은 국내 동일 빌드 시스템 바이너리와 검증된 내장 저장소 백업·복구 수단의 부재다. 국내 Root와 네이티브 앱 실행은 달성되지 않았다.
+### 연구 범위 개정 (2026-12-06 사용자 지시)
 
-BC250 연구에서는 압축 해제 이미지 비교, MMU 및 BSS 루프 종료 마일스톤과 `start_kernel` breakpoint 도달이 기존 기록에서 보고됐다. 본문 실행과 Linux 부팅은 관측되지 않았다. M1 부분 진전·미달성, M2와 실차 ADB/Root `NO_GO`, M3 미착수다. 신규 증거 또는 구체적 연구 질문과 적용되는 승인·안전 조건을 검토하기 전 자동 재개하지 않는다. 이 문서 작성은 연구 승인이 아니다.
+본인 소유 국내 Stinger 순정 AVN의 자체 개발 앱 실행을 최우선으로 한다. 공식·비공식 공개 연구와 기존 Root 성공 사례, Android·Linux 취약점 영향 및 패치 상태, OEM 바이너리·시스템 이미지, 펌웨어 형식·서명·암호화 및 Bootloader·Recovery·QuickBoot를 정적으로 연구할 수 있다. 정당하게 확보한 복제본을 사용하며 기존 근거와 신규 증거를 구분한다. Root 획득은 필요성에 따라 검토한다.
+
+PC 정적 분석, 격리 환경 실험, 벤치 시험, 실차 시험은 별도 범위로 관리한다. 실제 접근 통제·플랫폼 보안 제한 우회 및 권한 상승 실행은 허용되지 않는다. 실차 ADB·Root·APK 설치는 `NO_GO`이며 실차 펌웨어 수정·설치는 복구 가능성 검증 전 금지한다. 순정 SD 보호, MICOM·ECU·차량 안전 기능 변경 금지, 임의 CAN 송신 금지와 제3자 무단 접근 금지를 유지한다. 제조사 서버 접근·외부 연락·비용 발생은 별도 승인이 필요하다. 제조사 공식 지원 여부, 기술적 가능성, 법적 허용 여부와 실차 안전성은 각각 별도로 평가한다.
+
+현재 사용자 지시에 따라 신규 직접 증거를 우선하고 추가 에뮬레이터 구축·APK 반복 빌드·기존 QEMU 연구는 보류한다. 기존 절의 이전 승인 대기·연구 보류 표현은 해당 시점의 기록이며, 현재의 정적 분석 자율 범위와 우선순위는 이 절, 최신 사용자 지시 및 [프로젝트 지침](../AGENTS.md)을 따른다. 공개 자료 확보와 별도 승인 대상은 프로젝트 지침 §4·§6을 따른다.
+
+**현재 앱 연구의 1차 목표는 국내 순정 AVN에서 일반 Android 앱을 실행하는 것이다.** Root는 필요성이 확인될 때 검토하는 선택 사항이다. APP00~02에서 비교 사례, 앱 설계 가능성, 국내 설치 경로의 근거를 조사했다. 국내 실차에서 확인된 진척은 Engineering Mode 진입과 기존 로그 관찰까지다.
+
+| 항목 | 2026-12-06 인계 상태 |
+|---|---|
+| M1 · 국내 동일 빌드 시스템 자료 | **부분 진전·미달성.** 지도 SD 사본과 실차 로그를 확보했으나 보유 자료에서 OEM 시스템 구성요소 확보 경로를 확인하지 못했다. 신규 증거 대기. |
+| M2 · 실차 ADB·Root | **NO_GO.** 부팅 불능 상태에서 내장 저장소를 복구할 독립 수단이 미검증이다. |
+| M3 · 네이티브 앱 실행 | **미착수.** 해외 Ceed CD에는 비Root 앱 실행 보고가 있다. 국내 APK 설치 경로와 서명 신뢰 정책, 설치 후 앱을 여는 경로는 미확인이다. |
+| VM5 · 비교 커널의 최소 Linux 부팅 | **미달성·연구 보류.** 기존 두 실행에서 압축 해제부터 `start_kernel` 중단점까지 14개 마일스톤의 순서가 일치했다. 커널 본문 실행과 완료 기준인 Linux PID 1 실행은 미관측이다. |
+
+단계별 승인 범위와 비교 증거는 [로드맵](../ROADMAP.md), [Ceed CD 비교](STG01_LGE_PLATFORM_RESEARCH_REPORT.md), [QEMU 실행 기록 대조](EXP-20261203-01_REPORT.md) 및 아래 16~17절을 따른다.
 
 ### 상태와 출처 표기
 
@@ -154,6 +168,9 @@ MacBook은 개발·Git·문서 관리 및 Navigation Updater 환경이고 ANALYS
 | 12-01 | BSS RAM 범위와 두 실행 기록, 기존 자료 검토. [EXP-20261201-01](EXP-20261201-01_REPORT.md), [EXP-20261201-02](EXP-20261201-02_REPORT.md) |
 | 12-02 | 원격 접근 실패 당시 한계와 미국 JNI 정적 분석. [EXP-20261202-01](EXP-20261202-01_REPORT.md) |
 | 12-03 | 원격 기존 증거 읽기 전용 검증 및 후속 설계. [EXP-20261203-01](EXP-20261203-01_REPORT.md). 별도의 후속 보고 원문은 이 저장소에서 확인하지 못했으며 사용자 제공 요약만 15절에 표시한다. |
+| 12-04 | VM5 완료 기준과 연구 우선순위 확정. 실행 커널 빌드 번호는 `#1`(2025-01-14), 비교 헤더는 `#273`(2014-11-11)로 출처를 구분했다. [실차 로그 보고](STG01_KR_VEHICLE_LOG_EVIDENCE_REPORT.md) |
+| 12-05 | 국내 LGK와 해외 QuickBoot 비교 조사 정리. 비Root 앱 실행 가능성 조사 APP00·APP01을 제한부 완료했다. |
+| 12-06 | APP02 국내 APK 설치 경로 조사 제한부 완료. 결과와 남은 증거 공백은 17절에 정리했다. |
 
 국내 Kernel Log는 `tcc893x`, Linux `3.1.10-tcc`, ARMv7 32-bit, CPU 2개, L2 512 KiB, 커널 보고 1699 MB, framebuffer 800×480 및 32 bits per pixel을 기록한다. CPU ID 기반 Cortex-A9는 **로그 기반 도출**이며 로그의 명시적 문자열이 아니다. 물리 RAM 용량과 정확한 SoC는 `UNKNOWN`. Recovery 속성 덤프에 Android 4.2.2/API 17/JDQ39, `LGE/koecn/koecn`, `TCC893X_EVM`, `user/release-keys`가 있으나 정상 부팅 전체의 확정값이 아니다. [로그 보고](STG01_KR_VEHICLE_LOG_EVIDENCE_REPORT.md).
 
@@ -239,12 +256,37 @@ QEMU 연구는 **보존**되며, OEM 시스템 자료 부재만으로 일반 Lin
 
 ## 17. 현재 상태와 연구 백로그
 
+### 12월 5~6일 후속 보고
+
+**2026-12-06 사용자 승인** — `EXP-20261206-07: APPROVED_WITH_LIMITATIONS / COMPLETED_WITH_LIMITATIONS`, `OVERSEAS_FIRST_INSTALL_EVIDENCE_RESEARCH: COMPLETED_WITH_LIMITATIONS`, `APP_INSTALL_RESEARCH: PAUSED_PENDING_NEW_EVIDENCE`. Veloster 설치·일반 앱 UID 실행 및 i30 설치·USB 갱신은 `RESEARCHER_REPORTED`다. Veloster의 root 없는 최초 설치는 `UNVERIFIED`, i30 USB 갱신의 실제 실행 분기는 `UNKNOWN`이다. 앱 UID는 설치 주체의 권한, OEM 정책, 개발자 서명 허용 또는 국내 적용성을 확정하지 않는다. 국내 최초 설치·앱 실행 경로는 `NOT_CONFIRMED`, 서명·ADB 정책과 커널 CVE 패치 상태는 `UNKNOWN`, 독립 복구는 `UNVERIFIED`다. `HELLO_STINGER_APK_BUILD: COMPLETED_REPORTED`, `K3_SYSTEM_ARTIFACTS: WAITING_FOR_EVIDENCE`, 실차 앱 설치·ADB·Root·펌웨어 변경은 `NO_GO`다.
+
+K3 GT 자료 수령 시 출처·차종·모델·빌드·원래 경로·크기·SHA-256·공유 가능 범위를 확인한다. 목록만 받은 경우 구현 분석을 주장하지 않는다. 실제 바이너리 동일성과 빌드 계열 비교를 구분하며 추가 실차 시험이나 추출은 요청하지 않는다. 해외 최초 설치 사례, 기존 AOSP 설치기·국내 로그·LGK 통계는 신규 증거 전 반복하지 않는다. 이 보류는 최신 [AGENTS.md](../AGENTS.md)의 정적 보안 연구 자율 범위를 제한하지 않는다.
+
+`EXP-20261206-06`은 사용자 리뷰로 `APPROVED_WITH_LIMITATIONS / COMPLETED_WITH_LIMITATIONS`다. [최초 설치 후속 평가](EXP-20261206-07_FIRST_INSTALL_EVIDENCE.md)는 Veloster의 2026-10-22 일반 앱 UID 실행 보고와 i30의 3개 빌드 설치·동작 보고를 초기 공개 이력과 대조했다. i30 저장소에 복사된 Veloster 문서는 i30 독립 실차 증거가 아니다. i30 USB 앱 갱신은 기존 Hub 설치가 선행되며 실차 사용 분기는 `UNKNOWN`이다. 국내 최초 설치·실행 경로는 미확인이고 해당 사례 반복 연구는 신규 증거까지 보류한다.
+
+2026-12-06 `EXP-20261206-04`는 `APPROVED_WITH_LIMITATIONS`로 승인됐다. 공개 웹 조사에서 새 LGE Gen5 자체 APK 설치·실행 사례는 확인되지 않았고, AOSP 4.2.2 PackageManager의 설치·서명·삭제 검사 일부를 직접 확인했다. PackageInstaller 동버전 원문은 접근 실패다. [공개 근거 조사](EXP-20261206-05_PUBLIC_APK_EVIDENCE.md). K3 GT 자료는 사용자가 직접 확보하며 출처·빌드·크기·해시·공유 범위를 확인한다.
+
+2026-12-06 사용자는 설치 제한 구조·개발자 접근 정책의 PC 정적 연구를 허용했다. 기존 API 17 스텁과 C457 비교 커널 소스의 관찰, K3 GT 자료 우선순위 및 CVE 판단 한계는 [설치 정책 연구](EXP-20261206-04_INSTALL_SECURITY_ARCHITECTURE.md)를 따른다. 국내 서명·ADB 정책과 설치 경로는 여전히 미확인이다.
+
+2026-12-06 사용자 리뷰로 `EXP-20261206-02`는 `COMPLETED_WITH_LIMITATIONS`, 최소 APK 빌드·DEX 035·V1 서명은 보고된 통과로 승인됐다. 가상 실행은 미검증이며 추가 에뮬레이터·QEMU 연구와 APK 반복 빌드는 보류한다. **APP02 국내 정상 APK 설치·실행 경로가 최우선**이다. 설치·자체 서명·일반 앱 실행·삭제는 미확인이며 사용자 승인 없는 실차 접근과 설치는 금지한다. 최신 증거 대조와 최소 추가 자료는 [APP02 후속 조사](EXP-20261206-03_APP_INSTALL_EVIDENCE.md)를 따른다.
+
+2026-12-06 추가 검토에서 APP02의 ADB 설치에 화면용 PackageInstaller가 필수라는 주장과 시스템 이미지만으로 모든 설치 정책을 확인할 수 있다는 주장은 근거 부족으로 정리했다. 앱 빌드·격리 실행과 국내 설치 경로 연구의 후속 순서는 [앱 실행 연구](EXP-20261206-01_APP_RESEARCH.md)를 따른다.
+
+| 작업 | 확인한 범위 | 남은 질문 |
+|---|---|---|
+| EXP-20261205-05·06 · 국내 시스템 자료 | 국내 LGK 통계 분석과 기존 공개 도구의 직접 포맷 비교를 제한부 종결했다. 기존 보유 자료에서 국내 동일 빌드 시스템 구성요소를 확보할 경로는 찾지 못했다. | LGK 내부 형식·암호화 여부·시스템 구성요소 포함 여부는 미확인이다. M1 반복 조사는 신규 증거까지 보류한다. |
+| EXP-20261205-05·06 · 복구 | 유럽 비교 자료의 snapshot을 ext4로 분류했던 초기 판정을 정정했다. 해당 snapshot은 파일시스템이 아니며 내부 배치 일부만 식별했다. 국내외 QuickBoot 비교 근거가 늘었다. | 두 지역의 구현 동일성과 국내 독립 복구 가능성은 미검증이다. |
+| APP00·APP01 · 앱 설계 | 두 조사 모두 제한부 완료. 국내 OEM Framework 없이 표준 Android API만 쓰는 최소 앱은 설계 가능하다고 평가했다. | 국내 빌드와의 호환성 및 실제 실행은 미검증이다. |
+| APP02 · 앱 설치 | 제한부 완료. 기존 국내 로그에서 USB 저장장치와 SD 마운트는 확인했으나 조사 범위에서 APK 설치 시도나 패키지 설치 UI의 근거를 찾지 못했다. | 국내 설치 경로는 `NOT_CONFIRMED`다. 설치 구성요소의 실제 존재, 서명 신뢰 정책, 설치 후 실행 진입점은 `UNKNOWN`이다. 실차 앱 설치는 `NO_GO`다. |
+
+위 작업 ID는 Git에서 제외된 로컬 보고서를 가리킨다. 공개 저장소에서 확인할 수 있는 비교 근거는 [플랫폼 보고서](STG01_LGE_PLATFORM_RESEARCH_REPORT.md)와 [복구 평가](STG05_REPORT.md)에 있다. 후속 앱 설계와 국내 설치 경로 검증은 별도로 추적한다. 설치 경로 판정을 바꾸려면 국내 동일 빌드의 패키지 구성이나 실제 설치를 뒷받침하는 출처가 확인된 기록이 필요하다.
+
 | 항목 | 상태 및 미해결 사유 | 근거 |
 |---|---|---|
 | 국내 Baseline | OBSERVED; 정확한 물리 모델·RAM 미확정 | [기준](BASELINE.md), [로그](STG01_KR_VEHICLE_LOG_EVIDENCE_REPORT.md) |
 | SD | VERIFIED 기존 사본 범위; 내장 백업 아님 | [STG05](STG05_REPORT.md) |
 | 국내 시스템 이미지, Engineering APK, OEM Framework | NOT_ACQUIRED / BLOCKED_BY_MISSING_BINARY | [공개 근거](STG01_PUBLIC_EVIDENCE_REPORT.md) |
-| LGK/ENC/SIGN 및 국내 updater | 부분 관측·VERIFIED_STATIC 비교; 국내 내부 형식·구현 UNKNOWN. **2026-12-04**: 국내 `upgrade.lgk` 말미 2,052 B(0x804) 구조 영역의 `TER` 매직·위치 확인(`VERIFIED_STATIC`, 자체 hexdump 재계산). 트레일러 레이아웃 `PARTIALLY_IDENTIFIED`, 트레일러 전체 평문·키 유도·본문 암호 `UNVERIFIED`. 형식 `UNKNOWN` 유지 | [정적 분석](EXP-20261202-01_REPORT.md) §1.3.1, [로그](STG01_KR_VEHICLE_LOG_EVIDENCE_REPORT.md) |
+| LGK/ENC/SIGN 및 국내 updater | 부분 관측·VERIFIED_STATIC 비교; 국내 내부 형식·구현 UNKNOWN. **2026-12-04**: 국내 `upgrade.lgk` 말미 2,052 B(0x804) 구조 영역의 `TER` 매직·위치 확인(`VERIFIED_STATIC`, 자체 hexdump 재계산). 트레일러 레이아웃 `PARTIALLY_IDENTIFIED`, 트레일러 전체 평문·키 유도·본문 암호 `UNVERIFIED`. 형식 `UNKNOWN` 유지 | [정적 분석 §1.3.1](EXP-20261201-02_REPORT.md), [로그](STG01_KR_VEHICLE_LOG_EVIDENCE_REPORT.md) |
 | 국내 Root 적용성, 백업·복구 | UNVERIFIED / BLOCKED_BY_MISSING_EVIDENCE. **2026-12-04**: cmdline `bootparts`(hib 120 MiB / swp 136 MiB / 합 256 MiB)·`sys.quickboot.force.disable=1` 확인(`LOG_REFERENCE`). 실제 예약 이행·스냅샷 사용량·여유 공간·적용 시점 `UNVERIFIED`. 부팅 이후 스크립트 우회는 부팅 불능 시 작동하지 않으므로 독립 복구 수단 아님 | [STG04](STG04_REPORT.md), [STG05](STG05_REPORT.md), [복구 매트릭스](STG05_RECOVERY_MATRIX.md) |
 | C457 빌드 | VERIFIED 기록; 국내 순정 동일성 UNVERIFIED | [빌드](STG02_TCC893X_QEMU_FEASIBILITY_REPORT.md) |
 | 압축 해제, MMU | OBSERVED 기존 연구 | [QEMU](STG02_TCC893X_QEMU_FEASIBILITY_REPORT.md) |
@@ -258,7 +300,7 @@ P0는 국내 동일 빌드 시스템·Engineering APK·OEM framework·updater, �
 
 **연구 우선순위(2026-12-04 승인)**: P0 = 국내 LGE OEM 시스템 자료 확보·증거 평가 / QuickBoot·백업·독립 복구 가능성 / 외부 개발자 기술 교류. P1 = QEMU 비교 커널 연구 보존. P2 = OEM Framework·네이티브 앱 연구. P3 = HUD·커스텀 런처·장기 확장. 상세는 [ROADMAP](../ROADMAP.md) 「현재 연구 우선순위」를 따른다.
 
-**상태 요약 (2026-12-04 기준)**
+**상태 요약 (2026-12-06 문서 대조 기준)**
 
 | 항목 | 상태 |
 |---|---|
