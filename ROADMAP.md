@@ -4,6 +4,8 @@
 
 현재 최우선 목표는 국내 순정 AVN에서 Root 권한 없이 자체 APK를 실행하는 것이다. Root는 필수 선행 조건이 아닌 후순위 검토 수단이다. 실차 설치·ADB·Root·펌웨어 변경은 NO_GO를 유지한다.
 
+2026-12-07 K3 비교 이미지 Phase D의 `EXP-20261207-01~03`과 Phase E의 `EXP-20261207-05~06`은 `APPROVED_WITH_LIMITATIONS`, 두 Phase는 `CLOSED_WITH_LIMITATIONS`다. Kernel·ramdisk·Recovery 정적 연구 `EXP-20261207-04`는 `APPROVED_WITH_LIMITATIONS`, Phase F는 `COMPLETED_WITH_LIMITATIONS`다. 승인된 Phase G의 `EXP-20261207-07: COMPLETED_WITH_LIMITATIONS / 사용자 리뷰 대기`에서 K3 BOOT·snapshot의 제한된 구조와 QuickBoot 초기화 코드 일부를 비교했으며, K3 이미지 1차 연구의 제한부 종결을 제안한다. 일반 앱 접근 권한·실데이터 수신, 국내 최초 설치·실행과 독립 복구는 여전히 미확인이다. 상세 근거와 분석 산출물은 비공개 위치 기록을 따른다.
+
 | 단계 | 목적 | 상태 |
 |---|---|---|
 | STG00 | 실차 AVN 모델 및 기준 버전 특정 | 완료 (사용자 제공 실차 확인) |

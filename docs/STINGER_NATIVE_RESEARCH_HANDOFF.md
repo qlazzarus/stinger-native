@@ -1,6 +1,6 @@
 # Stinger Native 연구 성과와 현재 상태 — LLM 전달용
 
-2026-12-06 문서 대조 기준. 연구 규칙은 [AGENTS.md](../AGENTS.md), 목표·마일스톤과 우선순위는 [로드맵](../ROADMAP.md)을 따른다. 아래 요약과 17절은 12월 5~6일 로컬 연구 보고의 결론을 반영한다. 비공개 보고서는 작업 ID로만 참조하며 원자료와 실험 결과의 독립 재검증은 이번 갱신 범위 밖이다.
+2026-12-07 연구 기록 대조 기준. 연구 규칙은 [AGENTS.md](../AGENTS.md), 목표·마일스톤과 우선순위는 [로드맵](../ROADMAP.md)을 따른다. 아래 요약과 17절은 최근 승인 및 시험 결과를 반영한다. 비공개 보고서는 작업 ID로만 참조하며 원자료와 실험 결과의 독립 재검증은 이번 갱신 범위 밖이다.
 
 ## Executive Summary
 
@@ -10,13 +10,15 @@
 
 PC 정적 분석, 격리 환경 실험, 벤치 시험, 실차 시험은 별도 범위로 관리한다. 실제 접근 통제·플랫폼 보안 제한 우회 및 권한 상승 실행은 허용되지 않는다. 실차 ADB·Root·APK 설치는 `NO_GO`이며 실차 펌웨어 수정·설치는 복구 가능성 검증 전 금지한다. 순정 SD 보호, MICOM·ECU·차량 안전 기능 변경 금지, 임의 CAN 송신 금지와 제3자 무단 접근 금지를 유지한다. 제조사 서버 접근·외부 연락·비용 발생은 별도 승인이 필요하다. 제조사 공식 지원 여부, 기술적 가능성, 법적 허용 여부와 실차 안전성은 각각 별도로 평가한다.
 
-현재 사용자 지시에 따라 신규 직접 증거를 우선하고 추가 에뮬레이터 구축·APK 반복 빌드·기존 QEMU 연구는 보류한다. 기존 절의 이전 승인 대기·연구 보류 표현은 해당 시점의 기록이며, 현재의 정적 분석 자율 범위와 우선순위는 이 절, 최신 사용자 지시 및 [프로젝트 지침](../AGENTS.md)을 따른다. 공개 자료 확보와 별도 승인 대상은 프로젝트 지침 §4·§6을 따른다.
+신규 직접 증거를 우선하며 APK 반복 빌드와 기존 TCC893x 전용 QEMU 연구는 보류한다. 사용자가 별도로 승인한 범용 Android 격리 시험은 2026-12-07에 진행했다. 기존 절의 이전 승인 대기·연구 보류 표현은 해당 시점의 기록이며 현재 범위는 최신 사용자 지시 및 [프로젝트 지침](../AGENTS.md)을 따른다.
+
+**최근 시험:** 공식 API 17 ARM 이미지와 기존 보유본의 주요 파일 7개가 일치했고, stock QEMU에서 Android init/PID 1을 직접 관측했다. 후속 단일 시험은 `/system` 마운트 실패로 Native 서비스 초기화에 도달하지 못했다. 장치 매핑과 ext4 기능 호환성은 원인 후보이며 미확정이다. 이는 범용 격리 환경의 결과로 국내 AVN에서의 설치·실행 가능성을 증명하지 않는다. 상세는 17절을 따른다.
 
 **현재 앱 연구의 1차 목표는 국내 순정 AVN에서 Root 권한 없이 자체 Android APK를 실행하는 것이다.** Root는 필수 선행 조건이 아닌 후순위 검토 수단이다. APP00~02에서 비교 사례, 앱 설계 가능성, 국내 설치 경로의 근거를 조사했다. 국내 실차에서 확인된 진척은 Engineering Mode 진입과 기존 로그 관찰까지다.
 
-| 항목 | 2026-12-06 인계 상태 |
+| 항목 | 2026-12-07 인계 상태 |
 |---|---|
-| M1 · 국내 동일 빌드 시스템 자료 | **부분 진전·미달성.** 지도 SD 사본과 실차 로그를 확보했으나 보유 자료에서 OEM 시스템 구성요소 확보 경로를 확인하지 못했다. 신규 증거 대기. |
+| M1 · 국내 동일 빌드 시스템 자료 | **부분 진전·미달성.** K3 비교 시스템 이미지와 OEM 구성요소는 확보했으나 국내 Stinger 동일 빌드·바이너리 일치는 미검증이다. |
 | M2 · 실차 ADB·Root | **NO_GO.** 부팅 불능 상태에서 내장 저장소를 복구할 독립 수단이 미검증이다. |
 | M3 · 네이티브 앱 실행 | **실차 실행 검증 미착수.** 최소 APK 빌드는 완료 보고됐고 PC 실행도 미검증이다. 해외 Ceed CD에는 비Root 앱 실행 보고가 있다. 국내 APK 설치 경로와 서명 신뢰 정책, 설치 후 앱을 여는 경로는 미확인이다. |
 | VM5 · 비교 커널의 최소 Linux 부팅 | **미달성·연구 보류.** 기존 두 실행에서 압축 해제부터 `start_kernel` 중단점까지 14개 마일스톤의 순서가 일치했다. 커널 본문 실행과 완료 기준인 Linux PID 1 실행은 미관측이다. |
@@ -247,7 +249,7 @@ BC250 격리 환경에서 QEMU 11.1.3 ARM TCG와 연구용 machine을 이용했�
 | `QEMU_RESEARCH` | **`PRESERVED` / `PAUSED`** |
 | `POST_START_KERNEL_BOTTLENECK` | `UNKNOWN` |
 
-QEMU 연구는 **보존**되며, OEM 시스템 자료 부재만으로 일반 Linux 부팅 연구가 불가능하다고 결론 내리지 않는다. 현재 QEMU 연구는 보류 중이며 허용된 격리 실험의 범위는 AGENTS.md를 따른다.
+위 `PAUSED`는 기존 C457/TCC893x 연구 machine 트랙을 뜻한다. 별도의 stock QEMU 범용 ARM Linux 및 Android init 실험은 후속 사용자 승인으로 수행했으며 그 결과는 17절에 기록한다. VM5의 C457 완료 조건은 바뀌지 않는다.
 
 ## 17. 현재 상태와 연구 백로그
 
@@ -269,7 +271,7 @@ EXP-20261206-11은 `APPROVED_WITH_LIMITATIONS`, 범용 API 17 ODEX 환경은 `CL
 
 EXP-20261206-12는 사용자 판정 `APPROVED_WITH_LIMITATIONS`다. 2026-12-06 보유 자산 점검은 `APPROVED_WITH_LIMITATIONS / COMPLETED_WITH_LIMITATIONS`다. BC250의 `stinger-native-data/reference/`에 미국 CK19 V140과 유럽 TLFL V140 보관 디렉터리, `analysis/stg03-06-usa/`·`stg03-11-tucson-eu/`에 분석 산출물, `manifest/`에 양쪽 인벤토리가 존재함을 확인했다. Mac의 유럽 보관본과 미국 Navi APK·JNI 사본도 확인했으며 두 작은 미국형 파일은 양쪽 SHA-256이 기존 값과 일치했다. Mac 미국 전체 펌웨어 사본은 `NOT_LOCATED`이며 삭제 또는 부재를 뜻하지 않는다. 해외 userdata의 updater·Engineering 등록은 APK 본체 확보가 아니다. 이번 목록 범위에서 신규 시스템 APK/ODEX는 발견하지 못했으며 암호화된 내용과 미조사 영역의 부재를 뜻하지 않는다. 전체 대용량 자산은 이번에 재해시하지 않아 현재 전체 무결성은 재검증하지 않았다.
 
-범용 API 17 ODEX 환경, 기존 AOSP 패키지 관리 구조, 국내 진단 로그 및 LGK의 기존 분석은 각각 `CLOSED_WITH_LIMITATIONS`다. 동일 분석은 신규 증거 없이 반복하지 않으며 새 자료의 허용된 정적 분석은 가능하다. K3 시스템 파일은 `NOT_ACQUIRED`; 신규 증거가 실차 시험 승인을 뜻하지 않는다.
+범용 API 17 ODEX 환경, 기존 AOSP 패키지 관리 구조, 국내 진단 로그 및 LGK의 기존 분석은 각각 `CLOSED_WITH_LIMITATIONS`다. 동일 분석은 신규 증거 없이 반복하지 않으며 새 자료의 허용된 정적 분석은 가능하다. 이 시점의 K3 시스템 파일 `NOT_ACQUIRED`는 이후 비교 이미지 수령으로 갱신됐으며 신규 증거가 실차 시험 승인을 뜻하지 않는다.
 
 K3 연구자는 바이너리와 관련 자료의 공유가 어렵다고 알렸다. 개별 바이너리의 실제 추출·보존 여부는 미검증이며, 도구의 제한과 실제 기술적 추출 가능성은 별개다. 추가 바이너리·키·우회 방법이나 차량 시험·추출을 요청하지 않고 자발적으로 가능한 텍스트 기반 기존 분석의 교차 확인을 중심으로 협력한다. 국내 구현 및 실차 적용은 여전히 미검증이다. 별도로 정당하게 확보한 신규 자료가 있다면 출처·공유 범위·차량/빌드·원경로·크기·해시 및 의존성을 확인한 후 허용된 정적 분석을 한다.
 
@@ -283,9 +285,33 @@ EXP-20261206-14는 `APPROVED_WITH_LIMITATIONS`다. [JNI 보유 범위 후속 확
 
 EXP-20261206-15는 `APPROVED_WITH_LIMITATIONS`, 해외 Navigation IPC 및 JNI 정적 연구는 각각 `CLOSED_WITH_LIMITATIONS`다. K3 추가 질문은 보류하며 비공개 초안을 보존한다. [보유 자산 감사 및 선택 분석](EXP-20261206-16_ASSET_AUDIT.md)은 국내 복제본 내비 구성 3개와 C457 비교 Binder·ashmem 구현을 살폈다. 이는 국내 설치 정책이나 실차 기능 활성화의 근거가 아니다.
 
-`EXP-20261206-17 / COMPLETED_WITH_LIMITATIONS`: 사용자가 K3 비교 이미지 자료를 제공하여 비공개 보존 및 Phase A–C 정적 분석을 수행했다. 시스템 이미지의 ext4 구조와 일부 구성요소를 확인했고 대표 ODEX의 복원 파이프라인을 표본 검증했다. 읽기 전용 파일시스템 검사에서 오류가 보고되어 무손상으로 판정하지 않는다. 이미지의 순정성·제조사 진본·국내 Stinger 동일성과 설치·실행 정책은 미검증이며 Phase D 이후는 별도 승인 대기다. 과거 개별 바이너리 공유 거절 이력과 이번 제한된 이미지 제공은 구분한다.
+`EXP-20261206-17 / COMPLETED_WITH_LIMITATIONS`: 사용자가 K3 비교 이미지 자료를 제공하여 비공개 보존 및 Phase A–C 정적 분석을 수행했다. 시스템 이미지의 ext4 구조와 일부 구성요소를 확인했고 대표 ODEX의 복원 파이프라인을 표본 검증했다. 읽기 전용 파일시스템 검사에서 오류가 보고되어 무손상으로 판정하지 않는다. 이미지의 순정성·제조사 진본·국내 Stinger 동일성과 설치·실행 정책은 미검증이다. Phase D 이후 분석은 아래 후속 기록을 따른다. 과거 개별 바이너리 공유 거절 이력과 이번 제한된 이미지 제공은 구분한다.
 
-EXP-20261206-17은 `APPROVED_WITH_LIMITATIONS`다. 대용량 비교 이미지·선택 시스템 파일 및 파생물은 무결성 확인 후 BC250 우선 보관하고 원본 보호와 국내 SD RAW 이중 보존을 유지한다. 실제 경로·해시·Mac 사본 상태는 Git 제외 `private-research/RESEARCH_ASSET_LOCATIONS.md`를 따른다. 다음 연구 세션은 별도 승인 후 Phase D의 OEM 패키지 관리, Settings·Engineering Mode·Launcher 정적 분석부터 시작한다. SYST 오류와 실차 NO_GO는 유지한다.
+EXP-20261206-17은 `APPROVED_WITH_LIMITATIONS`다. 대용량 비교 이미지·선택 시스템 파일 및 파생물은 BC250 우선 보관한다. 사용자 승인에 따라 국내 SD RAW의 Mac 사본은 양쪽 해시 대조 후 제거했으며, 별도 물리 장치의 독립 백업은 미확인이다. 실제 경로·해시·Mac 사본 상태는 Git 제외 `private-research/RESEARCH_ASSET_LOCATIONS.md`를 따른다. SYST 오류와 실차 NO_GO는 유지한다.
+
+**2026-12-07 K3 Phase D:** `EXP-20261207-01 / APPROVED_WITH_LIMITATIONS`. 사용자 승인으로 K3 비교 이미지에서 PMS·AMS, 설정 및 두 런처를 정적 분석했다. 네 ODEX의 Smali·DEX 변환과 선택 클래스 출력을 확인했고, 패키지 설치·삭제 권한 검사, 서명 비교 및 별도의 Activity 접근 검사에 대한 직접 근거를 확보했다. K3 런처 두 종류의 Manifest 구성 차이도 확인했다. K3 결과를 국내 Stinger 정책이나 런타임 성공으로 일반화하지 않는다. 상세는 Git 제외 `private-research/EXP-20261207-01_K3_PHASE_D.md`.
+
+**Phase D 보완:** `EXP-20261207-02 / APPROVED_WITH_LIMITATIONS`. K3의 최상위 APK 93개 Manifest를 정적으로 인벤토리화하고 OEM 메뉴와 Framework 의존 관계 일부를 추적했다. 조사한 Manifest에서 표준 APK 설치 MIME·설치/삭제 Activity 선언은 찾지 못했으나 모든 설치 인터페이스의 부재를 증명하지 않는다. OEM 전체 메뉴의 사전 정의 항목 구성은 직접 코드 근거가 있지만 일반 앱의 실제 표시 정책은 미검증이다. 비공개 상세: `private-research/EXP-20261207-02_K3_PHASE_D_SUPPLEMENT.md`.
+
+**Phase D 최종 보완:** `EXP-20261207-03 / APPROVED_WITH_LIMITATIONS`; 사용자 승인으로 Phase D `CLOSED_WITH_LIMITATIONS`. 기존 코드에서 메뉴 항목과 리소스 ID, 차량·옵션 조건 및 메뉴 DB 사용 관계를 추가 확인했다. 앱 관리 후보와 PMS·AMS 디컴파일 실패의 영향도 제한적으로 검토했다. 국내 최초 설치·서명·실행과 독립 복구는 미확인이다. 비공개 상세: `private-research/EXP-20261207-03_K3_PHASE_D_FINAL.md`.
+
+**K3 Phase F:** `EXP-20261207-04 / APPROVED_WITH_LIMITATIONS`, Phase F `COMPLETED_WITH_LIMITATIONS`. 사용자 승인된 두 비교 이미지의 전후 해시와 boot 헤더 경계를 확인하고, ramdisk 설정 및 커널 내장 빌드 설정을 읽기 전용 분석했다. 두 K3 이미지의 커널 영역은 동일하다. K3 Recovery fstab의 19개 eMMC 선언은 국내 Recovery 로그 표의 번호·마운트 지점·형식과 일치하지만 내용이나 복구 가능성을 증명하지 않는다. 일반 부팅 init에는 기존 Setting ODEX 의존성과 순서가 일치하는 classpath가 선언돼 있다. 국내 바이너리 동일성·실제 설정 적용·독립 복구는 미검증이다. 비공개 상세: `private-research/EXP-20261207-04_K3_PHASE_F.md`.
+
+**K3 Phase E:** `EXP-20261207-05 / APPROVED_WITH_LIMITATIONS`. K3 Framework의 선택된 차량 정보·제품 구성 조회 API와 Binder 서비스 본문, 이벤트 수신 등록 구조를 정적으로 확인했다. 조회값의 단위·유효성과 일반 앱의 권한·실제 데이터 수신, 국내 Stinger 동일 구현은 미검증이다. 비공개 상세: `private-research/EXP-20261207-05_K3_PHASE_E.md`.
+
+**Phase E 최종 보완:** `EXP-20261207-06 / APPROVED_WITH_LIMITATIONS`; Phase E `CLOSED_WITH_LIMITATIONS`. 표준 위치 권한 선언과 선택 내비게이션 상태 서버, 차량 정보 캐시 초기화·일부 갱신 구조를 확인했다. 일반 앱의 OEM 서비스 접근, 선택 데이터의 실제 갱신·유효성 및 국내 적용은 미확인이다. 실제 서비스 호출·차량 제어는 하지 않았다. 비공개 상세: `private-research/EXP-20261207-06_K3_PHASE_E_FINAL.md`.
+
+**K3 Phase G:** `EXP-20261207-07 / COMPLETED_WITH_LIMITATIONS / 사용자 리뷰 대기`. BOOT·스냅샷 관련 네 입력의 전후 해시를 확인하고 비민감 표지·선택 초기화 코드를 정적 비교했다. 기존 120 MiB 사본의 원본 prefix 및 zero 패딩 관계를 재검증했지만 Bootloader 형식, 스냅샷의 완전한 구조, 장애 원인 및 독립 복구는 미확인이다. K3 1차 이미지 연구의 제한부 종결을 제안하며 국내 APK 목표 달성과 구분한다. 실차 NO_GO 유지. 비공개 상세: `private-research/EXP-20261207-07_K3_PHASE_G.md`.
+
+### 12월 7일 보안 및 범용 Android 후속 연구
+
+- **EXP-20261207-08 및 보완:** 사용자 승인 `APPROVED_WITH_LIMITATIONS`. K3 비교 구현에서 공개 보안 수정과 관련된 특정 검사 부재를 확인했으나 전체 CVE 패치 부재나 취약 상태의 증거는 아니다. OpenSSL·미디어·커널 패치 상태와 국내 적용성은 미확인이다. Heartbleed 수정 이력의 후속 정정도 승인됐다.
+- **EXP-20261207-09~15:** 가상화 타당성 조사 후 범용 ARM 및 x86 Android Emulator는 각각 SIGSEGV로 실패했다. 각각의 정확한 원인과 공통 원인 여부는 `UNKNOWN`이다. 스마트폰 포팅은 외부 연구자 보고이며 재현 가능성은 미검증이다. 사용자 지시에 따라 TCC893x 전체 에뮬레이션은 후순위로 두고 BC250 stock QEMU의 범용 ARM 경로를 검토했다.
+- **EXP-20261207-16~18:** stock QEMU의 표준 ARM 머신에서 범용 Linux 사용자 공간을 관측했다. 해당 Linux 시험의 PID 1은 직접 관측하지 못했다. 별도 범용 Android API 17 ramdisk 시험에서는 Android init/PID 1을 직접 관측했다. 이는 전체 Android 부팅이나 기존 C457 VM5 달성이 아니다. 각 결과의 사용자 판정은 `APPROVED_WITH_LIMITATIONS`다.
+- **EXP-20261207-19~21:** Native 서비스 후속 시험은 당시 이미지 출처·SDK 이용 조건 확인이 부족해 `PREFLIGHT_BLOCKED`였다. 이는 기술적 부팅 실패가 아니다. 사용자 리뷰는 각각 `APPROVED_WITH_LIMITATIONS`이며 후속 사용자 직접 약관 수락 및 공식 설치로 기존 차단 조건을 다시 평가했다.
+- **EXP-20261207-22:** 사용자가 SDK 약관을 직접 검토·수락했다고 보고했고, 프로젝트 전용 SDK의 라이선스 기록과 공식 API 17 ARM r6 설치를 확인했다. 기존 이미지와 공식 설치본의 주요 파일 7개는 SHA-256이 일치한다. 별도 이미지 ZIP의 체크섬 검증은 수행하지 않았다. 격리된 stock QEMU 단일 시험에서 Android init/PID 1과 가상 블록 장치를 관측했으나 `/system` 마운트 실패 후 중단했다. Native ELF·servicemanager·Zygote·SystemServer·PackageManager는 관측하지 못했다. 이 시험은 사용자 리뷰 대기다.
+
+EXP-22의 `vda` ext4 기능 오류에 대해 장치 열거 순서와 새 작업 이미지의 ext4 기능 호환성이 원인 후보이나 실제 매핑 및 원인은 미확정이다. 원본 입력 4개는 실행 전후 해시가 일치했고 작업 마운트와 시험 프로세스 종료를 확인했다. 다음 후보는 별도 승인 후 가상 장치 순서의 근거와 구형 커널에 맞는 폐기용 데이터 이미지 구성을 확인하는 것이다. 비공개 보고서·로그·실제 자료 위치는 Git 제외 자료 위치 기록을 따른다. OEM 이미지·APK·실차는 실행하지 않았다.
 
 **K3 GT 연구자 보고** — 사용자가 기존 시스템 구성 및 후속 분석 결과를 전달했다. 기존 이미지의 작성자·발신 이력은 미검증이며 원본은 사용자 요청으로 삭제했다. 기술적 세부 내용은 Git 제외 내부 자료에서 `RESEARCHER_REPORTED`로 관리한다. 공유 제한과 검증 수준은 위의 최신 기록을 따른다. APP02는 텍스트 증거를 평가했으나 국내 최초 설치 경로·서명·앱 실행 정책과 실차 `NO_GO`는 변하지 않는다.
 
@@ -299,7 +325,7 @@ EXP-20261206-17은 `APPROVED_WITH_LIMITATIONS`다. 대용량 비교 이미지·�
 
 2026-12-06 사용자는 설치 제한 구조·개발자 접근 정책의 PC 정적 연구를 허용했다. 기존 API 17 스텁과 C457 비교 커널 소스의 관찰, K3 GT 자료 우선순위 및 CVE 판단 한계는 [설치 정책 연구](EXP-20261206-04_INSTALL_SECURITY_ARCHITECTURE.md)를 따른다. 국내 서명·ADB 정책과 설치 경로는 여전히 미확인이다.
 
-2026-12-06 사용자 리뷰로 `EXP-20261206-02`는 `COMPLETED_WITH_LIMITATIONS`, 최소 APK 빌드·DEX 035·V1 서명은 보고된 통과로 승인됐다. 가상 실행은 미검증이며 추가 에뮬레이터·QEMU 연구와 APK 반복 빌드는 보류한다. **국내 APK 설치·실행 경로가 최우선**이다. 설치·자체 서명·일반 앱 실행·삭제는 미확인이며 사용자 승인 없는 실차 접근과 설치는 금지한다. 최신 증거 대조와 최소 추가 자료는 [APP02 후속 조사](EXP-20261206-03_APP_INSTALL_EVIDENCE.md)를 따른다.
+2026-12-06 사용자 리뷰로 `EXP-20261206-02`는 `COMPLETED_WITH_LIMITATIONS`, 최소 APK 빌드·DEX 035·V1 서명은 보고된 통과로 승인됐다. APK의 가상 실행은 미검증이다. 당시 에뮬레이터·QEMU 연구 보류 이후 별도 승인된 범용 시험은 위 최신 기록을 따른다. **국내 APK 설치·실행 경로가 최우선**이다. 설치·자체 서명·일반 앱 실행·삭제는 미확인이며 사용자 승인 없는 실차 접근과 설치는 금지한다. 최신 증거 대조와 최소 추가 자료는 [APP02 후속 조사](EXP-20261206-03_APP_INSTALL_EVIDENCE.md)를 따른다.
 
 2026-12-06 추가 검토에서 APP02의 ADB 설치에 화면용 PackageInstaller가 필수라는 주장과 시스템 이미지만으로 모든 설치 정책을 확인할 수 있다는 주장은 근거 부족으로 정리했다. 당시 후속 순서는 [앱 실행 연구](EXP-20261206-01_APP_RESEARCH.md)에 보존하며 현재 우선순위는 ROADMAP을 따른다.
 
@@ -322,14 +348,14 @@ EXP-20261206-17은 `APPROVED_WITH_LIMITATIONS`다. 대용량 비교 이미지·�
 | C457 빌드 | VERIFIED 기록; 국내 순정 동일성 UNVERIFIED | [빌드](STG02_TCC893X_QEMU_FEASIBILITY_REPORT.md) |
 | 압축 해제, MMU | OBSERVED 기존 연구 | [QEMU](STG02_TCC893X_QEMU_FEASIBILITY_REPORT.md) |
 | BSS 루프, start_kernel breakpoint | VERIFIED_REPORTED; 전체 zero-fill·본문 실행 미확인 | [12월 1일](EXP-20261201-01_REPORT.md), 15절 |
-| Linux 플랫폼·userspace, Android userspace, OEM UI | NOT_OBSERVED; 플랫폼·이미지 의존성 미해결 | [12월 3일](EXP-20261203-01_REPORT.md) |
+| C457 연구 machine의 Linux userspace·Android·OEM UI | NOT_OBSERVED; 별도 stock QEMU 범용 환경에서의 Linux userspace 및 Android init 관측과 구분 | [12월 3일](EXP-20261203-01_REPORT.md), 17절 |
 | VM5 | 정의 **`APPROVED`**(16절, 2026-12-04 사용자 확정) / 달성 **`NOT_ACHIEVED`** | 16절 |
 | M1 / M2 / M3 | 부분 진전 미달성 / NO_GO / 실차 실행 미착수, APK 빌드 완료 보고 | [ROADMAP](../ROADMAP.md) |
 | 실차 ADB/Root | NO_GO | [안전 평가](STG05_REPORT.md) |
 
 현재 우선순위는 [ROADMAP](../ROADMAP.md)의 P0~P3을 따른다. QEMU와 범용 에뮬레이터는 별도 트랙으로 보존하며 국내 앱 설치의 필수 선행 조건이 아니다. APP_INSTALL_RESEARCH의 보류는 기존 조사와 동일 분석의 반복에 한정한다. 신규 증거 기반 정적 연구는 AGENTS.md의 허용 범위를 따른다.
 
-**상태 요약 (2026-12-06 문서 대조 기준)**
+**상태 요약 (2026-12-07 문서 대조 기준)**
 
 | 항목 | 상태 |
 |---|---|
@@ -351,7 +377,7 @@ EXP-20261206-17은 `APPROVED_WITH_LIMITATIONS`다. 대용량 비교 이미지·�
 | `K3_TEXT_BASED_COLLABORATION` | `AVAILABLE_REPORTED` |
 | `K3_APK_RUNTIME_VALIDATION` | `NOT_PERFORMED_REPORTED` |
 | `OVERSEAS_FIRST_INSTALL_EVIDENCE_RESEARCH` | `COMPLETED_WITH_LIMITATIONS` |
-| `APP_INSTALL_RESEARCH` | `REOPENED_FOR_EVIDENCE_REVIEW` — K3 이미지 Phase A–C 완료, 실제 OEM 설치 정책 분석은 별도 승인 대기 |
+| `APP_INSTALL_RESEARCH` | `REOPENED_FOR_EVIDENCE_REVIEW` — K3 Phase D 선택 정적 분석 완료(제한 있음), 국내 정책·실행 미확인 |
 | `VEHICLE_APP_INSTALLATION` | `NO_GO` |
 | `VEHICLE_FIRMWARE_MODIFICATION` | `NO_GO` |
 | `K3_GT_EVIDENCE_REVIEW` | `COMPLETED_WITH_LIMITATIONS` |
@@ -362,7 +388,13 @@ EXP-20261206-17은 `APPROVED_WITH_LIMITATIONS`다. 대용량 비교 이미지·�
 | `KR_STOCK_KERNEL_IDENTITY` | `UNVERIFIED` |
 | `OEM_SYSTEM_MATERIALS` | `INCOMPLETE` |
 | `INDEPENDENT_RECOVERY` | `UNVERIFIED` |
-| `QEMU_RESEARCH` | `PRESERVED / PAUSED` |
+| `QEMU_RESEARCH` | 기존 C457/TCC893x 트랙 `PRESERVED / PAUSED`; stock QEMU 범용 시험은 별도 |
+| `GENERIC_ARM_LINUX_USERSPACE` | `OBSERVED`; 해당 Linux 시험의 PID 1 직접 관측은 `NOT_OBSERVED` |
+| `GENERIC_ANDROID_INIT` | `ANDROID_INIT_OBSERVED`; 전체 Android 부팅은 미검증 |
+| `GENERIC_ANDROID_SYSTEM_MOUNT` | EXP-22 `FAILED` — vda ext4 기능 오류, 실제 장치 매핑과 원인 `UNKNOWN` |
+| `GENERIC_ANDROID_NATIVE_SERVICES` | `NOT_OBSERVED` — EXP-22 servicemanager·Zygote·SystemServer·PackageManager 포함 |
+| `GENERIC_ANDROID_APK_EXECUTION` | `NOT_PERFORMED` |
+| `EXP-20261207-22` | 단일 시험 수행, `ANDROID_INIT_OBSERVED`; 사용자 리뷰 대기 |
 | `QUICKBOOT_LOG_FACILITY` | `OBSERVED_REPORTED` |
 | `QUICKBOOT_USERSPACE_LOGGING` | `SUPPORTED_HYPOTHESIS` |
 | `QUICKBOOT_LOG_WRITER` | `UNKNOWN` |
@@ -370,7 +402,7 @@ EXP-20261206-17은 `APPROVED_WITH_LIMITATIONS`다. 대용량 비교 이미지·�
 | `QUICKBOOT_IMPLEMENTATION_DIFFERENCE` | `HYPOTHESIS` |
 | `STINGER_QUICKBOOT_IMPLEMENTATION_IDENTITY` | `UNVERIFIED` |
 | `ANALYSIS_ENVIRONMENT` | `PARTIALLY_READY` |
-| `ODEX_ANALYSIS_API17` | 범용 API 17 표본 변환 `PARTIALLY_VERIFIED / CLOSED_WITH_LIMITATIONS`; 국내 OEM ODEX 분석 `UNVERIFIED` |
+| `ODEX_ANALYSIS_API17` | 범용 표본 `CLOSED_WITH_LIMITATIONS`; K3 비교 OEM 선택 ODEX 정적 분석 수행, 국내 Stinger 동일 구현 `UNVERIFIED` |
 | `VM5_DEFINITION` | `APPROVED` |
 | `VM5` | `NOT_ACHIEVED` |
 | M1 / M2 / M3 | `NOT_ACHIEVED` / `NO_GO` / 실차 실행 미착수, APK 빌드 완료 보고 |
@@ -385,7 +417,7 @@ APP00~02의 제한부 완료는 조사 수행 범위의 상태다. APP03·04의 
 |---|---|
 | APP00 | 비Root 앱 실행 사례 조사 — `COMPLETED_WITH_LIMITATIONS` |
 | APP01 | 국내 앱 실행 환경 식별 — `COMPLETED_WITH_LIMITATIONS` |
-| APP02 | APK 설치 경로 조사 — `COMPLETED_WITH_LIMITATIONS`, 국내 경로 미확인, K3 비교 이미지 수령·정책 분석은 별도 승인 대기 |
+| APP02 | APK 설치 경로 조사 — `COMPLETED_WITH_LIMITATIONS`, K3 비교 정책의 선택 정적 분석 완료; 국내 경로 미확인 |
 | APP03 | API 17 빌드 환경 — `PARTIALLY_VERIFIED` |
 | APP04 | 최소 앱 제작 — `BUILD_COMPLETED`, 실차·PC 실행 미검증 |
 | APP05 | 범용 에뮬레이터 검증 — `DEFERRED`, 실행 미검증 |
