@@ -53,12 +53,30 @@ QEMU 및 범용 Android 에뮬레이터는 별도 보존 트랙이며 APK 설치
 |---|---|---|
 | AM1 | Root 없는 국내 APK 설치 경로 평가 | `NOT_ACHIEVED` |
 | AM2 | API 17 최소 APK 제작 | `COMPLETED_REPORTED` |
-| AM3 | PC 격리 환경에서 APK 실행 | `DEFERRED` |
+| AM3 | PC 격리 환경에서 APK 실행 | `RUNTIME_VALIDATED_WITH_VISUAL_LIMITATIONS` |
 | AM4 | 국내 순정 AVN 자체 APK 실행 | `NOT_ACHIEVED` — 최우선 |
 | AM5 | OEM Framework 읽기 전용 연동 | `NOT_STARTED` |
 | AM6 | 순정 HUD 연동 | `NOT_STARTED` |
 
-AM3 완료는 AM4 연구의 필수 선행 조건이 아니다. APP06은 실차 적용 전 안전성·백업·복구 검증으로 `NOT_ACHIEVED`이며 허용된 PC 정적 연구가 가능하다. APP07은 국내 순정 AVN APK 설치·실행 검증으로 `NO_GO`다. APP 설치 연구 보류는 기존 조사와 동일 분석의 반복에 적용하며 신규 증거 기반 정적 연구는 AGENTS.md를 따른다.
+AM3 완료는 AM4 연구의 필수 선행 조건이 아니다. AM3는 2026-12-10 EXP-20261210-37 run 2에서 최초 자체 APK 실행(설치·등록·기동·프로세스·UID 10040)을 확인해 `RUNTIME_VALIDATED_WITH_VISUAL_LIMITATIONS`로 갱신했다. 화면 출력·UI 조작은 `UNVERIFIED`이며 실제 화면·조작 검증 이후 최종 완료 여부를 평가한다. 2026-12-10 EXP-20261210-38 T-G에서 `-skin 800x480` 명시 지정으로 Guest 유효 디스플레이가 320×480에서 **800×480으로 교체됨**을 5개 독립 소스로 확인했으나, 화면은 여전히 전면 단색 흑색이었다. 따라서 **해상도는 흑색 화면의 원인이 아님이 확정**됐고 `GRAPHICS_ROOT_CAUSE=UNKNOWN`을 유지한다. 2026-12-10 EXP-20261210-39 T-A에서 framebuffer **전체 1,536,000 B(2 페이지)** 를 최초로 판독·보존한 결과 **바이트 전부 `0x00`, 두 페이지 해시 동일, 3회 스냅샷 동일**(`626db8be…`)이었다. 이로써 흑색은 `screencap` 캡처 경로 문제가 아니라 **합성된 framebuffer 자체가 비어 있음**이 확인됐다(`FRAMEBUFFER_PIXEL_CONTENT=ALL_ZERO`, `FRAMEBUFFER_SCREENCAP_RELATION=일치`). 다만 `xoffset`/`yoffset` sysfs 노드가 없어 **어느 페이지가 활성인지 미확정**(`ACTIVE_FRAMEBUFFER_PAGE=UNKNOWN`)이므로 합성 실패로 단정하지 않는다. 같은 실행에서 `goldfish_fb_pan_display: timeout`, `hwcomposer module not found`, SF `EGLSurface 8-8-8-0`(32bpp) 대 fb **16bpp** 불일치, SF `OpenGL ES-CM 1.1`, `ro.sf.lcd_density` 미정의가 처음 관측됐다. 호스트 EmuGL은 800×480에서 초기화 성공했으나 동일 로그에 **8건의 vertex attribute out-of-bounds 오류**가 있어 `HOST_GL_RENDERING=UNVERIFIED`로 둔다. AM3 상태는 변경하지 않는다.
+
+**EXP-20261210-40 T-B (2026-12-10)**: 동일 환경에서 GPU 모드만 `swiftshader` → `off`로 바꾼 단일 변수 시험에서 **화면이 정상 렌더링됐다**. 기록적 전환이며 원인 사슬이 실측으로 특정됐다.
+
+| 항목 | T-A (`swiftshader`) | T-B (`off`) |
+|---|---|---|
+| `qemu.gles` | 1 | **0** |
+| SF renderer | Google SwiftShader 3.3.0.0 | **Android PixelFlinger 1.4** |
+| SF GL version | ES-CM 1.1 | ES-CM 1.0 |
+| EGLSurface | `8-8-8-0` (32bpp) | **`5-6-5-0`** (RGB565) |
+| fb ↔ surface 포맷 | 16bpp ↔ 32bpp **불일치** | 16bpp ↔ **RGB565 일치** |
+| framebuffer 내용 | ALL ZERO (distinct=1) | **415색, 비영 픽셀 9.87 %** |
+| screencap | 단색 흑색 | **실제 UI 9,237 B** |
+
+판정: `EFFECTIVE_GPU_MODE=off`, `GUEST_DISPLAY_RESOLUTION=800×480/160dpi`, `GLES_RENDERER=Android PixelFlinger 1.4`, `APP_VISUAL_OUTPUT=UI_RENDERED_CONFIRMED` — "Hello, Stinger!" 제목·본문·회색 버튼·상태바(4G/배터리/8:05)를 framebuffer 재구성 PNG와 `screencap` PNG 양쪽에서 **시각 식별**했다. `APP_UI_INTERACTION=UNVERIFIED` 유지(탭이 APK 설치 이전에 실행됨, `input tap` 1136행 < F블록 1216행).
+
+**실측으로 반증된 가설**: `pan_display timeout`은 T-B에서 **881건**(T-A 1건) 발생했는데도 정상 렌더링됐고, `hwcomposer module not found`도 동일하게 발생(1건)했다. 따라서 두 항목 모두 **단독 근본 원인이 아니다**. 표면↔fb 포맷 불일치(32bpp vs 16bpp)가 결과 차이와 동시 관측됐으나 인과 확정은 하지 않는다. `GRAPHICS_ROOT_CAUSE`는 `SWIFTSHADER_PATH_FALSIFIED_GPU_OFF_RENDERS`로 갱신하되, 포맷 변환 실패의 **기전 자체는 `UNVERIFIED`** 로 남긴다.
+
+AM3는 `RUNTIME_VALIDATED_WITH_VISUAL_LIMITATIONS`를 유지한다 — 화면 출력은 확인됐으나 **UI 조작 검증이 미완**이기 때문이다. 실차 `NO_GO` 유지. Generic Android 실행 성공을 OEM AVN 실행 성공으로 일반화하지 않는다. APP06은 실차 적용 전 안전성·백업·복구 검증으로 `NOT_ACHIEVED`이며 허용된 PC 정적 연구가 가능하다. APP07은 국내 순정 AVN APK 설치·실행 검증으로 `NO_GO`다. APP 설치 연구 보류는 기존 조사와 동일 분석의 반복에 적용하며 신규 증거 기반 정적 연구는 AGENTS.md를 따른다.
 
 ## 과거 진행 기록
 
