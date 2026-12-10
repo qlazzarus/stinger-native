@@ -78,6 +78,26 @@ AM3 완료는 AM4 연구의 필수 선행 조건이 아니다. AM3는 2026-12-10
 
 AM3는 `RUNTIME_VALIDATED_WITH_VISUAL_LIMITATIONS`를 유지한다 — 화면 출력은 확인됐으나 **UI 조작 검증이 미완**이기 때문이다. 실차 `NO_GO` 유지. Generic Android 실행 성공을 OEM AVN 실행 성공으로 일반화하지 않는다. APP06은 실차 적용 전 안전성·백업·복구 검증으로 `NOT_ACHIEVED`이며 허용된 PC 정적 연구가 가능하다. APP07은 국내 순정 AVN APK 설치·실행 검증으로 `NO_GO`다. APP 설치 연구 보류는 기존 조사와 동일 분석의 반복에 적용하며 신규 증거 기반 정적 연구는 AGENTS.md를 따른다.
 
+**EXP-20261210-40 T-F (2026-12-10)**: T-B의 입력 순서 결함을 정정해 **앱 전면화 이후 실제 UI 조작을 검증**했다. `APP_UI_INTERACTION=CONFIRMED`.
+
+T-B의 탭은 APK 설치 **80행 이전**(observer 1136행 < 1216행)에서 실행돼 부팅 애니메이션에 떨어졌고, 탭 시점 포커스는 `mCurrentFocus=null`이었다. 따라서 T-B의 `D_INPUT_EFFECT=PIXEL_CHANGE_OBSERVED`는 앱 효과가 아니다. T-F는 그 ONE 탭을 `am start -W` 이후로 옮겼다(`OBS_TAP_IN_F=1`, 기본값 0은 v11.5 동작 보존).
+
+| 항목 | 결과 |
+|---|---|
+| 하네스 | `v11.6` = `766a8f97…` (Mac=BC250). `v11.5`=`e80bcd4a…` 동결 유지 |
+| 입력 대상 | `MainActivity.java:25-33` `Button "종료"` → **`finish()`**, T-B PNG 픽셀 측정 좌표 **(400,293)** |
+| 탭 시점 포커스 | `mCurrentFocus=Window{41675a28 …/.MainActivity}` (**앱이 전면**) |
+| 입력 전 화면 | `shot-ui-before.png` 9,186 B — `Hello, Stinger!` + 회색 버튼 밴드 |
+| 입력 후 화면 | `shot-ui-after.png` 77,234 B — **Android 런처 홈** |
+| Activity 전 → 후 | `…/.MainActivity` → `com.android.launcher/…Launcher` |
+| `UI_INPUT_DELIVERED` / `UI_EXPECTED_ACTION_OBSERVED` | **YES / YES** |
+| `APP_UI_INTERACTION` | **CONFIRMED** |
+| 프로세스 | 탭 후 `S`(캐시) 생존 — 승인 §7이 정상 동작으로 명시, 실패 조건 아님 |
+
+판정 규율(승인 §7): PNG 해시 변화·`rc=0`·MotionEvent만으로 성공을 선언하지 않는다. `F33=CONFIRMED`는 **입력 전달(F29) AND 의도 동작(F31)** 둘 다일 때만 성립하도록 구현했다. 스텁 4시나리오로 오판 불가를 확인했고, 이 과정에서 음성 대조군이 **실제 결함 1건**(입력 미전달에도 `F31=YES` 가능)을 잡아 `UI_DELIVERED`를 F31의 필수 전제로 추가해 수정했다. **Guest 실행 1회**(누적 10회), 증거 75/75(Mac=BC250, `fb45b60e…`), 동결 증거 전부 무결(EXP-37 44/44, run-tg1 54/54, run-ta1 71/71, run-tb1 73/73), 잔류 0.
+
+**AM3 최종 완료 판정 제안**: 화면 출력(`UI_RENDERED_CONFIRMED`)과 UI 조작(`CONFIRMED`)이 모두 실측됐으므로 AM3를 `COMPLETED`로 갱신할 것을 제안한다. 단 이는 **PC 격리 Generic Android 환경의 달성**이며 OEM AVN 실행 성공을 의미하지 않는다(실차 `NO_GO` 유지).
+
 ## 과거 진행 기록
 
 아래는 작성 당시의 상태를 보존한 이력이며 위 현재 상태보다 우선하지 않는다.
