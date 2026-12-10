@@ -92,9 +92,11 @@ T-B의 탭은 APK 설치 **80행 이전**(observer 1136행 < 1216행)에서 실�
 | Activity 전 → 후 | `…/.MainActivity` → `com.android.launcher/…Launcher` |
 | `UI_INPUT_DELIVERED` / `UI_EXPECTED_ACTION_OBSERVED` | **YES / YES** |
 | `APP_UI_INTERACTION` | **CONFIRMED** |
-| 프로세스 | 탭 후 `S`(캐시) 생존 — 승인 §7이 정상 동작으로 명시, 실패 조건 아님 |
+| 프로세스 | 탭 후 `ps` 상태 **`S`** — **커널 태스크 상태(sleeping)**이며 AMS 캐시 판정이 **아니다**. 탭 후 AMS 프로세스 조회는 미실행 → **`PROCESS_STATE_AFTER_TAP`는 미계측** |
 
-판정 규율(승인 §7): PNG 해시 변화·`rc=0`·MotionEvent만으로 성공을 선언하지 않는다. `F33=CONFIRMED`는 **입력 전달(F29) AND 의도 동작(F31)** 둘 다일 때만 성립하도록 구현했다. 스텁 시나리오로 오판 불가를 확인했고, 이 과정에서 음성 대조군이 **실제 결함 2건**(입력 미전달에도 `F31=YES` 가능, `NOT_REQUESTED` 중복 출력)과 **환경 전달 결함 1건**(`OBS_TAP_IN_F`가 bwrap 경계 미통과)을 남은 Guest 실행 **이전에** 잡아 수정했다. **Guest 실행 1회**(누적 10회), 증거 75/75(Mac=BC250, MANIFEST `afbd88c6…`), 동결 증거 전부 무결(EXP-37 44/44, run-tg1 54/54, run-ta1 71/71, run-tb1 73/73), 잔류 0.
+판정 규율(승인 §7): PNG 해시 변화·`rc=0`·MotionEvent만으로 성공을 선언하지 않는다. `F33=CONFIRMED`는 **입력 전달(F29) AND 의도 동작(F31)** 둘 다일 때만 성립하도록 구현했다. 스텁 시나리오로 오판 불가를 확인했고, 이 과정에서 음성 대조군이 **실제 결함 2건**(입력 미전달에도 `F31=YES` 가능, `NOT_REQUESTED` 중복 출력)과 **환경 전달 결함 1건**(`OBS_TAP_IN_F`가 bwrap 경계 미통과)을 남은 Guest 실행 **이전에** 잡아 수정했다. **Guest 실행 1회**(누적 10회), 증거 75/75(Mac=BC250), 동결 증거 전부 무결(EXP-37 44/44, run-tg1 54/54, run-ta1 71/71, run-tb1 73/73), 잔류 0.
+
+증거 패키지 무결성 구분(승인 §2): **최초 실행 증거**(`logs/*` 68개 + `work/*` 6개 = 74개)와 **개정된 README**(1개)를 구분한다. 75개 중 README 1개만 정정되었고 나머지 74개는 실행 직후 값이다. **MANIFEST 자체는 개정 이력 절이 추가되어** `4c7716c2…`이며, 파일 목록 75개와 검증 결과(75/75 OK)는 불변이다. MANIFEST는 자기 해시를 기재하지 않으므로 **순환하지 않는다**. 개정 사유는 `MANIFEST.sha256` 말미에 기록했다.
 
 **검증 범위의 명시적 한계** (최종 승인 §2): 탭 후 **AMS cached 판정은 미계측**이다 — 탭 후에는 `ps`만 실행했고, `ps`의 `S`는 커널 태스크 상태이지 AMS 판정이 아니다. 버튼 **라벨(`종료`)은 렌더되지 않았다**(밴드 내 색 7종 전부 구조색, 글리프 0 px). 따라서 **`KOREAN_TEXT_RENDERING=UNVERIFIED`** 이며, 이는 **버튼 동작 판정을 무효화하지 않는다**(좌표는 위젯 기하에서 산출, 종료 동작은 실증됨).
 
@@ -116,11 +118,27 @@ AM3 완료는 **OEM AVN 실행 성공을 의미하지 않는다**. 국내 순정
 
 Generic Android 환경 구축 연구는 **`COMPLETED_WITH_KNOWN_LIMITATIONS`**로 정리하고 아래를 **성공 기준선으로 동결**한다: `v11.6` 하네스(`766a8f97…`), 기존 `emulator64-arm`(`3cb37877…`), Cortex-A8, 공식 API17 ARM 이미지, 기존 `kernel-qemu`(`c0fb84b0…`), `-skin 800x480`, `-gpu off`, PixelFlinger 1.4, `-no-window`, 기존 `hello-clean.apk`(`a275a90d…`), 기존 격리·자원 제한. 기존 SwiftShader 환경 및 비교 증거는 보존한다. **GPU guest, SwiftShader 근본 원인 분석, 활성 framebuffer 페이지 추가 확인은 필수 연구에서 제외**하며 신규 필요성이 확인되기 전까지 동일 환경에서 반복 시험하지 않는다. 재현 절차는 [성공 기준선](api17-graphics-tb-20261210/SUCCESS_BASELINE.md) 참조.
 
+## K3 GT OEM 정적 호환성 평가 (2026-12-10)
+
+**승인 §3**에 따라 후속 연구 **B를 A보다 우선** 수행했다. `private-research/EXP-20261210-41_K3_GT_OEM_STATIC_COMPATIBILITY.md` (15절, 568행). 신규 Guest 실행 **0회**, 신규 도구 **0건**.
+
+결과 요약:
+
+| 항목 | 판정 |
+|---|---|
+| K3 GT 자료 상태 | **이미 확보** — `SYST_stock.img` 93 APK/92 ODEX, Phase A~G 정적 분석 완료 |
+| Generic↔K3 공통 | ARMv7 `armeabi-v7a`, API17, Binder/ashmem/ext4, BOOTCLASSPATH 13개(순서까지), ext4, 해상도 800×480 |
+| OEM 전용 | `com.lge.ivi`/`auto`/`btserver` 등 JAR 9종, OEM 런처 고정 메뉴(`AppDataEnum`+DB), eMMC 19파티션 |
+| 하드웨어 의존 | Mali v600 GPU 경로, `MMC_TCC893X_SDHC`, USB Gadget(모듈), TCC 오디오/코덱 HAL, Cortex-M3 MCU |
+| 미검증 | Bionic 심볼 대조, APK 런타임 호환, `/system/fonts`, `lib/hw`·`vendor/lib`, SYST e2fsck 오류 영향 |
+
+**Bluetooth PAN 후보 기록(승인 §6)**: K3 이미지에 `Bluetooth.apk`/`.odex`, `BTServer`, `BTPhone`, `BTMedia`, `BTSetup`, `VBTProvider`, `com.lge.btserver.jar`/`.odex`, `libbluetooth_jni.so`, `/etc/bluetooth`, 그리고 `netd`/`dhcpcd`/`pppd`/`wpa_supplicant`가 **파일로 존재**함을 확인했다. **PAN/BNEP 클래스 존재는 `UNKNOWN`**(미분석), **연결 시험·권한 변경·도구 개발 0건**, Gen5W 사례 전이 없음.
+
+**최소 후속 제안(실행 미승인)**: §8.2의 **B-3 확장 4단계**(`lib/hw`·`vendor/lib`·`/system/fonts` 목록, `Bluetooth.odex` PAN 클래스 확인, 런처 표시 경로 재확인) — **0원, Guest 0회**. 단 `debugfs`가 BC250에만 있고 **이번 세션에서 BC250 접근을 확인하지 못해** 1~3단계는 접근 복구에 의존한다.
+
+`OEM_AVN_COMPATIBILITY=UNVERIFIED`, AM4 미달성, 실차 `NO_GO` 유지. **정적 유사성을 실행 호환성으로 일반화하지 않았다.**
+
 ## 과거 진행 기록
-
-아래는 작성 당시의 상태를 보존한 이력이며 위 현재 상태보다 우선하지 않는다.
-
-### STG03-08 진행 상태 (2026-11-28)
 
 STG03-07 결과 승인, 08A~D 착수. APK의 `.enc`→`.so` JNI 데이터 흐름 및 Native 파일 AES-CBC 호출을 정적으로 확인했으며 국내 ENC 연관성은 SUPPORTED_HYPOTHESIS다. 독립 디컴파일 및 심층 함수 분석은 도구 설치 승인 대기이므로 08은 미완료다. [보고서](docs/STG03_08_REPORT.md). 09와 04 미착수, Milestone 1 미달성.
 

@@ -483,6 +483,38 @@ APP00~02의 제한부 완료는 조사 수행 범위의 상태다. APP03·04의 
 
 AM3 완료는 **OEM AVN 실행 성공을 의미하지 않는다**. 국내 순정 AVN의 설치 경로·서명 신뢰 정책·접근 정책 판정은 변경하지 않으며 AM4·AM5·AM6는 완료 처리하지 않는다. 실차 `NO_GO` 유지.
 
+**한글 판정 5분류 (승인 §2, 2026-12-10)**: 기존 PNG 관측 범위로만 제한하며 신규 시험 없이 다음과 같이 구분한다.
+
+| 판정 | 값 |
+|---|---|
+| `LATIN_TEXT_RENDERING` | `CONFIRMED` |
+| `KOREAN_BUTTON_LABEL_RENDERING` | `NOT_RENDERED` |
+| `KOREAN_TEXT_RENDERING_GENERAL` | `UNVERIFIED` |
+| `KOREAN_FONT_AVAILABILITY` | `UNKNOWN` |
+| `KOREAN_RENDERING_ROOT_CAUSE` | `UNKNOWN` |
+
+**증거 패키지 무결성 구분 (승인 §2)**: **최초 실행 증거**와 **개정 README**를 구분한다. `run-tf1` 75개 항목 구성은 `logs/*` 68개 + `work/*` 6개 + `README.md` 1개이며, **README 1개만 개정**되고 나머지 74개는 실행 직후 값이다. README가 참조하던 "MANIFEST 이력" 절이 실제로 없었으므로 이번에 `MANIFEST.sha256` 말미에 **개정 이력 절을 추가**했다(파일 목록 75개·검증 75/75 OK **불변**). MANIFEST 자체 해시는 이력 절 추가로 `4c7716c2…`이며, **MANIFEST는 자기 해시를 기재하지 않으므로** 더 이상 순환하지 않는다. README는 `140881fc…`로 불변이다.
+
+### K3 GT OEM 정적 호환성 평가 (2026-12-10, 후속 연구 B)
+
+**승인 §3**에 따라 **B를 A보다 우선** 수행했다. 상세는 `private-research/EXP-20261210-41_K3_GT_OEM_STATIC_COMPATIBILITY.md` (15절). **신규 Guest 실행 0회, 신규 도구 0건, 다운로드 0건.**
+
+| 분류 | 항목 |
+|---|---|
+| `COMMON_COMPONENT` | ARMv7 `armeabi-v7a`, API17/4.2.2, Binder·ashmem·ext4, BOOTCLASSPATH 13개(**순서까지 일치**), ext4, 해상도 800×480 |
+| `OEM_SPECIFIC_COMPONENT` | `com.lge.ivi`(4.1 MB)·`auto`·`btserver`·`carplay.protocol`·`iap2.protocol`·`mirrorlink`·`phonebridge`·`external` 등 JAR 9종, OEM 런처 고정 메뉴(`AppDataEnum`+`DB`), eMMC 19파티션·OEM 마운트 7종 |
+| `HARDWARE_DEPENDENT_COMPONENT` | Mali v600 GPU 경로, `MMC_TCC893X_SDHC`, USB Gadget(모듈), TCC 오디오/코덱 HAL, `libMz*`, Cortex-M3 MCU |
+| `COMPATIBILITY_UNVERIFIED` | Bionic 개별 `.so` 심볼·의존 그래프, APK 런타임 호환, 코어 특화 코드(A8 vs A9) |
+| `INSUFFICIENT_EVIDENCE` | `/system/fonts`, `lib/hw`·`vendor/lib` 하위, PAN/BNEP 클래스 |
+
+**정적 평가의 핵심**: K3 GT(`BD.KOR.SOP.061.250114.STD_H`)와 국내 CK(`CK_20MY.KOR.SOP.061.250114.STD_H`)는 **SW 계열이 일치**하나 **바이너리 동일성은 `UNVERIFIED`**다. 커널 배너 시각이 11:01:57 vs 11:02:41로 **44초 달라 별도 빌드**임을 시사한다. **순정 런처는 OEM 고정 메뉴 구조**이며 일반 앱 표시 경로가 확인되지 않았다 — **AM4의 실제 장벽은 그래픽이 아니라 설치·표시 경로**라는 가설의 근거다(미검증).
+
+**Bluetooth PAN 후보 기록 (승인 §6)** — 후보 기록이며 연구 결과가 아니다: K3 이미지에 `Bluetooth.apk`/`.odex`, `BTServer`, `BTPhone`, `BTMedia`, `BTSetup`, `VBTProvider`, `com.lge.btserver.jar`/`.odex`, `libbluetooth_jni.so`, `/etc/bluetooth`, `netd`/`dhcpcd`/`pppd`/`wpa_supplicant`가 **파일로 존재**한다. **PAN/BNEP 클래스 존재와 권한 부여는 `UNKNOWN`**이며, Gen5W 선행 사례(`iphone-bluetooth-pan-nemesis`)의 **다운로드·소스 분석·연결 시험을 수행하지 않았다**.
+
+**다음 단계**: §8.2의 **B-3 확장 4단계**(0원, Guest 0회)를 최소 비용안으로 제안하되 **실행은 별도 승인**이다. `debugfs`가 BC250에만 있고 이번 세션에서 **BC250 접근을 확인하지 못해** 1~3단계는 접근 복구에 의존한다. **A(BC250 원격 Generic AVN 환경)는 승인 §3에 따라 보류**한다.
+
+`OEM_AVN_COMPATIBILITY=UNVERIFIED` 유지, AM4 미달성, 실차 `NO_GO` 유지. **정적 유사성을 실행 호환성으로 일반화하지 않았다.**
+
 ## 18. 공개 근거 목록
 
 E01~E23은 기존 보고서 또는 사용자 제공 목록이며 E24~E27은 12월 6일 공개 소스 분석에 사용한 고정 commit이며 E28~E29는 기존 보고서에서 사용한 별도 근거다. 이번 문서 작업에서는 외부에 접속하지 않았으므로 접근 가능성·현재 내용·최신 응답은 `UNVERIFIED`다. 확인일이 별도 표시되지 않은 항목은 2026-12-03 이전 기존 기록의 조사 시점이며 정확한 공개일·버전은 `UNKNOWN`. 각 항목의 국내 적용성은 별도 명시하지 않으면 `COMPARISON_ONLY / UNVERIFIED`다. 아래의 내부 보고서는 자료별 상세 검토·실패 기록의 기준이다.
