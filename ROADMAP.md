@@ -53,7 +53,7 @@ QEMU 및 범용 Android 에뮬레이터는 별도 보존 트랙이며 APK 설치
 |---|---|---|
 | AM1 | Root 없는 국내 APK 설치 경로 평가 | `NOT_ACHIEVED` |
 | AM2 | API 17 최소 APK 제작 | `COMPLETED_REPORTED` |
-| AM3 | PC 격리 환경에서 APK 실행 | `RUNTIME_VALIDATED_WITH_VISUAL_LIMITATIONS` |
+| AM3 | PC 격리 환경에서 APK 실행 | **`COMPLETED`** (2026-12-10, 범위 제한) |
 | AM4 | 국내 순정 AVN 자체 APK 실행 | `NOT_ACHIEVED` — 최우선 |
 | AM5 | OEM Framework 읽기 전용 연동 | `NOT_STARTED` |
 | AM6 | 순정 HUD 연동 | `NOT_STARTED` |
@@ -94,9 +94,27 @@ T-B의 탭은 APK 설치 **80행 이전**(observer 1136행 < 1216행)에서 실�
 | `APP_UI_INTERACTION` | **CONFIRMED** |
 | 프로세스 | 탭 후 `S`(캐시) 생존 — 승인 §7이 정상 동작으로 명시, 실패 조건 아님 |
 
-판정 규율(승인 §7): PNG 해시 변화·`rc=0`·MotionEvent만으로 성공을 선언하지 않는다. `F33=CONFIRMED`는 **입력 전달(F29) AND 의도 동작(F31)** 둘 다일 때만 성립하도록 구현했다. 스텁 4시나리오로 오판 불가를 확인했고, 이 과정에서 음성 대조군이 **실제 결함 1건**(입력 미전달에도 `F31=YES` 가능)을 잡아 `UI_DELIVERED`를 F31의 필수 전제로 추가해 수정했다. **Guest 실행 1회**(누적 10회), 증거 75/75(Mac=BC250, `fb45b60e…`), 동결 증거 전부 무결(EXP-37 44/44, run-tg1 54/54, run-ta1 71/71, run-tb1 73/73), 잔류 0.
+판정 규율(승인 §7): PNG 해시 변화·`rc=0`·MotionEvent만으로 성공을 선언하지 않는다. `F33=CONFIRMED`는 **입력 전달(F29) AND 의도 동작(F31)** 둘 다일 때만 성립하도록 구현했다. 스텁 시나리오로 오판 불가를 확인했고, 이 과정에서 음성 대조군이 **실제 결함 2건**(입력 미전달에도 `F31=YES` 가능, `NOT_REQUESTED` 중복 출력)과 **환경 전달 결함 1건**(`OBS_TAP_IN_F`가 bwrap 경계 미통과)을 남은 Guest 실행 **이전에** 잡아 수정했다. **Guest 실행 1회**(누적 10회), 증거 75/75(Mac=BC250, MANIFEST `afbd88c6…`), 동결 증거 전부 무결(EXP-37 44/44, run-tg1 54/54, run-ta1 71/71, run-tb1 73/73), 잔류 0.
 
-**AM3 최종 완료 판정 제안**: 화면 출력(`UI_RENDERED_CONFIRMED`)과 UI 조작(`CONFIRMED`)이 모두 실측됐으므로 AM3를 `COMPLETED`로 갱신할 것을 제안한다. 단 이는 **PC 격리 Generic Android 환경의 달성**이며 OEM AVN 실행 성공을 의미하지 않는다(실차 `NO_GO` 유지).
+**검증 범위의 명시적 한계** (최종 승인 §2): 탭 후 **AMS cached 판정은 미계측**이다 — 탭 후에는 `ps`만 실행했고, `ps`의 `S`는 커널 태스크 상태이지 AMS 판정이 아니다. 버튼 **라벨(`종료`)은 렌더되지 않았다**(밴드 내 색 7종 전부 구조색, 글리프 0 px). 따라서 **`KOREAN_TEXT_RENDERING=UNVERIFIED`** 이며, 이는 **버튼 동작 판정을 무효화하지 않는다**(좌표는 위젯 기하에서 산출, 종료 동작은 실증됨).
+
+**AM3 최종 완료 (2026-12-10, EXP-20261210-40 T-F 승인)**: 화면 출력과 UI 조작이 모두 실측됐으므로 AM3를 **`COMPLETED`**로 갱신한다. 완료 범위는 **Generic Android API17 ARM 기반 PC 개발 환경에서의 자체 APK 설치·실행·실제 화면 출력·일반 UI 조작 검증**으로 제한한다.
+
+유지 판정:
+
+| 항목 | 판정 |
+|---|---|
+| `APP_VISUAL_OUTPUT` | `UI_RENDERED_CONFIRMED` |
+| `APP_UI_INTERACTION` | `CONFIRMED` |
+| `GRAPHICS_WORKAROUND` | `VALIDATED` (`-gpu off` → PixelFlinger 1.4) |
+| `GRAPHICS_ROOT_CAUSE` | `UNKNOWN` (기전 `UNVERIFIED`) |
+| `INSTALL_UNDER_ROOT_SHELL` | `YES` |
+| `OEM_AVN_COMPATIBILITY` | `UNVERIFIED` |
+| `KOREAN_TEXT_RENDERING` | `UNVERIFIED` (버튼 라벨 `종료` 미렌더) |
+
+AM3 완료는 **OEM AVN 실행 성공을 의미하지 않는다**. 국내 순정 AVN의 설치 경로·서명 신뢰 정책·접근 정책 판정은 변경하지 않으며 AM4·AM5·AM6 및 실차 관련 마일스톤은 완료 처리하지 않는다. 실차 `NO_GO` 유지.
+
+Generic Android 환경 구축 연구는 **`COMPLETED_WITH_KNOWN_LIMITATIONS`**로 정리하고 아래를 **성공 기준선으로 동결**한다: `v11.6` 하네스(`766a8f97…`), 기존 `emulator64-arm`(`3cb37877…`), Cortex-A8, 공식 API17 ARM 이미지, 기존 `kernel-qemu`(`c0fb84b0…`), `-skin 800x480`, `-gpu off`, PixelFlinger 1.4, `-no-window`, 기존 `hello-clean.apk`(`a275a90d…`), 기존 격리·자원 제한. 기존 SwiftShader 환경 및 비교 증거는 보존한다. **GPU guest, SwiftShader 근본 원인 분석, 활성 framebuffer 페이지 추가 확인은 필수 연구에서 제외**하며 신규 필요성이 확인되기 전까지 동일 환경에서 반복 시험하지 않는다. 재현 절차는 [성공 기준선](api17-graphics-tb-20261210/SUCCESS_BASELINE.md) 참조.
 
 ## 과거 진행 기록
 

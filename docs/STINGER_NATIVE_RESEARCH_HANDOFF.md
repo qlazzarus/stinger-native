@@ -449,12 +449,39 @@ APP00~02의 제한부 완료는 조사 수행 범위의 상태다. APP03·04의 
 |---|---|
 | AM1 | Root 없는 국내 APK 설치 경로 평가 — NOT_ACHIEVED |
 | AM2 | API 17 최소 APK 제작 — COMPLETED_REPORTED |
-| AM3 | PC 격리 환경에서 APK 실행 — DEFERRED |
+| AM3 | PC 격리 환경에서 APK 실행 — **`COMPLETED`** (2026-12-10, 범위 제한) |
 | AM4 | 국내 순정 AVN 자체 APK 실행 — NOT_ACHIEVED, 프로젝트 최우선 |
 | AM5 | OEM Framework 읽기 전용 연동 — NOT_STARTED |
 | AM6 | 순정 HUD 연동 — NOT_STARTED |
 
 2026-12-06 사용자 승인 정의다. AM2의 빌드와 PC·실차 실행을 구분한다. AM3 완료는 AM4 연구의 필수 선행 조건이 아니다. [APP 연구](EXP-20261206-02_APP_BUILD_REPORT.md), [설치 경로](EXP-20261206-03_APP_INSTALL_EVIDENCE.md).
+
+### AM3 완료 및 Generic Android 기준선 동결 (2026-12-10)
+
+**AM3 = `COMPLETED`** (EXP-20261210-40 T-F 승인). 완료 범위는 **Generic Android API17 ARM 기반 PC 개발 환경에서의 자체 APK 설치·실행·실제 화면 출력·일반 UI 조작 검증**으로 제한한다.
+
+| 검증 항목 | 결과 | 근거 |
+|---|---|---|
+| APK 설치·등록 | `INSTALLED` / `REGISTERED` | `F_install_output=SUCCESS`, `/data/app/…-1.apk` |
+| Activity 기동 | `STARTED` | `am start -W Status: ok`, `Displayed +1s161ms` |
+| 프로세스·UID | `RUNNING` / `10040` | `adj=fore`, `top-activity`, `u0_a40` |
+| 화면 출력 | **`UI_RENDERED_CONFIRMED`** | `shot-ui-before.png` 9,186 B |
+| UI 입력 전달 | `YES` | `input tap 400 293` rc=0, 탭 시점 포커스 = 앱 |
+| 의도 동작 | `YES` | 탭 후 `MainActivity` → `com.android.launcher/…Launcher` |
+| **`APP_UI_INTERACTION`** | **`CONFIRMED`** | `F33_ui_basis=delivered=YES action=YES` |
+
+**유지 판정**: `GRAPHICS_WORKAROUND=VALIDATED`(`-gpu off` → PixelFlinger 1.4), `GRAPHICS_ROOT_CAUSE=UNKNOWN`(기전 `UNVERIFIED`), `INSTALL_UNDER_ROOT_SHELL=YES`, `OEM_AVN_COMPATIBILITY=UNVERIFIED`, `KOREAN_TEXT_RENDERING=UNVERIFIED`.
+
+**성공 기준선 동결** (`COMPLETED_WITH_KNOWN_LIMITATIONS`): `v11.6`(`766a8f97…`), 기존 `emulator64-arm`(`3cb37877…`), Cortex-A8, 공식 API17 ARM 이미지, 기존 `kernel-qemu`(`c0fb84b0…`), `-skin 800x480`, `-gpu off`, PixelFlinger 1.4, `-no-window`, `hello-clean.apk`(`a275a90d…`), 기존 격리·자원 제한. 재현 절차와 알려진 제약은 [성공 기준선](../analysis/api17-graphics-tb-20261210/SUCCESS_BASELINE.md)에 정리했다. 기존 SwiftShader 환경과 비교 증거는 보존하며, **GPU guest·SwiftShader 근본 원인 분석·활성 framebuffer 페이지 추가 확인은 필수 연구에서 제외**한다.
+
+**주요 정정 사항** (승인 §2):
+
+- **버튼 동작 검증과 라벨 렌더링 검증을 구분**한다. 버튼 라벨 `종료`는 렌더되지 않았다(밴드 내 색 7종 전부 구조색, 글리프 0 px). 한글 글꼴 지원은 **`UNVERIFIED`** 로 유지한다. Latin 텍스트(`Hello, Stinger!`)는 렌더 확인됨.
+- **탭 후 프로세스 상태**: `ps`의 `S`는 **커널 프로세스 상태**이며 AMS cached 판정이 아니다. 탭 후 `dumpsys activity processes`를 실행하지 않았으므로 `PROCESS_STATE_AFTER_TAP=CACHED`를 주장하지 않는다(`PROCESS_STILL_PRESENT_AFTER_TAP=YES`까지만 확인).
+- **v11.6 실측**: `+153 / −4, 8 hunk`, 1705 → **1854행**, 신규 함수 **0개**(정의 11 → 11, 함수명 집합 동일).
+- **회귀 방지**: `OBS_TAP_IN_F` 전달 누락(D5 유형)을 `--setenv` + `TAPINF:` 수신 증명 + `WANT` 사후 게이트로 차단했고, 음성 대조군이 `F31`이 입력 전달을 전제하지 않던 결함(D-TF-2)과 `NOT_REQUESTED` 중복 출력(D-TF-1)을 실행 전에 검출했다.
+
+AM3 완료는 **OEM AVN 실행 성공을 의미하지 않는다**. 국내 순정 AVN의 설치 경로·서명 신뢰 정책·접근 정책 판정은 변경하지 않으며 AM4·AM5·AM6는 완료 처리하지 않는다. 실차 `NO_GO` 유지.
 
 ## 18. 공개 근거 목록
 
