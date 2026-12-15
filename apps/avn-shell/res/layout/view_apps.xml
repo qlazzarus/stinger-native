@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 앱 그리드 — 등록된 자체 Activity만 표시한다(§16.6). 시스템 전체 앱 나열 아님. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/space_m"
+    android:background="@color/bg_panel">
+
+    <TextView
+        style="@style/CardValue"
+        android:textSize="@dimen/text_title"
+        android:text="@string/apps_title" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="@dimen/space_m"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/app_tile_about"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/touch_min"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:background="@color/bg_card"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_body"
+            android:text="@string/apps_about" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/CardLabel"
+        android:layout_marginTop="@dimen/space_m"
+        android:text="@string/apps_note" />
+
+</LinearLayout>

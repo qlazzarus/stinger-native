@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 대시보드 — 6개 카드 (속도·기어·연료·실내·외기·미디어). 모든 값은 Mock이다. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/space_m"
+    android:background="@color/bg_panel">
+
+    <!-- 1행: 속도(큰 값) + 기어 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@color/bg_card"
+            android:padding="@dimen/space_m">
+
+            <TextView
+                style="@style/CardLabel"
+                android:text="@string/dash_speed" />
+
+            <TextView
+                android:id="@+id/card_speed"
+                style="@style/CardValue"
+                android:textSize="@dimen/text_value_large"
+                android:textColor="@color/text_accent"
+                android:text="0" />
+
+            <TextView
+                style="@style/CardLabel"
+                android:text="@string/unit_kmh" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="@dimen/space_s"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@color/bg_card"
+            android:padding="@dimen/space_m">
+
+            <TextView
+                style="@style/CardLabel"
+                android:text="@string/dash_gear" />
+
+            <TextView
+                android:id="@+id/card_gear"
+                style="@style/CardValue"
+                android:textSize="@dimen/text_value_large"
+                android:text="P" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 2행: 연료 · 실내 · 외기 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="@dimen/space_s"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@color/bg_card"
+            android:padding="@dimen/space_s">
+
+            <TextView
+                style="@style/CardLabel"
+                android:text="@string/dash_fuel" />
+
+            <TextView
+                android:id="@+id/card_fuel"
+                style="@style/CardValue"
+                android:text="--" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="@dimen/space_s"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@color/bg_card"
+            android:padding="@dimen/space_s">
+
+            <TextView
+                style="@style/CardLabel"
+                android:text="@string/dash_climate" />
+
+            <TextView
+                android:id="@+id/card_climate"
+                style="@style/CardValue"
+                android:text="--" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="@dimen/space_s"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@color/bg_card"
+            android:padding="@dimen/space_s">
+
+            <TextView
+                style="@style/CardLabel"
+                android:text="@string/dash_outside" />
+
+            <TextView
+                android:id="@+id/card_outside"
+                style="@style/CardValue"
+                android:text="--" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 3행: 미디어 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="@dimen/space_s"
+        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:background="@color/bg_card"
+        android:padding="@dimen/space_m">
+
+        <TextView
+            style="@style/CardLabel"
+            android:text="@string/dash_media" />
+
+        <TextView
+            android:id="@+id/card_media"
+            style="@style/CardValue"
+            android:textSize="@dimen/text_title"
+            android:text="--" />
+    </LinearLayout>
+
+</LinearLayout>

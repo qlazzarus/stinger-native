@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 색상: 저휘도·저대비 회피. 차량 주간 판독성 우선 -->
+    <color name="bg_root">#FF101418</color>
+    <color name="bg_bar">#FF1B2026</color>
+    <color name="bg_panel">#FF232A31</color>
+    <color name="bg_card">#FF2C343D</color>
+    <color name="bg_nav_selected">#FF3A4A5C</color>
+
+    <color name="text_primary">#FFF2F5F8</color>
+    <color name="text_secondary">#FFB6C0CC</color>
+    <color name="text_accent">#FF6FB3E0</color>
+    <color name="text_warn">#FFE0A24A</color>
+
+    <color name="divider">#FF39424C</color>
+
+</resources>

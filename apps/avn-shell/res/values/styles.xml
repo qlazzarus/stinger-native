@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      테마: 시스템 상태 바를 숨긴 전체화면을 기본으로 한다.
+      → §16.3 기준 레이아웃 28 + 396 + 56 = 480 dp 가 그대로 성립한다.
+      시스템 UI 영역을 앱이 침범하지 않도록 상태 바는 시스템 소유로 둔다.
+    -->
+    <style name="AvnTheme" parent="@android:style/Theme.Holo.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/bg_root</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowActionBar">false</item>
+    </style>
+
+    <!-- 상단 바 텍스트 -->
+    <style name="BarText">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">@dimen/text_bar</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- 카드 라벨 -->
+    <style name="CardLabel">
+        <!-- V-1R: API17 LayoutInflater는 TextView에 layout_width/height를 요구한다.
+             부모는 모두 vertical LinearLayout + gravity=center 계열이므로
+             wrap_content가 기존 의도(내용 크기만큼)와 일치한다.
+             layout_weight를 쓰는 View는 개별 width를 명시해 스타일을 덮어쓴다. -->
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">@dimen/text_body_small</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- 카드 값 -->
+    <style name="CardValue">
+        <!-- V-1R: CardLabel과 동일 사유 -->
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_value</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- 사이드 내비 버튼 -->
+    <style name="NavButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/touch_min</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingLeft">@dimen/space_m</item>
+        <item name="android:paddingRight">@dimen/space_m</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <!-- 하단 액션 버튼 -->
+    <style name="ActionButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_body_small</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+</resources>

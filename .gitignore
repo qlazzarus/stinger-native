@@ -59,5 +59,8 @@ __pycache__/
 /private-research/
 /private/
 
+# 연구 인계 디렉터리 (일시적 전달용, 장기 기록은 ROADMAP.md·docs/ 유지)
+/handoff/
+
 # 외부 연구 자료 원본 및 제3자 자료 (로컬 보존 전용)
 /references/

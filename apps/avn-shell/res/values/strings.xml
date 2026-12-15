@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AVN Shell</string>
+
+    <!-- 상단 바 -->
+    <string name="status_mock">MOCK</string>
+    <string name="status_connecting">연결 없음</string>
+
+    <!-- 사이드 내비게이션 -->
+    <string name="nav_home">홈</string>
+    <string name="nav_apps">앱</string>
+    <string name="nav_settings">설정</string>
+
+    <!-- 하단 액션 바 -->
+    <string name="action_back">뒤로</string>
+    <string name="action_home">홈</string>
+    <string name="action_forward">앞으로</string>
+
+    <!-- 대시보드 -->
+    <string name="dash_title">대시보드</string>
+    <string name="dash_speed">속도</string>
+    <string name="dash_gear">기어</string>
+    <string name="dash_fuel">연료</string>
+    <string name="dash_climate">실내</string>
+    <string name="dash_outside">외기</string>
+    <string name="dash_media">미디어</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="unit_percent">%</string>
+    <string name="unit_celsius">°C</string>
+
+    <!-- 앱 그리드 -->
+    <string name="apps_title">앱</string>
+    <string name="apps_about">정보</string>
+    <string name="apps_note">등록된 자체 Activity만 표시한다.\n시스템 전체 앱을 나열하지 않는다(§16.6).</string>
+
+    <!-- 설정 -->
+    <string name="settings_title">설정</string>
+    <string name="settings_scenario">Mock 시나리오</string>
+    <string name="settings_seed">Seed</string>
+    <string name="settings_note">V-0은 화면 골격 단계다. 실제 차량 연동은 R-4에서 별도 진행한다.</string>
+
+    <!-- 정보 -->
+    <string name="about_title">정보</string>
+    <string name="about_body">AVN Shell — 독립 가상 AVN 개발 환경\n\n작업 ID: EXP-20261211-44 (V-0)\nAPI 17 / armeabi-v7a\n화면: 800×480 dp @160 dpi\n\n이 앱은 차량 데이터를 사용하지 않는다.\n표시되는 모든 값은 결정론적 Mock이다.</string>
+</resources>

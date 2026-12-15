@@ -1,0 +1,9 @@
+# RD-2/RD-4A 독립 개발 환경 — 런타임 산출물은 저장소에 남기지 않는다.
+# 스크립트(bin/)와 문서만 소스로 유지한다.
+/sessions/
+/sessions-v2/
+/apk-ro/
+/results/
+*.ext4
+*.img
+

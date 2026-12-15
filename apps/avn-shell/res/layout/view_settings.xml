@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 설정 — V-0은 표시 전용. Mock 시나리오/seed는 읽기 전용 정보로만 보여준다. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/space_m"
+    android:background="@color/bg_panel">
+
+    <TextView
+        style="@style/CardValue"
+        android:textSize="@dimen/text_title"
+        android:text="@string/settings_title" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_m"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            style="@style/CardLabel"
+            android:text="@string/settings_scenario" />
+
+        <TextView
+            android:id="@+id/settings_scenario_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/CardValue"
+            android:textSize="@dimen/text_body"
+            android:text="DEFAULT" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_s"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            style="@style/CardLabel"
+            android:text="@string/settings_seed" />
+
+        <TextView
+            android:id="@+id/settings_seed_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/CardValue"
+            android:textSize="@dimen/text_body"
+            android:text="0" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="@dimen/space_l"
+        android:background="@color/divider" />
+
+    <TextView
+        style="@style/CardLabel"
+        android:layout_marginTop="@dimen/space_m"
+        android:text="@string/settings_note" />
+
+</LinearLayout>

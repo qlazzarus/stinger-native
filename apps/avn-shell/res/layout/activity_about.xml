@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/space_l"
+    android:background="@color/bg_panel">
+
+    <TextView
+        style="@style/CardValue"
+        android:textSize="@dimen/text_title"
+        android:text="@string/about_title" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="@dimen/space_m">
+
+        <TextView
+            android:id="@+id/about_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/CardLabel"
+            android:textSize="@dimen/text_body"
+            android:textColor="@color/text_primary"
+            android:text="@string/about_body" />
+    </ScrollView>
+
+</LinearLayout>

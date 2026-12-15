@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AVN Shell 메인 레이아웃 — 800×480 dp @160 dpi (landscape)
+
+  구조 (EXP-43 §16.3 기준 레이아웃, 승인 §4에 따라 dp 사용):
+    상단 바    28 dp   (고정)
+    [ 사이드 내비 176 dp | 콘텐츠 (weight=1) ]   ← 남은 높이 전부
+    하단 바    56 dp   (고정)
+
+  세로: 28 + (콘텐츠) + 56 = 480 dp
+        → 콘텐츠는 layout_weight=1 로 잔여를 흡수하므로
+          시스템 UI가 개입해도 레이아웃이 깨지지 않는다.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_root">
+
+    <!-- ── 상단 바 (28 dp) ───────────────────────────────── -->
+    <LinearLayout
+        android:id="@+id/bar_top"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bar_top_height"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="@dimen/space_m"
+        android:paddingRight="@dimen/space_m"
+        android:background="@color/bg_bar">
+
+        <TextView
+            android:id="@+id/top_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            style="@style/BarText"
+            android:textColor="@color/text_primary"
+            android:text="@string/dash_title" />
+
+        <TextView
+            android:id="@+id/top_mock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/BarText"
+            android:textColor="@color/text_warn"
+            android:text="@string/status_mock" />
+
+        <TextView
+            android:id="@+id/top_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/space_m"
+            style="@style/BarText"
+            android:text="00:00" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <!-- ── 본문 (상단·하단 사이 전부) ────────────────────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <!-- 사이드 내비 (176 dp) -->
+        <LinearLayout
+            android:id="@+id/nav"
+            android:layout_width="@dimen/nav_width"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/space_s"
+            android:paddingBottom="@dimen/space_s"
+            android:background="@color/bg_bar">
+
+            <TextView
+                android:id="@+id/nav_home"
+                style="@style/NavButton"
+                android:text="@string/nav_home" />
+
+            <TextView
+                android:id="@+id/nav_apps"
+                style="@style/NavButton"
+                android:text="@string/nav_apps" />
+
+            <TextView
+                android:id="@+id/nav_settings"
+                style="@style/NavButton"
+                android:text="@string/nav_settings" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="@color/divider" />
+
+        <!-- 콘텐츠 영역 — 런처가 여기에 화면을 붙인다 -->
+        <FrameLayout
+            android:id="@+id/content"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@color/bg_panel" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <!-- ── 하단 액션 바 (56 dp) ──────────────────────────── -->
+    <LinearLayout
+        android:id="@+id/bar_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bar_bottom_height"
+        android:orientation="horizontal"
+        android:background="@color/bg_bar">
+
+        <TextView
+            android:id="@+id/action_back"
+            style="@style/ActionButton"
+            android:text="@string/action_back" />
+
+        <TextView
+            android:id="@+id/action_home"
+            style="@style/ActionButton"
+            android:text="@string/action_home" />
+
+        <TextView
+            android:id="@+id/action_forward"
+            style="@style/ActionButton"
+            android:text="@string/action_forward" />
+    </LinearLayout>
+
+</LinearLayout>
