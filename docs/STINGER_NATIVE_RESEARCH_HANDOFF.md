@@ -2165,3 +2165,443 @@ framework API **사본**이다. `Diagnosis.apk`(`com.lge.ivi.diagnosis` **32클�
 `VEHICLE_FIRMWARE_MODIFICATION=NO_GO` · `K3_TO_DOMESTIC_APPLICABILITY=UNVERIFIED` ·
 `KR_SIGNATURE_TRUST_POLICY=UNKNOWN` · `HYBRID_RESEARCH=PAUSED_WITH_LIMITATIONS` · `B_MIN_12=NOT_AUTHORIZED` ·
 `NAV_1_STATUS=CLOSED_WITH_LIMITATIONS` · **`AUTO_RESUME=NOT_AUTHORIZED`**.
+
+## 2026-12-15 (우선) — ACQ-1 출처 판정 정정
+
+> **본 절이 위 ACQ 절보다 우선한다.** 상세: **`handoff/ACQ-1-CORRECTIONS.md`**.
+
+사용자 확인: K3 이미지 6종은 **공동 연구 중 다른 연구자**가 전달한 자료이며,
+제공자 설명 원문은 **"부팅에 필요한 img emmc 수리에 추정되는 파일"** 이다.
+사용자는 **"upgrade.lgk에서 추출됐다"는 확인을 제시한 바 없다**.
+
+| 근거 범주 | 실제 상태 |
+|---|---|
+| 제공자 직접 설명 | **LGK·추출 언급 없음** |
+| 기존 보고서 기록 | Phase A가 *"생성 절차·원본성 `UNKNOWN`"* 이라 **이미 기록** |
+| 원본 LGK 존재 | **K3 GT LGK 미보유** |
+| 실제 추출 기록 | **없음**(스크립트는 동봉물, 실행 기록 0) |
+| 파일명·구조 추론 | README 서술 + 오프셋 표 + 크기 정합 = **추론** |
+
+```
+K3_IMAGE_PROVIDER           = COLLABORATING_RESEARCHER
+K3_IMAGE_ACQUISITION        = VIA_USER
+K3_IMAGE_INTENDED_PURPOSE   = BOOT_EMMC_REPAIR_SUSPECTED
+K3_IMAGE_ORIGINAL_GENERATION_METHOD = UNKNOWN
+K3_IMAGE_LGK_DERIVATION     = UNVERIFIED
+K3_IMAGE_EMMC_DUMP_ORIGIN   = UNVERIFIED
+K3_IMAGE_OEM_AUTHENTICITY   = UNVERIFIED
+```
+
+**이미지 내부 정적 분석 결과는 전부 유지**된다(ext4·`build.prop`·공유 커널·파일 인벤토리·SHA-256).
+출처 정정은 **생성 방식**에 관한 것이며 **내용 관측**을 무효화하지 않는다.
+단 **진본성 주장 금지**, **`SYST_mod_safe.img`는 제공자 수정본으로 신뢰 불가**.
+
+**우선순위**: **LGK-1(이미지 최초 생성 방식 확인) = 최우선** · PART-1/LOG-1 기존 계획대로 ·
+LGU-1 비교 연구 유지 · **LGK-2는 LGK 파생 관계를 전제하지 않고** 수행.
+**ACQ-2 §6A** 신규 6항목 조사 → Stinger eMMC 수리·`STD5-LGE` 복구·LGE 전장 수리 자료 **전부 `NOT_FOUND_IN_SCOPE`**.
+
+**상태 변경 없음:** `VEHICLE_*` 전부 `NO_GO` · `K3_TO_DOMESTIC_APPLICABILITY=UNVERIFIED` ·
+`KR_SIGNATURE_TRUST_POLICY=UNKNOWN` · `AUTO_RESUME=NOT_AUTHORIZED`.
+
+---
+
+## 2026-12-15 후속 — ACQ-1 최종 정정 · PART-1 · LOG-1 · LGU-1 · LGK-2 · BACKUP-1
+
+**앞 절의 `K3_STINGER_PARTITION_LAYOUT_IDENTICAL=FALSE` 와 `LGE_SPECIFIC_LIKELY`/`LGE_SPECIFIC` 판정은 본 절이 대체한다.**
+
+| 항목 | 정정 |
+|---|---|
+| 파티션 동일성 | **`NOT_ESTABLISHED`** — K3 오프셋 표(컨테이너 계층) ↔ fstab(런타임 마운트 계층)은 **다른 계층** |
+| 명칭 고유성 | **`UNVERIFIED`** — 공개 표준 목록 미발견 ≠ LGE 전속. 안전 슬롯은 **1기기 관측** |
+| ACQ-1 LGK 파생 | `CLAIM=README_DOCUMENTED` / `VERIFICATION=UNVERIFIED` / `METHOD=UNKNOWN` / `AUTHENTICITY=UNVERIFIED` |
+| 추출 수행 | `PERFORMED_BY_PROJECT=FALSE` · `REPRODUCED=FALSE` |
+| K3 GT LGK 보유 | `NOT_FOUND_IN_SEARCHED_SCOPE` (전역 부재 아님) |
+
+### 신규 확정 증거 (이번 세션 최초 확인)
+
+| 항목 | 원문 | 판정 |
+|---|---|---|
+| **SoC** | 커널 `Machine: tcc893x` | **Telechips TCC893x** `CONFIRMED` |
+| 커널 | `Linux 3.1.10-tcc ... 2025-01-14` | `CONFIRMED` |
+| CPU | MIDR `0xC09` | **Cortex-A9** `CONFIRMED` |
+| eMMC | `R1J55A 7.28 GiB` + `boot0/boot1 8.00 MiB` | `CONFIRMED` |
+| 외부 SD | `HDMNS 28.9 GiB` SDHC | `CONFIRMED` |
+| **업데이트 경로** | `LGUInitDecrypt(/sdcard/upgrade.lgk) [0]` | **`CONFIRMED`** |
+| **복호화 함수 호출** | `LGUInitDecrypt` | **호출 사실만 `CONFIRMED`, 키·구조 `UNVERIFIED`** |
+| Recovery 제어 | `set_bootloader_message_block ... (boot-recovery)` on **p9** | `CONFIRMED` |
+| `/misc` 이중 용도 | `load_misc_properties_from_partition: misc.lge.log.*` | `CONFIRMED` |
+| 안전 관련 함수 | `miscsafety_get_fail_part()` | `OBSERVED` (복구 수행 증거 아님) |
+| fstab | 마운트 **20개** + 비마운트 4행 | `CONFIRMED` |
+
+### LGU-1 — 대상 플랫폼 상이 확정 (형식 호환·적용성은 UNVERIFIED)
+
+> **[정정]** `ACQ-1-CORRECTIONS-FINAL.md` §8.3: `LGU_TARGET_PLATFORM_DISTINCT=TRUE`,
+> `LGU_VS_LGK_FORMAT_COMPATIBILITY=UNVERIFIED`, `LGU_DIRECT_TOOL_APPLICABILITY=NOT_ESTABLISHED`.
+
+`lgu-manager`(Python, 라이선스 **미선언**) / `hybootloader`(**MIT**) 모두
+**NXP i.MX6 · Windows CE 7 · `.lgu`(EU20) · Hyundai i20 GB** 대상.
+국내 Stinger는 **TCC893x · Android 4.2.2 · `.lgk`**. → **`LGU_VS_LGK_COMPATIBILITY=NOT_ESTABLISHED`**.
+**형식·키·오프셋을 국내에 이식할 근거 없음.** 방법론(형식 재현 ≠ 실기 안전, bench 우선)만 참고 가치.
+
+### LGK-2 / BACKUP-1
+
+- **LGK-2 `NOT_FOUND_IN_SCOPE`** — **K3 원본 LGK 미보유로 직접 바이너리 비교 불가**.
+  국내 LGK: ext4 magic 26,748 · sparse magic 2 · EOCD/CD 0 (ZIP 아님) · **4 KiB 비정렬**.
+  K3 이미지: 6/8이 4 KiB 정렬, `BIMG`=2 KiB 정렬, **`BOOT`=154,584 B `ANOMALY`** → **32 B 꼬리 모델 미확증·미반증**.
+- **BACKUP-1** — 안전 슬롯 4종·`/ivibackup`: **마운트만 확인**, 사본·복구 용도 **`UNVERIFIED`**.
+
+### 문서 무결성 자기 정정 (중요)
+
+**이전 "승인 원본 무수정" 서술은 ACQ-1/ACQ-2에 대해 부정확했다.**
+
+```
+ACQ_1_MODIFIED_20261215         = TRUE
+ACQ_2_MODIFIED_20261215         = TRUE
+ACQ_1_PRE_EDIT_COPY_EXISTS      = FALSE   (AGENTS §10.1 미이행)
+ACQ_2_PRE_EDIT_COPY_EXISTS      = FALSE
+ACQ_PRE_EDIT_SHA256             = NOT_RECORDED  (초안 기재치는 실측 아님 → 폐기)
+OTHER_APPROVED_ORIGINALS_INTACT = TRUE  (3/3 해시 일치)
+THIS_SESSION_COMMITS            = 0
+HEAD                            = 95f5063 (사용자 커밋 14:57:24)
+```
+
+**상태 변경 없음:** `VEHICLE_ADB_ROOT=NO_GO` · `VEHICLE_APP_INSTALLATION=NO_GO` ·
+`VEHICLE_FIRMWARE_MODIFICATION=NO_GO` · `K3_TO_DOMESTIC_APPLICABILITY=UNVERIFIED` ·
+`KR_SIGNATURE_TRUST_POLICY=UNKNOWN` · `STINGER_SYSTEM_BINARIES=NOT_ACQUIRED` ·
+`HYBRID_RESEARCH=PAUSED_WITH_LIMITATIONS` · `B_MIN_12=NOT_AUTHORIZED` ·
+`NAV_1_STATUS=CLOSED_WITH_LIMITATIONS` · `AUTO_RESUME=NOT_AUTHORIZED`.
+
+**다음:** 사용자 리뷰 대기. **LGK-1 = `CLOSED_WITH_LIMITATIONS`** (원본 LGK·추출 기록·제공자 신규 설명 확보 시 재개 검토).
+
+---
+
+## 2026-12-15 (후속2) — ACQ §3~§7 정정: 통계 하향 · 인벤토리 · Baseline 검증 · K3 업데이트 평가
+
+**사용자 `APPROVED_WITH_MINOR_CORRECTIONS` §3~§7 반영.** 상세: `handoff/ACQ-1-CORRECTIONS-FINAL.md` §8 ·
+`handoff/INV-1-RESULT.md` · `handoff/BASE-1-RESULT.md` · `handoff/UPD-1-RESULT.md`.
+
+### §3 하향 판정
+
+| 항목 | 정정 | 근거 |
+|---|---|---|
+| `KR_LGK_CONTAINS_EXT4_IMAGES` | **`UNVERIFIED`** (기존 `STRONG_INDICATOR`) | 기대 26,570.04 / 관측 26,748 / σ 163.00 / **z=+1.09** — 랜덤과 구분 불가 |
+| `KR_LGK_CONTAINS_ANDROID_SPARSE` | **`UNVERIFIED`** | λ=0.4054, **P(X≥2)=6.30%**, 오프셋 4 KiB 비정렬 |
+| `KR_LGK_ENCRYPTION_STATUS` | **`UNVERIFIED`** | — |
+| `LGU_TARGET_PLATFORM_DISTINCT` | **`TRUE`** | 대상 상이 확정 |
+| `LGU_VS_LGK_FORMAT_COMPATIBILITY` | **`UNVERIFIED`** | 형식 대조 미수행 |
+| `LGU_DIRECT_TOOL_APPLICABILITY` | **`NOT_ESTABLISHED`** | — |
+| `LOG_1_UPDATER_IDS_MATCH_FSTAB` / `LOG_1_SAFE_SLOTS_ARE_UPDATE_TARGETS` | **`UNVERIFIED`** | 숫자 일치 ≠ 대응 |
+
+### 신규 확정 증거 — 원문 재확인
+
+| 항목 | 원문 | 판정 |
+|---|---|---|
+| **2 CPU** | `Brought up 2 CPUs` | `CONFIRMED` — **커널이 기동한 CPU 수의 직접 증거**. 전체 물리 코어 수는 별도 근거 없이 확정 안 함 |
+| **boot0/boot1 각 8.00 MiB** | `mmcblk0boot0 ... partition 1 8.00 MiB` / `boot1 ... partition 2 8.00 MiB` | **개별 8 MiB (합계 16 MiB)** |
+| framebuffer | `framebuffer_800x480_32bpp` | `CONFIRMED` |
+| SoC/CPU/커널 | `tcc893x` / MIDR `0xC09`(Cortex-A9) / `Linux 3.1.10-tcc` 2025-01-14 | `CONFIRMED` |
+| 커널 보고 메모리 | `Memory: 32MB 1667MB = 1699MB total` | `CONFIRMED` (물리 RAM 아님) |
+
+**미확정**: 물리 RAM · SoC 서브모델 · CPU ABI · 정상 부팅 런타임 Android 버전. AVD/QEMU 설정값
+(`800×480`/`cortex-a9`)은 실차 근거가 아니며 **커널 로그 원문 라인만** 인용한다.
+
+### INV-1 인벤토리
+
+- 국내 updater 바이너리 **`NOT_ACQUIRED`**; `HKMC_SwUpdate` count **0**(`scan48_component_identifiers.json`).
+- K3 `TelechipsSystemUpdater` 12,017 B / `UpgradeCheckBox.apk` 234,211 B = **`INVENTORY_CONFIRMED`**(목록만, 실제 바이너리 미확인; 기능·역할 `UNVERIFIED`).
+- K3 인벤토리 추가 존재: `upgrade_parser` 83,312 B · `confirm_upgrade` 98 B · `updatesplash` 9,464 B · `recovery-resource.dat` 1,390,187 B = **`INVENTORY_CONFIRMED`**.
+- `upstream/android_kernel_kia_tcc893x` = Linux 3.1.10(소스 트리; 바이너리 동일성 아님).
+- `upstream/hyundai-igas-firmware-tools/hyundai_crack.py` = **키 복구 공격 도구 — 존재만 기록, 분석·실행 금지**.
+
+### UPD-1 (§6·§7)
+
+- K3 자산 **로컬 부재**(`stock_raw/` 0 B, `selected/`·`deodex-container/`·`jadx-container/` 파일 0건,
+  `modded_fixed/` = `SNAP_zero_8k.bin` 8,192 B), `mac-removal-log.json`은 원격 검증 후 로컬 제거 기록.
+  `K3_LOCAL_AVAILABILITY=REMOTE_ONLY`(BC250), `~/.ssh/config`에 `bc250` 별칭 없음.
+- **§6 = `BLOCKED_BY_REMOTE_ACCESS`** (`K3_SYSTEM_IMAGE_PREVIOUSLY_ACQUIRED=TRUE`, `LOCAL_COPY=REMOVED`,
+  `REMOTE_CURRENT_STATUS=UNVERIFIED`, `BC250_ACCESS=UNRESOLVED_FROM_CURRENT_ENV`, `UPD_1_INVENTORY_STATUS=COMPLETED`,
+  `UPD_1_BINARY_ANALYSIS_STATUS=NOT_PERFORMED`, `TECHNICAL_IMPOSSIBILITY=NOT_ESTABLISHED`).
+- **§7 동일성 6계층**: 동일 이름 `TRUE` · 유사 역할 `UNVERIFIED` · 동일 구현 `UNVERIFIED` ·
+  동일 바이너리 `NOT_ESTABLISHED` · 플랫폼 계열 관측 일치 `TRUE` · 국내 적용성 `UNVERIFIED`.
+- **LGK-3B 비교 입력 목록** 작성(UPD-1 §4) — **착수 안 함**.
+
+**상태 변경 없음**: `VEHICLE_ADB_ROOT=NO_GO` · `VEHICLE_APP_INSTALLATION=NO_GO` ·
+`VEHICLE_FIRMWARE_MODIFICATION=NO_GO` · `K3_TO_DOMESTIC_APPLICABILITY=UNVERIFIED` ·
+`KR_SIGNATURE_TRUST_POLICY=UNKNOWN` · `STINGER_SYSTEM_BINARIES=NOT_ACQUIRED` ·
+`HYBRID_RESEARCH=PAUSED_WITH_LIMITATIONS` · `B_MIN_12=NOT_AUTHORIZED` ·
+`LGK_1_STATUS=CLOSED_WITH_LIMITATIONS` · `LGU_1_STATUS=CLOSED_WITH_LIMITATIONS` ·
+**`AUTO_RESUME=NOT_AUTHORIZED`**.
+
+### ACQ 후속 승인 리뷰 정정 (2026-12-15, APPROVED_WITH_MINOR_CORRECTIONS)
+
+상세는 `handoff/BASE-1-RESULT.md` §7, `handoff/INV-1-RESULT.md` §8, `handoff/UPD-1-RESULT.md` §4.2 참조.
+
+- `Brought up 2 CPUs` = **커널이 기동한 CPU 수의 직접 증거**(전체 물리 코어 수 확정 안 함). `L2 512 KiB = PREVIOUSLY_DOCUMENTED_NOT_REVERIFIED`.
+- 6개 updater 구성 요소(`TelechipsSystemUpdater`·`UpgradeCheckBox`·`upgrade_parser`·`confirm_upgrade`·`updatesplash`·`recovery-resource.dat`) = **`INVENTORY_CONFIRMED`**(실제 바이너리 미확인). 파일명만으로 기능·LGK 처리 역할 확정 안 함.
+- `K3_SYSTEM_IMAGE_PREVIOUSLY_ACQUIRED=TRUE` · `LOCAL_COPY=REMOVED` · `REMOTE_CURRENT_STATUS=UNVERIFIED` · `BC250_ACCESS=UNRESOLVED_FROM_CURRENT_ENV` · `UPD_1_INVENTORY_STATUS=COMPLETED` · `UPD_1_BINARY_ANALYSIS_STATUS=NOT_PERFORMED` · `UPD_1_STATUS=BLOCKED_BY_REMOTE_ACCESS` · `TECHNICAL_IMPOSSIBILITY=NOT_ESTABLISHED`.
+- **Codex `LGK-RESEARCH-AUDIT` 결과 확보 전 UPD-1 추가 분석 보류**. BC250 접속 설정 임의 변경 안 함.
+
+### LGK-3B — K3 공식 패키지 출처 비교·UPD-1 재개 (2026-12-15)
+
+상세: `handoff/LGK-3B-RESULT.md`(승인 §11 질문 8/8) · 해시: `handoff/LGK-3B-SHA256.txt`.
+
+- **확보 경위**: 공식 Navigation Updater 261.124.0.217(KR/KM)로 2026-12-15 22:20:39~22:23:56 KST에
+  `BD.KOR.SOP.061.250114.STD_H`(map 24147, mcode 1422) 다운로드 완료(`SCENE_UPDATE_DOWNLOAD_COMPLETE`).
+  1,811,654,349 B / SHA-256 `98fdf141…c984fd`.
+- **동일성 수준**: 연구자 v5 기록과 **크기·CRC32·MD5 3종 동시 일치** → 강한 보조 증거.
+  `K3_LGK_ORIGINAL_IDENTITY=UNVERIFIED` 유지(자체 계산 ≠ 제조사 진본 인증).
+- **Stinger 대조**: SHA-256 `7ebbbec9…e1b76b1` / CRC 292743048 / `.ver` 2행이 모두 자체 계산과 일치.
+  양측 `size−0x804`에 `TER`, 동일 `.ver` 문법 → **구조 계열 일치 관측**, 내부 형식 동일성 `UNVERIFIED`.
+- **K3 이미지 관계**: 6종 **전부** 해시 재계산·기록값 일치(5종 `stock_raw/`, `SYST`는 상위 경로 사본에서 `a3af1865…4fc0c8` 재확인).
+  신규 LGK 내 이미지 해시 평문 0건(음성). 독립 추출 기록 없음 → `K3_IMAGE_LGK_DERIVATION_VERIFICATION=UNVERIFIED`.
+- **UPD-1 재개**: `BC250_ACCESS=CONFIRMED_USABLE_VIA_EXISTING_KEY` · 6종 구성요소 읽기 전용 추출·일반 정적 분석 ·
+  `UPD_1_STATUS=REOPENED_AND_SECTION6_ANALYZED_LIMITED` · `K3_UPDATER_INTERNAL_ARCHITECTURE=PARTIALLY_EVALUATED`.
+  `K3_SYSTEM_IMAGE_LOCAL_COPY=REMOVED` 유지(Mac 사본 여전히 없음).
+- **정정**: UPD-1 §3의 "`LGUInitDecrypt`가 K3 README에 존재"는 오기. README에 LGU 문자열 없음.
+  K3측 근거는 `upgrade_parser`의 `LGUDecryptData`·`LGUCheckHash`·`LGUReleaseDecrypt`이며
+  정확한 토큰 `LGUInitDecrypt`는 K3 바이너리 5종 0건 → `K3_UPDATE_SAME_NAME_OVERLAP=PARTIAL`.
+  `K3_UPDATE_SAME_ROLE`·`SAME_IMPLEMENTATION`=`UNVERIFIED`, `SAME_BINARY`=`NOT_ESTABLISHED` 유지.
+- **상태 유지**: `K3_TO_DOMESTIC_APPLICABILITY=UNVERIFIED` · `KR_SIGNATURE_TRUST_POLICY=UNKNOWN` ·
+  `STINGER_SYSTEM_BINARIES=NOT_ACQUIRED` · 실차 3종 `NO_GO` · `LGK_1=LGU_1=CLOSED_WITH_LIMITATIONS` ·
+  `B_MIN_12=NOT_AUTHORIZED` · **`AUTO_RESUME=NOT_AUTHORIZED`**.
+
+## 2026-12-16 후속 — UPD-1 §2·§4·§5 재개 (MD5 전제 확정 · LGU 명칭 등급 분리 · updater 아키텍처)
+
+상세: `handoff/UPD-1-RESULT.md` §9(추가 판정, §1~§8 원문 보존) · 해시: `handoff/LGK-3B-SHA256.txt` §6.1.
+
+- **§2 전제 PROVEN**: 연구자 기록 MD5 `a6c4b58cb6ae970578d868d74260e0ec` = **`upgrade.lgk` 전체 파일** MD5.
+  좁은 후보(`.ver` `4d27c866…`, body `1c9058c0…`, trailer `6aba1c93…`)는 **불일치**.
+  `K3_LGK_MD5_TARGET=WHOLE_FILE` · `K3_LGK_MD5_SCOPE_AMBIGUITY=RESOLVED`.
+  v5가 `.ver` CRC32 행에 MD5를 병기해 생긴 모호성은 **계산으로 해소**됐다(`.ver`에 MD5 필드 없음, v4 스크립트는 CRC32/FNV-1a만).
+- **동일성 5판정 변경 없음**: `K3_LGK_ORIGINAL_IDENTITY=STRONGLY_SUPPORTED` · `BYTEWISE=UNVERIFIED` ·
+  `IMAGE_LGK_DERIVATION=UNVERIFIED` · `EXTRACTION_INDEPENDENTLY_REPRODUCED=FALSE` · `APPLICABILITY=UNVERIFIED`.
+- **§4 명칭 등급 분리**: `upgrade_parser`는 **stripped**(`.symtab`/`.dynsym`에 `LGU`·`lpr1_*` **0건**).
+  K3측 `LGUDecryptData`·`LGUFileSeek`·`LGUReleaseDecrypt`·`LGUCheckHash`는 `posixfs_*`/`lpr1_*` **로그용 문자열 리터럴**이며
+  정의 심볼도 외부 참조 심볼도 아니다 → `K3_LGU_NAME_EVIDENCE_CLASS=STRING_LITERAL`.
+  국내측 `LGUInitDecrypt`는 **로그 관측**에 한정. **명칭 공통성 ≠ 동일 구현**.
+  `K3_UPDATE_SAME_NAME_OVERLAP=PARTIAL`(§8.3 정정 유지) · `K3_UPDATE_SAME_LGU_SYMBOL=FALSE`.
+- **★ §5 신규 — 진단 함수 계열 일치**: 국내 `upgrade.log`의 `miscpartition_refresh`·`miscpartition_getfilename`·
+  `lpr1_makefilepath`가 K3 `upgrade_parser`에 **동일 철자로 존재**하고, 로그 규약 `[함수명][소스행번호]`도 공통이다.
+  `KR_K3_SHARED_FUNCTION_FAMILY=STRONG` · `KR_K3_SHARED_LOG_CONVENTION=VERIFIED` ·
+  **`KR_K3_SHARED_IMPLEMENTATION=UNVERIFIED`**(바이트·제어흐름 동일성 증거 없음).
+- **범위 축소 발견**: `TER`·`UPGRADET`·`0x804`가 5종 바이너리 **전부 0건**
+  (`UpgradeCheckBox.odex` 1건은 `UPDATE_CENTER_RESPONSE` 내부 부분문자열 **오탐**) →
+  **LGK 컨테이너 말미 파싱은 `upgrade_parser`에 없다.** "파티션 이미지 파서" 판정은 유지되고 범위만 좁아졌다.
+- **CRC 필드 확정**: `.ver` = `dir|file|index|crc|size|flag`, 4번째 열은 **스트리밍 CRC32 signed 32-bit**(4/4 MATCH).
+  355항목 전원 디스크 크기 일치, `HKMC_Navi_LCN.apk`의 크기 0은 **설계상 0바이트**(손상 아님).
+- **상태**: `UPD_1_STATUS=IN_PROGRESS` · `BC250_ACCESS=AVAILABLE_VERIFIED` · `UPD_1_REMOTE_ACCESS_BLOCKER=RESOLVED` ·
+  `UPD_1_INVENTORY_STATUS=COMPLETED` · `UPD_1_BINARY_ANALYSIS_STATUS=PARTIALLY_COMPLETED`.
+- **제약·유지**: ARM 디스어셈블러 부재(`objdump` ARM 미지원·`eu-objdump` 실패·`capstone` 없음) →
+  **명령어 수준 분석 미수행**. TSU·UCB 핵심 클래스 2종 baksmali 실패(14 중 12) → 메서드·문자열 근거 한정.
+  `K3_SYSTEM_IMAGE_LOCAL_COPY=REMOVED` 유지(BC250 임시 추출만, Mac 보존 0). 실차 3종 `NO_GO` ·
+  `K3_TO_DOMESTIC_APPLICABILITY=UNVERIFIED` · `KR_SIGNATURE_TRUST_POLICY=UNKNOWN` · `AUTO_RESUME=NOT_AUTHORIZED` **유지**.
+
+## 2026-12-16 UPD-1 §9 정정 + ARM 정적 분석 (리뷰 반영, EXP-20261216-UPD1-S9)
+
+상세: `handoff/UPD-1-RESULT.md` **§9A**(부기, §1~§9 원문 보존). 핵심 상태만 기록한다.
+
+- **정정 1 — 말미 처리 철회**: 직전 회차의 "LGK 말미 파싱은 `upgrade_parser`에 없다"를 **철회**.
+  `TER`/`UPGRADET`/`0x804` **표현 미발견 ≠ 기능 부재**(크기 산술·시크 오프셋으로도 처리 가능).
+  `UPGRADE_PARSER_TRAILER_HANDLING=UNVERIFIED` · `LGK_TRAILER_HANDLER=UNKNOWN` · `ALTERNATIVE_TRAILER_HANDLER=HYPOTHESIS`.
+- **정정 2 — 함수 인벤토리**: `lpr1_` 고유 철자는 **34종**(직전 35는 오기). 이는 **로그 문자열 기반 계수**이며
+  함수 개수가 아니다 → `UPGRADE_PARSER_LOG_FUNCTION_NAME_COUNT=34` · `ACTUAL_FUNCTION_COUNT=UNKNOWN`.
+  Ghidra 자동 분할 `FUN_` **142개**는 **원본 함수 수가 아니다**.
+- **정정 3 — 0바이트 APK**: 선언 0 = 디스크 0(**일치**)이나 **설계 의도는 미확정** →
+  `ZERO_BYTE_APK_MANIFEST_SIZE_MATCH=TRUE` · `ZERO_BYTE_APK_DESIGN_INTENT=UNVERIFIED`(CRC 0이라 검증 불가).
+- **정정 4 — 국내 적용성**: `K3_KR_UPDATER_LOG_TOKEN_OVERLAP=CONFIRMED` · `LOG_FORMAT_OVERLAP=CONFIRMED` ·
+  `COMMON_CODE_LINEAGE=SUPPORTED`이나 **`IMPLEMENTATION_IDENTITY`·`BINARY_IDENTITY=UNVERIFIED`**.
+  **국내 updater 확보에 실차 접근이 필수라는 결론은 적용하지 않는다**(별도 경로 가능성 미조사).
+- **★ ARM 분석 환경 해소**: 기존 **Ghidra 12.2**(Mac·BC250, ARM `.sla` 16종) + **Temurin JDK 25**로
+  ARMv7 headless 분석 성공. **신규 설치·다운로드 0** → `UPD_1_ARM_ANALYSIS_ENV=AVAILABLE` ·
+  `UPD_1_ARM_TOOL_BLOCKER=RESOLVED`. (`objdump`는 BC250에서도 ARM 미지원 → Ghidra가 유일 경로)
+- **`upgrade_parser` 구조(신규)**: **ELF32 ARM EABI5 PIE**, GCC `4.6.x-google`, **Full RELRO + BIND_NOW**, 비실행 스택.
+  의존 **libc/libstdc++/libm** 3종, **`liblog.so` 없음** → logcat 아닌 자체 로그 경로.
+  **stripped**(`lpr1_`·`miscpartition_`·`posixfs_`·`LGU` 심볼 **각 0건**). 문자열 2,137행 중 **코드 참조 805건**
+  → 로그 리터럴은 죽은 문자열이 아니나, **같은 이름의 함수에 있다는 뜻은 아니다**.
+- **★ 역할 분담 정정(신규)**: **`UpgradeCheckBox`(`com.lge.upgrade`)가 `upgrade.lgk`·`upgrade_parser`를 다루는 주체**
+  (`Runtime.exec`/`getRuntime`/`waitFor` 보유)이며, **`TelechipsSystemUpdater`는 `update.zip`·`RecoverySystem.installPackage`
+  계통**으로 **LGK 계열 문자열이 없다** → **두 파이프라인이 분리**되어 있다(직전 회차는 한 표에 병기했다).
+  `confirm_upgrade`(98 B 셸) = `am broadcast -a com.lge.action.UPGRADE_STATE_CHANGED com.lge.upgrade`.
+  TSU·UCB 모두 **`android.uid.system`** · 동일 빌드 문자열 · **minSdk/targetSdk 17/17**.
+- **미달 1건(정직 기록)**: 디컴파일 C 의사코드는 **생성하지 않았다**(함수 경계·호출관계·문자열 참조까지).
+  → `UPGRADE_PARSER_CONTROL_FLOW=PARTIALLY_RESOLVED`(VERIFIED 아님). 분기 조건·소스 함수 대응 **미확정**.
+- **상태**: `UPD_1_STATUS=IN_PROGRESS` · `UPD_1_BINARY_ANALYSIS_STATUS=IMPROVED` ·
+  `K3_UPDATER_INTERNAL_ARCHITECTURE=PARTIALLY_EVALUATED`.
+- **유지**: `K3_SYSTEM_IMAGE_LOCAL_COPY=REMOVED`(BC250 임시만, Mac 보존 0) · `STINGER_SYSTEM_BINARIES=NOT_ACQUIRED` ·
+  `K3_TO_DOMESTIC_APPLICABILITY=UNVERIFIED` · `KR_SIGNATURE_TRUST_POLICY=UNKNOWN` · `B_MIN_12=NOT_AUTHORIZED` ·
+  실차 3종 `NO_GO` · `AUTO_RESUME=NOT_AUTHORIZED` **변경 없음**. 복호화·키 추출·우회·수정 **0건**.
+
+## 2026-12-16 UPD-1 §9B — DEX 메서드 수준 복원 + §2 정정 5건
+
+상세: `handoff/UPD-1-RESULT.md` **§9B**(부기, §1~§9A 원문 보존). 해시: `handoff/LGK-3B-SHA256.txt` §6.3.
+
+- **★ 차단 원인 정정**: `UpgradeCheckBox.apk`·`TelechipsSystemUpdater.apk`에 **`classes.dex`가 없다**.
+  코드는 **짝 `.odex`** 에 있다 → §9A의 "baksmali 실패"는 **도구 문제가 아니라 입력 결손**이었다.
+- **해소(신규 설치·다운로드 0)**: ODEX `dex_offset=0x28` 구간을 `dd`로 캐빙 → **Ghidra 12.2 내장 DEX 로더**
+  (`Dalvik:LE:32:DEX_KitKat`). `.odex` 직접 import는 실패, 캐빙한 `.dex`는 성공.
+- **★ 메서드 수준 복원**: UCB **클래스 40 / 메서드 288**, TSU **클래스 28 / 메서드 94**.
+  `UpgradeChecker.onCreate/onBind/onDestroy`, `SystemUpdateService.rebootAndUpdate/getUpdateFileURL/
+  getUpdateVersion/getInstallFile`을 **정의 수준에서 확인** → "메서드 수준 미확정" **해소**.
+- **정정 §2.2**: `805`는 **정의된 문자열 데이터 항목 수**(`strAddrSet.size()`)이며 **XREF가 아니다**.
+  `ptr_` 라벨은 **17종**뿐 → `STRING_CODE_REFERENCES=RESTATED`, 런타임 도달성은 여전히 `UNVERIFIED`.
+- **정정 §2.3**: 양방향 배타 확인(UCB: `upgrade.lgk` 1 / `update.zip` 0 · TSU: `upgrade.lgk` 0 /
+  `update.zip` 6 + `RecoverySystem.installPackage`) → `UPDATE_PIPELINE_COMPLETE_INDEPENDENCE=SUPPORTED`.
+- **정정 §2.4**: `android.uid.system`은 **선언**이며 **실제 UID·서명 적합성·런타임 부여는 `UNVERIFIED`**.
+- **정정 §2.1**: 로그 경로 실체 **`/ivibackup/recovery/upgrade.log`**(`UPGRADE_LOGFILE`).
+- **정정 §2.5**: **미달 1건(디컴파일) 유지** — 헤드리스 안전 내장 스크립트 미확정 → `NOT_PERFORMED`.
+- **하향**: UCB `Runtime.exec` 참조는 있으나 **경로 문자열 부재** → "파서 exec"는 `HYPOTHESIS`.
+- **유지**: `RUNTIME_REACHABILITY=UNVERIFIED` · `KR_SIGNATURE_TRUST_POLICY=UNKNOWN` ·
+  `K3_TO_DOMESTIC_APPLICABILITY=UNVERIFIED` · `K3_SYSTEM_IMAGE_LOCAL_COPY=REMOVED` · 실차 3종 `NO_GO` ·
+  `AUTO_RESUME=NOT_AUTHORIZED` **변경 없음**. 복호화·키 추출·우회·수정·실행 **0건**.
+
+## 2026-12-16 UPD-1 §9C — 리뷰 반영 필수 정정 + 종료 제안
+
+상세: `handoff/UPD-1-RESULT.md` **§9C**(부기, §1~§9B 원문 보존).
+
+- **§2.1 하향**: `PREVIOUS_BAKSMALI_FAILURE_CAUSE=UNVERIFIED`. 원 실행 명령·오류 로그가 남아 있지 않아
+  §9B의 "입력 결손이 원인"은 **철회**. `classes.dex` 부재는 **사실로 유지**하되 **실패 원인과 분리**한다.
+- **§2.2 하향**: `805`=`DEFINED_STRING_DATA_COUNT` · `17`=`PTR_LABEL_COUNT` ·
+  **`TOTAL_CODE_XREF_COUNT=UNVERIFIED`**. 805를 XREF로 쓴 **5개 지점을 열거**하고 §9C.2로 대체.
+- **§2.3 하향**: 계통별 연관은 `STATICALLY_SUPPORTED`이나 **`UPDATE_PIPELINE_MUTUAL_EXCLUSIVITY=UNVERIFIED`**
+  (문자열 0건은 동적 조립·공용 헬퍼·위임을 배제하지 못함).
+- **§2.4 분리**: 로그 경로는 **리터럴만 `VERIFIED`**, 코드 참조·런타임 기록은 `UNVERIFIED`.
+  **국내 동일 동작 미확정**(`K3_TO_DOMESTIC_APPLICABILITY=UNVERIFIED`).
+- **§3 파서**: `dxclass.py` **보존**하되 **개별 승인 없이 생성**됐음을 명시하고, 출력은
+  **`PARSER_DERIVED`**(완전한 의미 분석 아님)로 등급 하향. 추가 파서·Ghidra 스크립트 개발 **중단**.
+- **§4 제한적 연구(기존 산출물 재집계만, 신규 실행 0)**: UCB=매체 이벤트 구동+브로드캐스트(16 액션),
+  TSU=바인더+Activity 4종+`ISystemUpdateCallback`. `UpgradeStateManager`·`IviFastbootManager.closeBootLogo`·
+  `ro.lge.sw_version`/`misc.version.*` vs 원격 응답 · UCB 백업/복구 어휘 존재(TSU 0건) · **UCB `com.lge.ivi.*` 5종 의존**.
+- **§5 종료 제안**: **`UPD-1 = CLOSED_WITH_LIMITATIONS`**. 5문항은 전건 응답했으나 **핵심 목표
+  (`KR_APK_INSTALL_PATH`·`KR_SIGNATURE_TRUST_POLICY`·`KR_ADB_ACCESS_POLICY`·`KR_APPLICATION_LAUNCH_PATH`)** 에
+  **기여 없음**이고, 남은 미확정은 **디컴파일·재캐빙**을 요구하는데 둘 다 **미승인**이다.
+- **유지**: `STINGER_SYSTEM_BINARIES=NOT_ACQUIRED` · `KR_SIGNATURE_TRUST_POLICY=UNKNOWN` ·
+  `K3_TO_DOMESTIC_APPLICABILITY=UNVERIFIED` · `HYBRID_RESEARCH=PAUSED_WITH_LIMITATIONS` · 실차 3종 `NO_GO` ·
+  `AUTO_RESUME=NOT_AUTHORIZED` **변경 없음**. 신규 다운로드·설치·개발·추출·복호화·실행·commit **0건**.
+
+## 2026-12-16 연구 방향 전환 — UPD-1 종료 · QEMU/K3 GT 재개
+
+상세: `handoff/QEMU-RESUME-PLAN.md`. `UPD_1_STATUS=CLOSED_WITH_LIMITATIONS` **확정**(§9D 미수행).
+
+- **UPD-1 종료**: §9C 승인으로 종료. **추가 분석·§9D 미수행**. 프로젝트 전체는 **계속**.
+- **B-MIN-10/11 재평가(핵심)**: 두 회차 실패는 **K3 구동 불가의 근거가 아니다**.
+  - B-MIN-10 = **`EXTRA_QEMU_ARGS` 누락** → `-cpu cortex-a8` 절 부재 → `Uncompressing Linux` **967회** 루프.
+  - B-MIN-11 = **`IMG_DIR` 미설정** → AOSP `default/armeabi-v7a`로 **대체 실행**
+    (`system.img`·`ramdisk`·`partition size`·`target_product` 전부 불일치 → **B-MIN-2와 비교 불가**).
+  - 두 회차 모두 **설정·하네스 축**이며 기술적 불가가 아니다.
+- **기술적 불가로 입증된 것(좁다)**: QEMU 공식 ARM machine에 TCC893x **없음**(N-11) ·
+  mainline `mach-tcc8k` **부재** · TCG **속도 한계**(Guest 270 s 필요).
+  **그 외 항목은 "불가"로 입증되지 않았다.**
+- **두 기준선 구분**: AM3/V-1R(Generic API17, `system_server` **정상**) ↔
+  B-MIN-2(Hybrid K3 OEM `SYST`, **zygote까지**·`system_server` **미기동**). 서로 대체하지 않는다.
+- **Track A 우선**: 병목은 **VM2**(`system_server`)이며 원인은 `surfaceflinger` SIGSEGV(pid 53).
+  `SURFACEFLINGER_CRASH_CAUSE=UNVERIFIED` — **그래픽 백엔드 부재 가설은 반증 방향**(B-MIN-3).
+- **Track B 종료(평가만)**: `qemu-11.1.3-tcc893x`의 `hw/arm/tcc893x_stinger_research.c`는
+  **155줄 연구용 스텁**(Cortex-A9/64 MiB/MMIO marker·exit), **미빌드** → **Android 부팅 불가**.
+  `NEW_QEMU_IMPLEMENTATION=NOT_APPROVED` **유지**.
+- **★ 원본 보호**: B-MIN-2 `images/system.img` = `SYST_stock.img` **hardlink**(inode `1007561`, mode 400)
+  → **in-place 쓰기 시 동결 원본 손상**. 실행마다 **사본 필수**.
+- **`SYST_mod_safe.img`(`35f086f5…`) 사용 금지** — 서명 검증 우회(`compareSignatures`)·Engineering Mode·
+  ADB 활성 패치 포함 → §7 금지 항목. 분석 대상으로도 쓰지 않는다.
+- **하네스 결손 7건**(D1~D5 + `BASELINE_IMG_PREFLIGHT` 부재) 미수정 → **거짓 양성 재발 위험**.
+- **보존 확인**: K3 원본 6종 전부 · 하네스 v11.6 `766a8f97…`/v11.7 `627f67d1…` **실물 해시 일치** ·
+  emulator 25.2.5.0 `3cb37877…`. BC250 여유 **303 GiB**, 1회 작업 **≈2.8 GiB**.
+- **승인 요청**: **A-1**(하네스 보수 + VM1 재현, Guest 1회) · A-2(OEM 파일 사본 편집) · A-3(하네스 수정).
+- **유지**: `STINGER_SYSTEM_BINARIES=NOT_ACQUIRED` · `K3_TO_DOMESTIC_APPLICABILITY=UNVERIFIED` ·
+  `KR_SIGNATURE_TRUST_POLICY=UNKNOWN` · `HYBRID_RESEARCH=PAUSED_WITH_LIMITATIONS` · 실차 3종 `NO_GO` ·
+  `AUTO_RESUME=NOT_AUTHORIZED`. **Guest 0회** · 다운로드 0 · 비용 0 · commit 0.
+
+### B-MIN-12 — VM1 재현 실행 (2026-12-16, Guest 1회·A-1 승인)
+
+**VM1 = SUCCESS.** 승인 §7 정의(실제 K3 `/system` 마운트 **AND** Guest Shell 접근)를 충족.
+`VM1_SYSTEM_MOUNTED=YES` · `VM1_GUEST_SHELL=RESPONSIVE` · `VM1_RESULT=SUCCESS`.
+마운트 `/dev/block/mtdblock0 /system ext4 ro,relatime,data=ordered` · shell `uid=0(root)`.
+
+- **실제 K3 이미지 사용 확인**: `system.img` `a3af1865…` (676,331,520 B) · nand `size=0x28500000` ·
+  fingerprint `LGE/koecn/koecn:4.2.2/JDQ39/user.kim.eungyeong.20250114.112917:user/release-keys` ·
+  `ls /system/app`에서 `AutoTool.apk` 등 OEM 앱 확인. **AOSP 기본 이미지 대체 아님.**
+- **게이트 4/4 실제 검증 PASS** — `BASELINE_IMG_PREFLIGHT=PASS`, `BASELINE_ARGV_CHECK=YES`,
+  `ORIGINAL_IMAGE_PROTECTION=PASS`, `GUEST_ISOLATION_PREFLIGHT=PASS`.
+  **부정 시험 4건**(IMG_DIR 미설정 / 위조 system.img / EXTRA_QEMU_ARGS 미설정 / hardlink) 모두
+  **rc=40으로 Guest 실행 전 차단**됨을 사전에 증명했다.
+- **A-3 실질 내역**: 이 계보(b-min-2)에는 **D1(`record_pid`)·D3(`G5_staged`)·D4(`G6_guest_sha_lines`)·D5(S1)가
+  존재하지 않았고** D2는 이미 수정되어 있었다 → 신규 구현은 **G1(`BASELINE_IMG_PREFLIGHT`)과 `IMG_DIR` AOSP
+  폴백 제거(L73)** 뿐이다. 계획서의 "결손 7건" 계상은 **정정**한다. 추가로 VM1 증거 블록
+  (`/system` 마운트 출처·OEM 식별자)을 **D 블록 앞에** 삽입했다(D 블록은 SF crash loop에서 멈춘다).
+- **실패는 동일 재현(결정론적)**: SF 54회·media 54회 crash, **0.20회/초 = B-MIN-2와 완전 일치**.
+  `waitpid status = 0x0000000b` → **SF와 media의 SIGSEGV가 실측으로 확정**되었다(기존 추정 → 실측).
+  두 프로세스가 **항상 1:1로 동반 사망**. `system_server=0`, `Zygote running`,
+  `B_sys_boot_completed=<empty>`. logcat은 3줄에서 `read: unexpected length. Expected 38, got 30`으로 끊겨
+  **프레임워크 내부 로그는 획득 불가**.
+- **자원·보존**: 실사용 **2.8 GiB**(4 GiB 상한 목표 준수, 샘플링 감시) · run1 100 MiB ·
+  BC250 171G 사용/303G 여유 **실행 전후 동일** · 잔존 프로세스/마운트 **0** ·
+  동결 원본 6종 SHA-256 **before≡after** · `stock_mode_after=400` · `INPUT_HASHES_MATCH` ·
+  `TIME_CAP_REACHED_BY_TIMEOUT`(rc=10) · **자동 재시도 0** · **commit/push 0** · 다운로드/비용 0.
+- **자체 결손 1건(정직 기록)**: 최초 보고에서 `VM1_OEM_PRODUCT=NO`가 출력되었으나 이는 **게이트 awk의
+  파싱 오류**(`getprop`는 값을 값만 출력)였다. 원 증거는 정상이며 **VM1 판정에는 영향 없음**
+  (성공 조건은 마운트 + shell). 파서는 **미수정** — 차기 실행에서 고칠 필요가 있다.
+- **미검증 유지**: `SURFACEFLINGER_CRASH_CAUSE=UNVERIFIED` · `SYSTEM_SERVER_FAILURE_CAUSE=UNVERIFIED` ·
+  Hybrid `system_server` 실현성 · OEM toolbox 구성 · `K3_TO_DOMESTIC_APPLICABILITY=UNVERIFIED`.
+  `TECHNICAL_IMPOSSIBILITY=NOT_ESTABLISHED` · `TCC893X_NATIVE_EMULATION=NOT_IMPLEMENTED`.
+- **유지**: `VEHICLE_ADB_ROOT`/`APP_INSTALLATION`/`FIRMWARE_MODIFICATION=NO_GO` ·
+  `TRACK_B_IMPLEMENTATION=NOT_APPROVED` · `UPD_1_STATUS=CLOSED_WITH_LIMITATIONS` ·
+  `AUTO_RESUME=NOT_AUTHORIZED` · `SYST_mod_safe.img` **미사용** · 서명검증 무력화·인증정보 추출 **0건**.
+- **다음**: A-2 승인 요청(SF 단일 원인 격리, `egl.cfg`/EGL 레이아웃) → SF 원인 확정 후 VM2.
+  상세는 Git 제외 `handoff/B-MIN12-RESULT.md`.
+
+### B-MIN-13 — SF 초기화 크래시 원인 규명 (2026-12-16, Guest 0회·정적 전용)
+
+**Guest 실행 0회.** 이미지 사본 편집은 A-2 대상이므로 **실행하지 않았다.**
+상세는 Git 제외 `handoff/B-MIN-13-RESULT.md`.
+
+**⚠ 먼저 정정 — 인수인계된 톰스톤은 B-MIN-12 산출물이다**
+
+`tombstones/tombstone_0*` 10종은 md5가 `/tmp/a2tomb.V9vc5H/tb/*` 및 `/tmp/ud12/h.img`(`/data`)와
+**전부 동일**하고, 이미지 내부 타임스탬프 `19:25~19:27`이 **B-MIN-12 실행 구간**과 일치하며,
+콘솔의 `pid 812 … status = 0000000b`가 톰스톤 `pid: 812`와 일치한다.
+`b-min-13-20261216/run1/`은 **비어 있고**, `run-boot-trace.b-min-13.sh` SHA-256은
+**B-MIN-12 판본과 동일**(`469b071d…`)하다. → **B-MIN-13은 실행된 적이 없다.**
+출처 혼동 방지를 위해 `tombstones/PROVENANCE.md`를 추가했다.
+
+**원인 — 명령어 수준 확정** (`SURFACEFLINGER_CRASH_CAUSE` `UNVERIFIED` → **`IDENTIFIED_STATIC`**)
+
+- `libui.so` `0x70ee`의 `ldr r7, [r0, #64]`, `r0`=`mAllocDev`=**NULL**, fault addr **`0x40`**
+  (`hw_device_t` 64 B + `alloc` offset 0x40). 구형 `libui`는 **NULL 검사를 하지 않는다.**
+- 선택 경로는 `ro.board.platform=tcc893x` 매칭 → **`/system/vendor/lib/hw/gralloc.tcc893x.so`**
+  (inode 3158, 13,468 B). 톰스톤 메모리 맵이 **이 경로와 `libUMP.so`를 실제 매핑**한다.
+  → **"gralloc 모듈 부재·로드 실패" 가설 기각.** **모듈 로드 ≠ 디바이스 open 성공.**
+- `alloc_device_open`이 `ump_open` 호출 → `libUMP.so`의 디바이스는 **`/dev/ump` 단일** →
+  goldfish 커널에 **부재** → **-1 반환** → `mAllocDev` NULL 유지 → 할당 시 `0x40` 크래시.
+
+| 가설 | 기존 (B-MIN-4 §6-f.8) | **B-MIN-13 정정** |
+|---|---|---|
+| G1 `gralloc.tcc893x` → `/dev/ump` 부재 | `PLAUSIBLE` | **`CONFIRMED_BY_DISASSEMBLY`** (런타임 전 `CONFIRMED` 아님) |
+| G6 SF·media **공통 원인** | `UNVERIFIED` (지지 안 함) | **`REFUTED`** — media는 `audio.primary.tcc893x.so` `reset_mixer_state+15`, fault **`0x4`** 로 **별개 지점** |
+
+**수정 후보 검증** — `gralloc.default.so`의 module `open`은 `strcmp(id,"gpu0")` 분기에서
+`alloc_device_t` 104 B를 할당하고 **`str r0,[r4,#64]`로 alloc(0x40) 슬롯을 채운다**
+(`alloc_device_open` 심볼은 export하지 않지만 **인라인 보유**). → NULL 역참조 해소 **예상**(실행 미확인).
+
+**산출물** — `stage_derived_system.py`(생성/검증 + `proof_version=1` 발행, 원본 read-only) ·
+`patch_derived_image_gate.py`(**opt-in** `DERIVED_IMG_GATE`, 기본 비활성) ·
+`mock_gate_test.sh`(9케이스) · 증거 10종.
+파생 이미지: 파일 **3,174→3,173**(정확히 1개 삭제) · `e2fsck -fn` **clean** ·
+**신규 inode(`links=1`)** · `system.img` `034edaa3…`.
+
+- **게이트 = 화이트리스트(완화 아님)**: `system.img` **1개만** 차이 허용, 그 조건도
+  `removed_paths` 정확히 1개 · `added/content_diff=<none>` · `e2fsck_clean=YES` · `verify_status=PASS` ·
+  `derived_sha256` 일치 · `baseline_sha256`=동결 원본. **kernel/ramdisk/userdata는 proof와 무관하게 기준선 일치 필수.**
+  기존 `EXPECT_SYSTEM=a3af1865…` 기준선 게이트를 **우회·완화하지 않았다.**
+- **MOCK 검증 9건**: 정상 proof **rc=0**(5게이트 PASS, `MOCK MODE` 도달) / 나머지 **8건 rc=40 차단**
+  (proof 미설정·`removed_paths` 위조·`derived_sha256` 위조·`content_diff` 주장·`added_paths` 주장·
+  proof 부재·kernel 변조·타 이미지 대조).
+- **원본 보호**: 동결 원본 6종 **무수정**(`a3af1865…` before≡after, `mode=400`, `inputs-before≡after`).
+- **미검증 유지**: `FIX_EFFECT=UNVERIFIED`(크래시 실제 제거 미확인) · `SYSTEM_SERVER_FAILURE_CAUSE=UNVERIFIED` ·
+  `GRAPHICS_BACKEND_USABLE=UNVERIFIED` · `HWC_TMEM_IMPACT=UNEVALUATED`.
+  **잔여 병목 경고**: SF가 살아나도 `hwcomposer.tcc893x`의 `/dev/tmem`·`/dev/overlay` 부재로
+  `system_server` 기동에 도달하지 못할 가능성이 높다.
+- **승인 요청 = A-2 단일 항목**: 파생 `system.img` + `DERIVED_IMG_PROOF`로 **Guest 1회**.
+  판정: `waitpid status=0x0b` 소멸 · `Z_svc_surfaceflinger` `running` 전환 · `system_server` 출현.
+- **유지**: `VEHICLE_ADB_ROOT`/`APP_INSTALLATION`/`FIRMWARE_MODIFICATION=NO_GO` ·
+  `TRACK_B_IMPLEMENTATION=NOT_APPROVED` · `UPD_1_STATUS=CLOSED_WITH_LIMITATIONS` ·
+  `AUTO_RESUME=NOT_AUTHORIZED` · `SYST_mod_safe.img` **미사용** · 서명검증 무력화·인증정보 추출 **0건** ·
+  **Guest 0회** · 다운로드 0 · 비용 0 · commit/push **0건**.
