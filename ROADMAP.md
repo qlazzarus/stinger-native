@@ -3300,21 +3300,105 @@ tombstone_01  pid 812  signal 11 code 1 SEGV_MAPERR  fault addr 00000040
 **원본 보호**: 동결 원본 6종 **무수정** — `SYST_stock.img` `a3af1865…` before≡after, `mode=400`,
 `inputs-before.sha256 ≡ inputs-after.sha256`, stock inode(`1007561`) 분리 유지.
 
-**미검증 유지**
+**A-2 실행 전 판정(A-2 이전 시점 기록 — 아래 A-2 결과로 대체됨)**
 
 ```
-FIX_EFFECT                        = UNVERIFIED     ← 크래시 실제 제거 미확인
-SURFACEFLINGER_CRASH_CAUSE        = IDENTIFIED_STATIC  (CONFIRMED로 올리지 않음)
-SYSTEM_SERVER_FAILURE_CAUSE       = UNVERIFIED
-GRAPHICS_BACKEND_USABLE           = UNVERIFIED
-HWC_TMEM_IMPACT                   = UNEVALUATED
+FIX_EFFECT                        = UNVERIFIED              [SUPERSEDED → CONFIRMED]
+SURFACEFLINGER_CRASH_CAUSE        = IDENTIFIED_STATIC       [SUPERSEDED → CONFIRMED]
+SYSTEM_SERVER_FAILURE_CAUSE       = UNVERIFIED              [SUPERSEDED]
+GRAPHICS_BACKEND_USABLE           = UNVERIFIED              [SUPERSEDED → PARTIAL]
+HWC_TMEM_IMPACT                   = UNEVALUATED             [SUPERSEDED → NOT_EVIDENCED]
 ```
 
-- **잔여 병목 경고**: SF가 살아나도 `hwcomposer.tcc893x.so`의 `/dev/tmem`·`/dev/overlay` 부재로
-  **`system_server` 기동까지 도달하지 못할 가능성**이 높다(같은 방식으로 1변수씩 분리 필요).
-- **승인 요청 = A-2 단일 항목**: `images-derived/system.img` + `DERIVED_IMG_PROOF` +
-  `run-boot-trace.b-min-13-a2.sh`로 **Guest 1회**. 판정 지표: `waitpid status=0x0b` 소멸 ·
-  `Z_svc_surfaceflinger` `running` 전환 · `system_server` 출현.
+- **(A-2 이전 시점) 잔여 병목 경고**: SF가 살아나도 `hwcomposer.tcc893x.so`의 `/dev/tmem`·`/dev/overlay`
+  부재로 `system_server` 기동에 도달하지 못할 가능성이 높다고 보았다. **A-2에서 이 예측은 빗나갔다** —
+  `system_server`는 **기동했다**(다음 A-2 결과 참조).
+- **(A-2 이전 시점) 승인 요청 = A-2 단일 항목**: `images-derived/system.img` + `DERIVED_IMG_PROOF` +
+  `run-boot-trace.b-min-13-a2.sh`로 Guest 1회. **→ 승인 후 1회 실행 완료(2026-12-17).**
+
+**A-2 실행 결과 (2026-12-17, Guest 1/1 소비, 상세 = `handoff/B-MIN-13-RESULT.md` 부록 A-2)**
+
+```
+FIX_EFFECT                  = CONFIRMED        (SF 크래시 실제 제거 — 54회 → 0회)
+SURFACEFLINGER_CRASH_CAUSE  = CONFIRMED        (파생 이미지에서 소멸 = 인과 확정)
+VM2                         = PARTIAL          (5개 기준 중 3개 달성)
+SYSTEM_SERVER_STARTUP       = ACHIEVED         (pid 256 생존, PMS 패키지 94개 응답)
+SYSTEM_SERVER_FAILURE_CAUSE = SUPERSEDED       (기동 실패 아님 → 부팅 미완료 문제로 이동)
+BOOT_COMPLETED              = NOT_OBSERVED     (`sys.boot_completed` empty, bootanim running)
+FRAMEBUFFER_RENDER          = NOT_OBSERVED     (614,400 B 전면 0, screencap before≡after)
+GRAPHICS_BACKEND_USABLE     = PARTIAL          (display 등록 ok / 실제 출력 없음)
+HWC_TMEM_IMPACT             = NOT_EVIDENCED    (SF 사망 요인 아님 — 예측 반증)
+MEDIA_CRASH_SITE            = CONFIRMED        (reset_mixer_state+15, `ldr r2,[r0,#4]`, r0=NULL)
+MEDIA_CRASH_ROOT_CAUSE      = PLAUSIBLE        (mixer_open 실패 ← Guest 커널 ALSA 카드 부재, 정적)
+MEDIA_RESTART_LOOP          = 54회 / Guest 가동 270 s
+LOGCAT_RUNTIME              = BROKEN           (Logger ABI 불일치 지속)
+```
+
+- **병목 이동**: SF → **`media`(audio HAL NULL mixer) + 렌더 경로**. 두 축 모두 **미해결**이며
+  실차 AVN 오디오와 무관한 **Guest 환경(커널 사운드 장치 부재)** 문제다.
+- **승인 소비 완료**: A-2 Guest **1/1 소비**(재시도 0). 추가 Guest는 **신규 승인** 필요.
+- **다음 후보(모두 `NOT_APPROVED`)**: A-3(`audio.primary.tcc893x.so` 1개 제거 파생 이미지로 Guest 1회) ·
+  A-4(`boot_completed` 후에도 fb 0이면 `hwcomposer.tcc893x` 1개 분리).
+
+**A-3 / A-3R 실행 결과 (2026-12-17~18, Guest 각 1/1 소비 · 상세 = `handoff/B-MIN-13-RESULT.md` 부록 A-3·A-3R)**
+
+```text
+A-3  MF3_MEDIA_SIGSEGV     = RESOLVED      (audio.primary.tcc893x.so 제거 → media 시작 54→1, 종료 54→0)
+A-3  MF1_SF_STABILITY      = MAINTAINED    (SF 종료 0회 — A-2 성과 유지)
+A-3  OBSERVATION_CHANNEL   = DEGRADED      (observer 15행에서 정지 · obs 5파일 · RC 없음)
+A-3R OBSERVATION_CHANNEL   = RESTORED      (207행 · 29전사 · INNER_OBSERVER_RC=0)
+A-3R MF2_SYSTEM_SERVER     = ACHIEVED      (pid 259, 76.2 s 생존)          [A-3: UNKNOWN]
+A-3R MF4_PACKAGEMANAGER    = ACHIEVED      (PMS 94개 응답)                 [A-3: UNKNOWN]
+A-3R AUDIO_HAL_RUNTIME_SELECTION = CONFIRMED (audio.primary.default.so 매핑) [A-3: UNVERIFIED]
+     VM2                   = PARTIAL       (4/5 — ⑤ Activity/렌더만 미달)
+     BOOT_COMPLETED        = NOT_OBSERVED  (빈 값, bootanim running)
+     GRAPHICS_RENDER       = NOT_OBSERVED  (fb 614,400 B 전면 0)
+     DEBUGGERD_CRASH_CAUSE = UNVERIFIED    (재현 확인, 원인 미확인)
+     DEBUGGERD_OBSERVER_CAUSALITY = REFUTED (같은 크래시에서 관측 완주)
+```
+
+- **A-3 단일 변수**: A-2 집합 + `/lib/hw/audio.primary.tcc893x.so` 1건 추가 제거 → **정확집합 화이트리스트**(`{A2, A3}`)로 게이트.
+- **A-3R**: A-3 이미지 `eacee6cb…`를 **그대로** 사용(HAL·이미지 편집 0건)하고 **관측기만** 보완
+  (개별 명령 상한 5 s + R 블록 48 s + 전역 마감 258 s ≤ 270 s). **A-3의 `UNKNOWN` 3건 전부 해소**.
+- **관측 실패 원인(확정)**: 개별 명령 시간 상한 부재 → `props.txt`의 한 명령이 반환되지 않아 잔여 약 192 s를 전부 소모.
+- **남은 병목 = 렌더/부팅 완료 축 하나**: `mAllDisplayBlankStateFromPowerManager=2` · `bootanim` 미종료 · fb 전면 0.
+  → **A-4에서 HWC 축은 `REFUTED`로 종결**됐고(부록 A-4), 남은 축은 **"게시는 되는데(flips=8) 표시 내용이 왜 0인가"**로 좁혀졌다.
+- **다음 후보(모두 `NOT_APPROVED`)**: A-4(렌더/blank 축 — `hwcomposer.tcc893x` 1개 분리 또는 blank 상태 확인, Guest 1회 필요).
 - **유지(변경 없음)**: `VEHICLE_ADB_ROOT`/`APP_INSTALLATION`/`FIRMWARE_MODIFICATION=NO_GO` ·
   `TRACK_B_IMPLEMENTATION=NOT_APPROVED` · `AUTO_RESUME=NOT_AUTHORIZED` · `SYST_mod_safe.img` **미사용** ·
   서명검증 무력화·인증정보 추출 **0건** · 실차·벤치·MICOM·ECU·CAN·물리 USB **미접촉** · commit/push **0건**.
+
+**A-4 실행 결과 (2026-12-18, Guest 1/1 소비 · 상세 = `handoff/B-MIN-13-RESULT.md` 부록 A-4)**
+
+```text
+A-4  SINGLE_VARIABLE        = /vendor/lib/hw/hwcomposer.tcc893x.so  (A-3 대비 1개, 파생 b12aec94…)
+A-4  VARIABLE_EFFECTIVE     = YES    (SF 라이브 맵 hwcomposer 0건 / gralloc.default.so 5건)
+A-4  COMPOSITION_PATH       = FBDEV_GRALLOC_DEFAULT  ("h/w composer not present and enabled")
+A-4  DISPLAY_OUTPUT         = NOT_ACHIEVED (fb md5 6f3ec34d… · screencap fd597ced… = A-3R과 동일)
+A-4  PARTIAL_IMPROVEMENT    = NONE
+A-4  REGRESSION             = NONE   (SF·media·system_server·PMS·Audio HAL 전부 유지)
+     HWC_BLOCKER            = REFUTED  ← A-3R의 PLAUSIBLE을 실측으로 종결
+     VM2                    = PARTIAL (4/5 — ⑤ 렌더 미달, A-3R과 동일)
+     BOOT_COMPLETED         = NOT_OBSERVED (빈 값, bootanim running)
+     FLIPS_VS_FB_ZERO_DISCREPANCY = UNVERIFIED (flips=8 게시 ↔ fb 표시 내용 0 — 신규 미해결 질문)
+```
+
+- **A-4 단일 변수**: A-3 집합 + `/vendor/lib/hw/hwcomposer.tcc893x.so` 1건 추가 제거 →
+  **정확집합 화이트리스트**(`{A2, A3, A4}`) 1행 추가 + **`EXPECT_DERIVED_SET`** 신설.
+  MOCK 7케이스 전건 통과(A/F ADMIT, B/C/D/E/G BLOCK — G는 A-3 기준선 실행가능 유지 확인).
+- **결정적 결과**: HWC를 제거하니 SF가 **`gralloc.default.so` + `fbdev` 폴백으로 실제 전환**됐으나
+  **픽셀은 1바이트도 변하지 않았다**(fb md5·screencap sha가 A-3R과 완전 동일).
+  → **HWC는 남은 병목이 아니었다.** 승인 §2의 `HWC_BLOCKER=PLAUSIBLE`을 **`REFUTED`**로 종결.
+- **신규 관측**: `dumpsys SurfaceFlinger`가 `flips=8`(게시 8회) · `last eglSwapBuffers() time: 0.000000 us`
+  (GLES 경로 미사용 = fbdev `fbPost` 추정) · visible layer는 `BootAnimation` 1개(+Dim 2) ·
+  `mHasContent=false` · VSYNC disabled를 보였다. 남은 축은 **"게시는 되는데 표시 내용이 왜 0인가"**이며
+  `FLIPS_VS_FB_ZERO_DISCREPANCY=UNVERIFIED`로 남긴다. **"한 프레임도 게시하지 않았다"는 해석은 성립하지 않는다.**
+- **자체 결함 기록**: A-4가 추가한 `R_hw_vendor`/`R_hw_system` probe가 **Guest 경로를 잘못** 썼다
+  (`/vendor/lib/hw`, `/lib/hw` — 실제는 `/system/vendor/lib/hw`, `/system/lib/hw`). 판정은 SF 라이브 맵과
+  `dumpsys`의 독립 증거로 확보했고, **정정만을 위한 Guest 재실행은 하지 않았다**(승인 §2).
+  ★ 두 probe가 빈 파일을 반환해 그 **부재 판정은 vacuous**였다 → `A4_HWC_MODULE_ABSENT_VERIFIED=NO`로
+  **미검증 강등**. `A4_COMPOSITION_PATH`는 **라이브 맵 0건 + `gralloc.default.so` 매핑 + SF 자체 보고**의
+  3개 독립 증거로 **유지**한다(부록 A-4.8).
+- **다음 후보(모두 `NOT_APPROVED`)**: ① flip↔fb 0 모순 축 — 게시 내용이 왜 0인지 + `bootanim` 미종료
+  확인(`ctl.stop bootanim` 1회 관측, Guest 1회 필요) ② blank 축 정적 확인(`mAllDisplayBlankState…=2` ↔
+  `mBlanked=false` 모순, Guest 0회) ③ probe 경로 정정. **HWC 축은 재시험하지 않는다.**
